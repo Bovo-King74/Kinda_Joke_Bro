@@ -290,7 +290,7 @@ SCELTA cancel (azione): Ci ripenso
 SCENA: living
 PARLANTE: narrator
 PROVENIENZA: proposta
-INTEGRAZIONE: demo; INGRESSO: sì
+INTEGRAZIONE: solo scritto; INGRESSO: sì
 A PAZIENZA ZERO: nessuna transizione
 STATI: easter_egg
 CONDIZIONE: nessuna

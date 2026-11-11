@@ -87,20 +87,6 @@
       ],
       "choices": [
         {
-          "id": "rebecca",
-          "label": "Commenta l’arrivo di Rebecca",
-          "tone": "azione",
-          "when": [
-            {
-              "op": "flag",
-              "id": "rebecca_seen",
-              "value": true
-            }
-          ],
-          "effects": [],
-          "next": "tommy.after_rebecca"
-        },
-        {
           "id": "again",
           "label": "Ripeti i consigli",
           "tone": "azione",

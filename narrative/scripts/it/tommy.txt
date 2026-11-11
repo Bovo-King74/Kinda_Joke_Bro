@@ -41,10 +41,6 @@ A PAZIENZA ZERO: nessuna transizione
 STATI: ripetizione, completata
 CONDIZIONE: [{"op":"flag","id":"tutorial_done","value":true}]
 TESTO: «Tre HorcRox. Ori ha il primo. E no, non sono stuzzichini.»
-SCELTA rebecca (azione): Commenta l’arrivo di Rebecca
-  CONDIZIONE: [{"op":"flag","id":"rebecca_seen","value":true}]
-  CONSEGUENZA: nessuna
-  VAI A: tommy.after_rebecca
 SCELTA again (azione): Ripeti i consigli
   CONDIZIONE: nessuna
   CONSEGUENZA: nessuna

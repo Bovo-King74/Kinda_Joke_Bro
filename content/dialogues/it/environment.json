@@ -581,7 +581,7 @@
         }
       ],
       "entry": true,
-      "integrated": true,
+      "integrated": false,
       "tags": [
         "easter_egg"
       ],

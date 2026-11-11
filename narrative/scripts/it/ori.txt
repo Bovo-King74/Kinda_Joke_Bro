@@ -41,10 +41,6 @@ A PAZIENZA ZERO: nessuna transizione
 STATI: ripetizione, completata, gia_consegnato
 CONDIZIONE: [{"op":"flag","id":"demo_done","value":true}]
 TESTO: «Il Mestolo te l’ho dato. Se te ne do un altro diventiamo una ferramenta.»
-SCELTA rebecca (azione): Commenta l’arrivo di Rebecca
-  CONDIZIONE: [{"op":"flag","id":"rebecca_seen","value":true}]
-  CONSEGUENZA: nessuna
-  VAI A: ori.after_rebecca
 SCELTA bye (azione): Grazie, Ori
   CONDIZIONE: nessuna
   CONSEGUENZA: nessuna

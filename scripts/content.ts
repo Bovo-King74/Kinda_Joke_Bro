@@ -11,7 +11,7 @@ export async function readContent(){
  return {files,cast:z.array(CharacterSchema).parse(await json('content/characters/cast.json')),items:z.array(ItemSchema).parse(await json('content/items/items.json')),relics:z.array(RelicSchema).parse(await json('content/items/relics.json')),rooms:z.array(RoomSchema).parse(await json('content/rooms/rooms.json')),quests:z.array(QuestSchema).parse(await json('content/quests/quests.json'))};
 }
 export function validate(data:Awaited<ReturnType<typeof readContent>>):string[]{
- const errors:string[]=[];const nodes=data.files.flatMap(f=>f.nodes);const ids=new Set(nodes.map(n=>n.id));
+ const errors:string[]=[];const nodes=data.files.flatMap(f=>f.nodes);const ids=new Set(nodes.map(n=>n.id));const indexed=new Map(nodes.map(n=>[n.id,n]));
  const unique=(values:string[],kind:string)=>{if(new Set(values).size!==values.length)errors.push(`ID duplicato in ${kind}`);};
  unique(nodes.map(n=>n.id),'nodi');
  for(const key of ['cast','items','relics','rooms','quests','files'] as const) unique(data[key].map(v=>v.id),key);
@@ -21,6 +21,7 @@ export function validate(data:Awaited<ReturnType<typeof readContent>>):string[]{
   if(!speakers.has(n.speaker))errors.push(`${n.id}: parlante ignoto ${n.speaker}`);
   if(!scenes.has(n.scene))errors.push(`${n.id}: scena ignota ${n.scene}`);
   unique(n.choices.map(c=>c.id),`scelte di ${n.id}`);
+  if(n.integrated)for(const target of [...n.choices.map(c=>c.next),n.onExhausted])if(target&&indexed.has(target)&&!indexed.get(target)!.integrated)errors.push(`${n.id}: collegamento demo a contenuto non integrato ${target}`);
   for(const c of n.choices){if(c.next&&!ids.has(c.next))errors.push(`${n.id}: riferimento assente ${c.next}`);}
   if(n.onExhausted&&!ids.has(n.onExhausted))errors.push(`${n.id}: sconfitta assente ${n.onExhausted}`);
  }

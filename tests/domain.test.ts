@@ -15,8 +15,9 @@ describe('copioni e dati',()=>{
  it('rifiuta operatori ignoti senza eseguire codice',()=>{expect(ConditionSchema.safeParse({op:'eval',code:'1'}).success).toBe(false);expect(EffectSchema.safeParse({op:'give',id:'unknown'}).success).toBe(false);});
  it('trova duplicati, riferimenti mancanti, nodi irraggiungibili e cicli senza uscita',()=>{
   const copy=structuredClone(data);const f=copy.files[0];f.nodes.push({...structuredClone(f.nodes[0]),id:'test.orphan',entry:false,choices:[{id:'loop',label:'Loop',tone:'azione',when:[],effects:[],next:'test.orphan'}]});
+  f.nodes[0].integrated=true;f.nodes[0].choices.push({id:'future',label:'Futuro',tone:'azione',when:[],effects:[],next:'giulio.final'});
   f.nodes[0].choices.push({id:'bad',label:'Bad',tone:'azione',when:[],effects:[],next:'missing.node'});
-  f.nodes.push(structuredClone(f.nodes[0]));const errors=validate(copy).join('\n');expect(errors).toContain('duplicato');expect(errors).toContain('riferimento assente');expect(errors).toContain('irraggiungibile');expect(errors).toContain('Nessuna uscita');
+  f.nodes.push(structuredClone(f.nodes[0]));const errors=validate(copy).join('\n');expect(errors).toContain('non integrato');expect(errors).toContain('duplicato');expect(errors).toContain('riferimento assente');expect(errors).toContain('irraggiungibile');expect(errors).toContain('Nessuna uscita');
  });
  it('ogni NPC da duello ha tre toni distinti, azioni e retry',()=>{
   for(const id of ['tommy','ori','spirit','jb','gobbi','baldi','giulio']){
