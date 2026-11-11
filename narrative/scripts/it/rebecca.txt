@@ -1,0 +1,185 @@
+ESPORTATO — NON MODIFICARE QUESTO TXT
+Fonte unica: content/dialogues/it/rebecca.json
+Comando: npm run content:export
+Rebecca — puntualissima alle diciotto
+Espansioni creative [PROPOSTA]; battute della fonte riconoscibili in provenienza misto/fonte. Stati e diramazioni limitati al modello v0.1.
+
+[NODO: rebecca.post]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: post_finale
+CONDIZIONE: [{"op":"flag","id":"epilogue_done","value":true}]
+TESTO: «Io non c’entravo col piano. Ho solo portato il caos. Era già nel bagagliaio.»
+SCELTA close (azione): Continua
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: rebecca.all_relics]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: tre_horcrox
+CONDIZIONE: [{"op":"relic","id":"ladle","value":true},{"op":"relic","id":"remote","value":true},{"op":"relic","id":"cup","value":true}]
+TESTO: «Hai tutti e tre gli oggetti? Bene. Camera 1. E se trovi un piano con il mio nome, qualcuno mi ha iscritta senza chiedere.»
+SCELTA close (azione): Continuo a esplorare
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: rebecca.repeat]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: ripetizione, completata
+CONDIZIONE: [{"op":"flag","id":"rebecca_seen","value":true}]
+TESTO: «Gobbi, bagno 3. Inverti le sue frasi, non la tua tastiera. Baldi è ancora occupato a contare i miei sacchetti.»
+SCELTA close (azione): Continua
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: rebecca.first]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: fonte
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: primo_incontro, dopo_rebecca
+CONDIZIONE: [{"op":"flag","id":"rebecca_arrived","value":true}]
+TESTO: «Scusate il ritardo, ho portato anche il caos.»
+SCELTA talk (azione): Parla
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.talk
+SCELTA offer (azione): Offri
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.offer
+SCELTA remember (azione): Ricorda
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.remember
+SCELTA flee (azione): Scappa
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.flee
+
+[NODO: rebecca.talk]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: parla
+CONDIZIONE: nessuna
+TESTO: «Rebecca appoggia i sacchetti. Baldi comincia a contarli e perde il filo.»
+SCELTA serious (seria): Come supero le domande di Baldi?
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.tip
+SCELTA meme (meme): Il caos è fatto in casa?
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.chaos
+SCELTA absurd (assurda): Possiamo piegare il tempo nei sacchetti?
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.bags
+
+[NODO: rebecca.chaos]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: raccordo
+CONDIZIONE: nessuna
+TESTO: «Ricetta di famiglia. È venuto su anche durante il tragitto.»
+SCELTA next (azione): E per Baldi?
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.tip
+
+[NODO: rebecca.bags]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: raccordo
+CONDIZIONE: nessuna
+TESTO: «Ci ho messo il pane. Già abbastanza impegnativo non piegare quello.»
+SCELTA next (azione): Mi serve un indizio
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.tip
+
+[NODO: rebecca.tip]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: vittoria
+CONDIZIONE: nessuna
+TESTO: «Cerca Gobbi nel bagno 3. Mente sempre: prendi il contrario delle sue tre frasi. Io distraggo Baldi. Tre domande, ma senza cronometro.»
+SCELTA thanks (azione): Segna l’indizio
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"flag","id":"rebecca_seen","value":true},{"op":"memory","id":"rebecca_tip"},{"op":"advance","minutes":2}]
+  VAI A: TERMINE
+
+[NODO: rebecca.offer]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: offerta, offerta_sbagliata
+CONDIZIONE: nessuna
+TESTO: «Tienilo. Ho già abbastanza cose da far cadere.»
+SCELTA next (azione): Chiedo di Gobbi
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.tip
+
+[NODO: rebecca.remember]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: ricordo, ricordo_assente
+CONDIZIONE: nessuna
+TESTO: «La cena della Polaroid? Quella in cui nessuno voleva salutare. Strano: oggi la stessa atmosfera.»
+SCELTA next (azione): Chiedo un consiglio
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: rebecca.tip
+
+[NODO: rebecca.flee]
+SCENA: rebecca
+PARLANTE: rebecca
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: fuga
+CONDIZIONE: nessuna
+TESTO: «Vai, che io tengo occupato il salotto. È un talento ingombrante.»
+SCELTA leave (azione): Mi faccio spazio
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+STATI NON APPLICABILI
+sconfitta/retry: Evento sociale senza barre; nessun duello da vincere o perdere.
+non_disponibile: Prima delle 18 Rebecca è assente, nessun dialogo con lei.
+offerta_giusta: Non richiede né consuma oggetti.
+inventario_pieno: Consegna un indizio nel taccuino, che non occupa tasche.

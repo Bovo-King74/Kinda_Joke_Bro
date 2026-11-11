@@ -1,0 +1,768 @@
+{
+  "id": "baldi",
+  "title": "Baldi — tre domande, nessun quaderno obbligatorio",
+  "note": "Espansioni creative [PROPOSTA]; battute della fonte riconoscibili in provenienza misto/fonte. Stati e diramazioni limitati al modello v0.1.",
+  "nodes": [
+    {
+      "id": "baldi.post",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "La cena infinita aveva un problema: non potevo fare l’appello della fine.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "epilogue_done",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "post_finale"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.all_relics",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Hai completato la raccolta. Come compito per casa: trova il Piano KJB. Sì, sei già a casa.",
+      "when": [
+        {
+          "op": "relic",
+          "id": "ladle",
+          "value": true
+        },
+        {
+          "op": "relic",
+          "id": "remote",
+          "value": true
+        },
+        {
+          "op": "relic",
+          "id": "cup",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continuo a esplorare",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "tre_horcrox"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.repeat",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Ottimo lavoro! Anche se non mi piace. La Tazza è tua: non somministrerò un quarto problema.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "baldi_done",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "completata",
+        "ripetizione",
+        "gia_consegnato"
+      ],
+      "provenance": "misto",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.demo_boundary",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Il compito di oggi è in cucina. Le mie domande arrivano nel prossimo capitolo.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "demo_done",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": true,
+      "tags": [
+        "confine_demo"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.before",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Prima delle sei non ricevo studenti. Dopo le sei valuto se riceverli.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "rebecca_seen",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "prima_rebecca",
+        "non_disponibile"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.no_clue",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Rebecca mi distrae, ma tu non hai ancora gli appunti. Gobbi, bagno 3. Non costringermi a consigliartelo due volte.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "gobbi_done",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "non_disponibile",
+        "dopo_rebecca"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.first",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Bravi ragazzi, prendete i quaderni. Domanda numero uno.",
+      "when": [],
+      "choices": [
+        {
+          "id": "talk",
+          "label": "Parla",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "baldi.talk"
+        },
+        {
+          "id": "offer",
+          "label": "Offri",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "baldi.offer"
+        },
+        {
+          "id": "remember",
+          "label": "Ricorda",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "baldi.remember"
+        },
+        {
+          "id": "flee",
+          "label": "Scappa",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "baldi.flee"
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "primo_incontro",
+        "attiva",
+        "dopo_rebecca"
+      ],
+      "provenance": "fonte",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.talk",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "La penna batte sul tavolo. Rebecca fa cadere un sacchetto. La penna perde il tempo.",
+      "when": [],
+      "choices": [
+        {
+          "id": "serious",
+          "label": "Ascolto le tre domande.",
+          "tone": "seria",
+          "when": [],
+          "effects": [],
+          "next": "baldi.q1"
+        },
+        {
+          "id": "meme",
+          "label": "La verifica è anche in streaming?",
+          "tone": "meme",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "baldi.streaming"
+        },
+        {
+          "id": "absurd",
+          "label": "Porto il quaderno in bagno per sicurezza.",
+          "tone": "assurda",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -3
+            }
+          ],
+          "next": "baldi.notebook"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "parla"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "baldi.defeat"
+    },
+    {
+      "id": "baldi.streaming",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Solo in presenza. Purtroppo per entrambi.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Riprovo",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "baldi.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "errore"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.notebook",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "È già un argomento avanzato. Torna all’ascolto.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Riprovo",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "baldi.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "errore"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.q1",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Prima domanda: quando devi rispondere? Rispondi solo dopo il mio via. … Via.",
+      "when": [],
+      "choices": [
+        {
+          "id": "wait",
+          "label": "Ho aspettato il via: rispondo adesso.",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "trust",
+              "delta": 1
+            }
+          ],
+          "next": "baldi.q2"
+        },
+        {
+          "id": "early",
+          "label": "Dico che avrei risposto prima del via.",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "baldi.error"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "enigma_1"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "baldi.defeat"
+    },
+    {
+      "id": "baldi.q2",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Se divido sei biscotti in parti uguali fra tre persone, quanti biscotti riceve ciascuna?",
+      "when": [],
+      "choices": [
+        {
+          "id": "two",
+          "label": "Due biscotti a persona.",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "trust",
+              "delta": 1
+            }
+          ],
+          "next": "baldi.q3"
+        },
+        {
+          "id": "six",
+          "label": "Sei biscotti a persona.",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "baldi.error"
+        },
+        {
+          "id": "zero",
+          "label": "Zero, perché Tommy li ha mangiati.",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "baldi.error"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "enigma_2"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "baldi.defeat"
+    },
+    {
+      "id": "baldi.q3",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Sul tavolo ci sono tre tazze. Ne porti via due. Quante tazze rimangono sul tavolo?",
+      "when": [],
+      "choices": [
+        {
+          "id": "one",
+          "label": "Una tazza sul tavolo.",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "trust",
+              "delta": 1
+            }
+          ],
+          "next": "baldi.won"
+        },
+        {
+          "id": "two",
+          "label": "Due tazze sul tavolo.",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "baldi.error"
+        },
+        {
+          "id": "three",
+          "label": "Tre: nego il trasporto.",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "baldi.error"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "enigma_3"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "baldi.defeat"
+    },
+    {
+      "id": "baldi.error",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Hai sbagliato. Che peccato. Rileggi gli appunti: non ti tolgo né oggetti né possibilità.",
+      "when": [],
+      "choices": [
+        {
+          "id": "retry",
+          "label": "Riparto dalla prima domanda",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "baldi.q1"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "errore",
+        "retry"
+      ],
+      "provenance": "misto",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.offer",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "La verifica non si corrompe. Il sottobicchiere non vale come giustificazione.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Tengo i miei oggetti",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -1
+            }
+          ],
+          "next": "baldi.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "offerta",
+        "offerta_sbagliata"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "baldi.defeat"
+    },
+    {
+      "id": "baldi.remember",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Puoi consultare gli appunti. Non chiamarlo suggerimento: chiamalo manutenzione della memoria.",
+      "when": [],
+      "choices": [
+        {
+          "id": "clue",
+          "label": "Leggo: aspetta il via / due / una",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "memory",
+              "id": "gobbi_clue",
+              "value": true
+            }
+          ],
+          "effects": [],
+          "next": "baldi.q1"
+        },
+        {
+          "id": "none",
+          "label": "Non ho gli appunti",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "memory",
+              "id": "gobbi_clue",
+              "value": false
+            }
+          ],
+          "effects": [],
+          "next": "baldi.no_memory"
+        },
+        {
+          "id": "back",
+          "label": "Torno al dialogo",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "baldi.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "ricordo"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.no_memory",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Gobbi ti ha lasciato un indizio al contrario. Rebecca sa dove cercarlo.",
+      "when": [],
+      "choices": [
+        {
+          "id": "leave",
+          "label": "Vado a informarmi",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "ricordo_assente"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.flee",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "La musica nella tua testa accelera. Baldi apre il registro. Puoi comunque interrompere: nessuna porta si chiude.",
+      "when": [],
+      "choices": [
+        {
+          "id": "stay",
+          "label": "Resto",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -1
+            }
+          ],
+          "next": "baldi.first"
+        },
+        {
+          "id": "leave",
+          "label": "Interrompo il duello",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "advance",
+              "minutes": 3
+            }
+          ],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "fuga"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "baldi.defeat"
+    },
+    {
+      "id": "baldi.defeat",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Per oggi basta ansia. La Tazza resta qui. Anche le domande: nessuno le ruba.",
+      "when": [],
+      "choices": [
+        {
+          "id": "retry",
+          "label": "Riprova da capo",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "resetDuel"
+            },
+            {
+              "op": "advance",
+              "minutes": 5
+            }
+          ],
+          "next": "baldi.first"
+        },
+        {
+          "id": "leave",
+          "label": "Esco dal dialogo",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "sconfitta",
+        "retry"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "baldi.won",
+      "scene": "baldi",
+      "speaker": "baldi",
+      "text": "Ottimo lavoro! Anche se non mi piace. Prendi la Tazza Eterna. Conserva gli appunti: non si sa mai.",
+      "when": [],
+      "choices": [
+        {
+          "id": "take",
+          "label": "Prendi la Tazza",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "relic",
+              "id": "cup"
+            },
+            {
+              "op": "flag",
+              "id": "baldi_done",
+              "value": true
+            },
+            {
+              "op": "advance",
+              "minutes": 5
+            }
+          ],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "vittoria"
+      ],
+      "provenance": "misto",
+      "onExhausted": null
+    }
+  ],
+  "notApplicable": {
+    "offerta_giusta": "Il progresso richiede rispettivamente il favore, la decodifica o le risposte. Gli oggetti non sostituiscono la prova e le offerte sbagliate non li consumano."
+  }
+}

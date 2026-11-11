@@ -1,0 +1,695 @@
+{
+  "id": "jb",
+  "title": "JB — il potere del telecomando",
+  "note": "Espansioni creative [PROPOSTA]; battute della fonte riconoscibili in provenienza misto/fonte. Stati e diramazioni limitati al modello v0.1.",
+  "nodes": [
+    {
+      "id": "jb.post",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Sei uscito e rientrato. Hai capito il rilassamento circolare.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "epilogue_done",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "post_finale"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.all_relics",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Mestolo, telecomando, tazza. Il kit completo per non alzarsi mai più. Stai usando male il potenziale.",
+      "when": [
+        {
+          "op": "relic",
+          "id": "ladle",
+          "value": true
+        },
+        {
+          "op": "relic",
+          "id": "remote",
+          "value": true
+        },
+        {
+          "op": "relic",
+          "id": "cup",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continuo a esplorare",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "tre_horcrox"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.repeat",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Il Telecomando è già tuo. Per un minuto ho pensato di alzarmi a cambiare canale. Terribile.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "jb_done",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "rebecca",
+          "label": "Commenta l’arrivo di Rebecca",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "flag",
+              "id": "rebecca_seen",
+              "value": true
+            }
+          ],
+          "effects": [],
+          "next": "jb.after_rebecca"
+        },
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "completata",
+        "gia_consegnato",
+        "ripetizione"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.first",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Shhh. Stiamo facendo il rilassamento avanzato.",
+      "when": [],
+      "choices": [
+        {
+          "id": "talk",
+          "label": "Parla",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.talk"
+        },
+        {
+          "id": "offer",
+          "label": "Offri",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.offer"
+        },
+        {
+          "id": "remember",
+          "label": "Ricorda",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.remember"
+        },
+        {
+          "id": "flee",
+          "label": "Scappa",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.flee"
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "primo_incontro",
+        "non_disponibile",
+        "attiva"
+      ],
+      "provenance": "fonte",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.talk",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Lo schermo è spento. JB lo guarda con concentrazione impeccabile.",
+      "when": [],
+      "choices": [
+        {
+          "id": "serious",
+          "label": "Posso interromperti un minuto?",
+          "tone": "seria",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "trust",
+              "delta": 3
+            }
+          ],
+          "next": "jb.respect"
+        },
+        {
+          "id": "meme",
+          "label": "È il canale del silenzio assoluto?",
+          "tone": "meme",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "jb.silence"
+        },
+        {
+          "id": "absurd",
+          "label": "Premo il divano per cambiare canale.",
+          "tone": "assurda",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -3
+            }
+          ],
+          "next": "jb.sofa"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "parla"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "jb.defeat"
+    },
+    {
+      "id": "jb.respect",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Un minuto sì. Il Telecomando però aspetta le pile. Io aspetto tutto il resto.",
+      "when": [],
+      "choices": [
+        {
+          "id": "offer",
+          "label": "Parliamo delle pile",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.offer"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.silence",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "È una stagione sperimentale. Niente spoiler.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Torno al punto",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "errore"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.sofa",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Il divano ha solo un canale: seduto.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Riprovo da in piedi",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "errore"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.offer",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Senza batterie il Potere è un soprammobile lungo.",
+      "when": [],
+      "choices": [
+        {
+          "id": "batteries",
+          "label": "Inserisci le batterie",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "item",
+              "id": "batteries",
+              "value": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "jb_active",
+              "value": true
+            }
+          ],
+          "next": "jb.power"
+        },
+        {
+          "id": "wrong",
+          "label": "Gli mostro qualcos’altro",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "jb.wrong"
+        },
+        {
+          "id": "back",
+          "label": "Le cerco dallo Spirito",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "offerta"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "jb.defeat"
+    },
+    {
+      "id": "jb.wrong",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Se entra nel vano pile stiamo sbagliando qualcosa.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Rimetto via l’oggetto",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "offerta_sbagliata"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.power",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Questo non è un telecomando, è il Potere. Ora dimmi perché dovrei alzare il volume della conversazione.",
+      "when": [],
+      "choices": [
+        {
+          "id": "reason",
+          "label": "Per uscire senza portarmi via il divano.",
+          "tone": "seria",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "trust",
+              "delta": 3
+            }
+          ],
+          "next": "jb.won"
+        },
+        {
+          "id": "meme",
+          "label": "Il silenzio ha finito le puntate.",
+          "tone": "meme",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "jb.silence"
+        },
+        {
+          "id": "absurd",
+          "label": "Nomino il divano ministro degli esteri.",
+          "tone": "assurda",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -3
+            }
+          ],
+          "next": "jb.sofa"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [],
+      "provenance": "misto",
+      "onExhausted": "jb.defeat"
+    },
+    {
+      "id": "jb.remember",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Lo Spirito ti ha promesso qualcosa? Di solito non serve la parte dopo «qualcosa».",
+      "when": [],
+      "choices": [
+        {
+          "id": "shared",
+          "label": "Ricordo quella cena lunghissima",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "memory",
+              "id": "shared_dinner",
+              "value": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "trust",
+              "delta": 2
+            }
+          ],
+          "next": "jb.recall"
+        },
+        {
+          "id": "none",
+          "label": "Non ho ancora quel ricordo",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "memory",
+              "id": "shared_dinner",
+              "value": false
+            }
+          ],
+          "effects": [],
+          "next": "jb.no_memory"
+        },
+        {
+          "id": "back",
+          "label": "Parliamo",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "ricordo"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.recall",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Eravamo tutti qui. La televisione era accesa e nessuno la guardava. Va bene, parliamo: ma prima le pile.",
+      "when": [],
+      "choices": [
+        {
+          "id": "offer",
+          "label": "Mostra le pile",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.offer"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.no_memory",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Guarda la Polaroid in salotto. Si vede il divano: è il testimone più attendibile.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Torno alla conversazione",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "jb.first"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "ricordo_assente"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.flee",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Chiudi piano. La stanza ha appena raggiunto la temperatura ideale di pigrizia.",
+      "when": [],
+      "choices": [
+        {
+          "id": "leave",
+          "label": "Esco in silenzio",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "advance",
+              "minutes": 2
+            }
+          ],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "fuga"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.defeat",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "La conversazione è entrata in standby. Nessun danno: riparte quando vuoi.",
+      "when": [],
+      "choices": [
+        {
+          "id": "retry",
+          "label": "Riaccendo il dialogo",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "resetDuel"
+            },
+            {
+              "op": "advance",
+              "minutes": 5
+            }
+          ],
+          "next": "jb.first"
+        },
+        {
+          "id": "leave",
+          "label": "Mi prendo una pausa",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "sconfitta",
+        "retry"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.won",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Prendilo. Una tacca basta per cambiare il destino. Poi, se trovi un canale interessante, chiamami.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "jb_active",
+          "value": true
+        },
+        {
+          "op": "stat",
+          "id": "trust",
+          "min": 3
+        }
+      ],
+      "choices": [
+        {
+          "id": "take",
+          "label": "Prendi il Telecomando Supremo",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "relic",
+              "id": "remote"
+            },
+            {
+              "op": "flag",
+              "id": "jb_done",
+              "value": true
+            },
+            {
+              "op": "advance",
+              "minutes": 5
+            }
+          ],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "vittoria"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "jb.after_rebecca",
+      "scene": "jb",
+      "speaker": "jb",
+      "text": "Rebecca ha alzato il volume della stanza. Io non ho toccato niente.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "rebecca_seen",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continuo a esplorare",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "dopo_rebecca"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    }
+  ],
+  "notApplicable": {
+    "prima/dopo Rebecca nella demo": "L’evento scenico di Rebecca è fuori dalla demo; il flag orario è solo predisposto. I commenti successivi sono scritti e non integrati."
+  }
+}

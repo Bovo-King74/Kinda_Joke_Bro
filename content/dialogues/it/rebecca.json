@@ -1,0 +1,365 @@
+{
+  "id": "rebecca",
+  "title": "Rebecca — puntualissima alle diciotto",
+  "note": "Espansioni creative [PROPOSTA]; battute della fonte riconoscibili in provenienza misto/fonte. Stati e diramazioni limitati al modello v0.1.",
+  "nodes": [
+    {
+      "id": "rebecca.post",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Io non c’entravo col piano. Ho solo portato il caos. Era già nel bagagliaio.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "epilogue_done",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "post_finale"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.all_relics",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Hai tutti e tre gli oggetti? Bene. Camera 1. E se trovi un piano con il mio nome, qualcuno mi ha iscritta senza chiedere.",
+      "when": [
+        {
+          "op": "relic",
+          "id": "ladle",
+          "value": true
+        },
+        {
+          "op": "relic",
+          "id": "remote",
+          "value": true
+        },
+        {
+          "op": "relic",
+          "id": "cup",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continuo a esplorare",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "tre_horcrox"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.repeat",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Gobbi, bagno 3. Inverti le sue frasi, non la tua tastiera. Baldi è ancora occupato a contare i miei sacchetti.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "rebecca_seen",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "ripetizione",
+        "completata"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.first",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Scusate il ritardo, ho portato anche il caos.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "rebecca_arrived",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk",
+          "label": "Parla",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.talk"
+        },
+        {
+          "id": "offer",
+          "label": "Offri",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.offer"
+        },
+        {
+          "id": "remember",
+          "label": "Ricorda",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.remember"
+        },
+        {
+          "id": "flee",
+          "label": "Scappa",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.flee"
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "primo_incontro",
+        "dopo_rebecca"
+      ],
+      "provenance": "fonte",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.talk",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Rebecca appoggia i sacchetti. Baldi comincia a contarli e perde il filo.",
+      "when": [],
+      "choices": [
+        {
+          "id": "serious",
+          "label": "Come supero le domande di Baldi?",
+          "tone": "seria",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.tip"
+        },
+        {
+          "id": "meme",
+          "label": "Il caos è fatto in casa?",
+          "tone": "meme",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.chaos"
+        },
+        {
+          "id": "absurd",
+          "label": "Possiamo piegare il tempo nei sacchetti?",
+          "tone": "assurda",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.bags"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "parla"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.chaos",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Ricetta di famiglia. È venuto su anche durante il tragitto.",
+      "when": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "E per Baldi?",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.tip"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.bags",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Ci ho messo il pane. Già abbastanza impegnativo non piegare quello.",
+      "when": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Mi serve un indizio",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.tip"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.tip",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Cerca Gobbi nel bagno 3. Mente sempre: prendi il contrario delle sue tre frasi. Io distraggo Baldi. Tre domande, ma senza cronometro.",
+      "when": [],
+      "choices": [
+        {
+          "id": "thanks",
+          "label": "Segna l’indizio",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "rebecca_seen",
+              "value": true
+            },
+            {
+              "op": "memory",
+              "id": "rebecca_tip"
+            },
+            {
+              "op": "advance",
+              "minutes": 2
+            }
+          ],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "vittoria"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.offer",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Tienilo. Ho già abbastanza cose da far cadere.",
+      "when": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Chiedo di Gobbi",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.tip"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "offerta",
+        "offerta_sbagliata"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.remember",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "La cena della Polaroid? Quella in cui nessuno voleva salutare. Strano: oggi la stessa atmosfera.",
+      "when": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Chiedo un consiglio",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "rebecca.tip"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "ricordo",
+        "ricordo_assente"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "rebecca.flee",
+      "scene": "rebecca",
+      "speaker": "rebecca",
+      "text": "Vai, che io tengo occupato il salotto. È un talento ingombrante.",
+      "when": [],
+      "choices": [
+        {
+          "id": "leave",
+          "label": "Mi faccio spazio",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "fuga"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    }
+  ],
+  "notApplicable": {
+    "sconfitta/retry": "Evento sociale senza barre; nessun duello da vincere o perdere.",
+    "non_disponibile": "Prima delle 18 Rebecca è assente, nessun dialogo con lei.",
+    "offerta_giusta": "Non richiede né consuma oggetti.",
+    "inventario_pieno": "Consegna un indizio nel taccuino, che non occupa tasche."
+  }
+}

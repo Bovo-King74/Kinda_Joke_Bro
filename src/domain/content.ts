@@ -1,0 +1,18 @@
+import { z } from 'zod';
+import { CharacterSchema, DialogueFileSchema, ItemSchema, QuestSchema, RelicSchema, RoomSchema, type DialogueNode } from './schema';
+import castData from '../../content/characters/cast.json';
+import itemData from '../../content/items/items.json';
+import relicData from '../../content/items/relics.json';
+import roomData from '../../content/rooms/rooms.json';
+import questData from '../../content/quests/quests.json';
+const modules=import.meta.glob('../../content/dialogues/it/*.json',{eager:true,import:'default'});
+export const dialogues=Object.values(modules).map(d=>DialogueFileSchema.parse(d));
+export const nodes=dialogues.flatMap(d=>d.nodes);
+export const nodeMap=new Map<string,DialogueNode>(nodes.map(n=>[n.id,n]));
+export const cast=z.array(CharacterSchema).parse(castData);
+export const items=z.array(ItemSchema).parse(itemData);
+export const relics=z.array(RelicSchema).parse(relicData);
+export const rooms=z.array(RoomSchema).parse(roomData);
+export const quests=z.array(QuestSchema).parse(questData);
+export const character=(id:string)=>cast.find(c=>c.id===id)!;
+export const item=(id:string)=>items.find(i=>i.id===id)!;

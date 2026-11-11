@@ -1,0 +1,841 @@
+{
+  "id": "giulio",
+  "title": "Giulio — il portone e la gara di pulizie",
+  "note": "Espansioni creative [PROPOSTA]; battute della fonte riconoscibili in provenienza misto/fonte. Stati e diramazioni limitati al modello v0.1.",
+  "nodes": [
+    {
+      "id": "giulio.post",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Sei fuori. Adesso sei dentro. Per una volta non sono io che blocco il portone.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "epilogue_done",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "post_finale"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.won_repeat",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Il portone è aperto. Non farmi ripetere un gesto così arioso.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "boss_won",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "rebecca",
+          "label": "Commenta l’arrivo di Rebecca",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "flag",
+              "id": "rebecca_seen",
+              "value": true
+            }
+          ],
+          "effects": [],
+          "next": "giulio.after_rebecca"
+        },
+        {
+          "id": "close",
+          "label": "Continua",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "completata",
+        "ripetizione",
+        "gia_consegnato"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.final",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Hai letto il Piano KJB. Volevamo solo che restassi. Va bene, hai vinto… ma prima, un’ultima pulizia.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "plan_read",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk",
+          "label": "Parla",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.talk"
+        },
+        {
+          "id": "offer",
+          "label": "Offri",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.offer"
+        },
+        {
+          "id": "remember",
+          "label": "Ricorda",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.remember"
+        },
+        {
+          "id": "flee",
+          "label": "Scappa",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.flee"
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "attiva",
+        "tre_horcrox"
+      ],
+      "provenance": "misto",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.all_relics",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Tre oggetti non sono una chiave. O forse sì. In camera 1 c’è qualcuno che ha preso sul serio questa metafora.",
+      "when": [
+        {
+          "op": "relic",
+          "id": "ladle",
+          "value": true
+        },
+        {
+          "op": "relic",
+          "id": "remote",
+          "value": true
+        },
+        {
+          "op": "relic",
+          "id": "cup",
+          "value": true
+        },
+        {
+          "op": "flag",
+          "id": "plan_read",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continuo a esplorare",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "tre_horcrox"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.blocked",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Nessuno esce dal portone senza il mio permesso. E il permesso è una sigaretta. Il fumo suggerisce che la burocrazia è già avviata.",
+      "when": [],
+      "choices": [
+        {
+          "id": "ask",
+          "label": "Come si ottiene il permesso?",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "door_seen",
+              "value": true
+            },
+            {
+              "op": "advance",
+              "minutes": 1
+            }
+          ],
+          "next": "giulio.hint"
+        },
+        {
+          "id": "open",
+          "label": "Provo ad aprire",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "door_seen",
+              "value": true
+            },
+            {
+              "op": "advance",
+              "minutes": 1
+            }
+          ],
+          "next": "giulio.smoke"
+        }
+      ],
+      "entry": true,
+      "integrated": true,
+      "tags": [
+        "primo_incontro",
+        "non_disponibile",
+        "prima_rebecca"
+      ],
+      "provenance": "misto",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.hint",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Tre HorcRox. Tommy sa il resto. Io mi occupo di non far passare l’aria.",
+      "when": [],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Torno in salotto",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": true,
+      "tags": [],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.smoke",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "La maniglia non si muove. Il fumo per un attimo disegna una faccina. Sembra molto soddisfatta.",
+      "when": [],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Cerco Tommy",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": true,
+      "tags": [
+        "ripetizione"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.talk",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Giulio indica l’ingresso. Le nuvole sono riuscite a sporcare anche il concetto di pavimento.",
+      "when": [],
+      "choices": [
+        {
+          "id": "serious",
+          "label": "Pulisco, poi mi lasci uscire.",
+          "tone": "seria",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "trust",
+              "delta": 3
+            }
+          ],
+          "next": "giulio.rules"
+        },
+        {
+          "id": "meme",
+          "label": "Il fumo paga l’affitto?",
+          "tone": "meme",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -2
+            }
+          ],
+          "next": "giulio.rent"
+        },
+        {
+          "id": "absurd",
+          "label": "Apro una finestra immaginaria.",
+          "tone": "assurda",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -3
+            }
+          ],
+          "next": "giulio.window"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "parla"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "giulio.defeat"
+    },
+    {
+      "id": "giulio.rent",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "È qui da più tempo di tutti. Probabilmente ha un contratto migliore.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Parliamo della pulizia",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.final"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "errore"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.window",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Ottima corrente immaginaria. La polvere è rimasta reale.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Riprovo con strumenti veri",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.final"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "errore"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.offer",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Spugna e Ventaglio. Se hai lasciato qualcosa al deposito, recuperalo: non c’è fretta fuori dalla gara.",
+      "when": [],
+      "choices": [
+        {
+          "id": "tools",
+          "label": "Mostro Spugna e Ventaglio",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "item",
+              "id": "sponge",
+              "value": true
+            },
+            {
+              "op": "item",
+              "id": "fan",
+              "value": true
+            }
+          ],
+          "effects": [],
+          "next": "giulio.rules"
+        },
+        {
+          "id": "wrong",
+          "label": "Propongo un altro oggetto",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "patience",
+              "delta": -1
+            }
+          ],
+          "next": "giulio.wrong"
+        },
+        {
+          "id": "leave",
+          "label": "Vado al deposito",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "offerta"
+      ],
+      "provenance": "proposta",
+      "onExhausted": "giulio.defeat"
+    },
+    {
+      "id": "giulio.wrong",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "La pulizia concettuale la facciamo un’altra volta.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Riprovo",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.final"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "offerta_sbagliata"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.remember",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Tutte quelle cene. Ci siamo sempre salutati tre volte prima di uscire.",
+      "when": [],
+      "choices": [
+        {
+          "id": "shared",
+          "label": "Ricordo: salutarsi non è sparire",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "memory",
+              "id": "shared_dinner",
+              "value": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "stat",
+              "id": "trust",
+              "delta": 3
+            }
+          ],
+          "next": "giulio.recall"
+        },
+        {
+          "id": "none",
+          "label": "Non ho quel ricordo",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "memory",
+              "id": "shared_dinner",
+              "value": false
+            }
+          ],
+          "effects": [],
+          "next": "giulio.no_memory"
+        },
+        {
+          "id": "back",
+          "label": "Torno agli strumenti",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.final"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "ricordo"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.recall",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Lo so. Però «ci vediamo» suona meglio quando sei ancora qui. Va bene: puliamo e apriamo.",
+      "when": [],
+      "choices": [
+        {
+          "id": "rules",
+          "label": "Dimmi le regole",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.rules"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.no_memory",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "La foto è ancora in salotto, o nella memoria anche se l’hai scambiata. Possiamo parlare comunque.",
+      "when": [],
+      "choices": [
+        {
+          "id": "back",
+          "label": "Parliamo del patto",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.final"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "ricordo_assente"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.flee",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Ti allontani dalla sfida. Il fumo non ti segue: ha già scelto la sua residenza.",
+      "when": [],
+      "choices": [
+        {
+          "id": "leave",
+          "label": "Interrompo per ora",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "advance",
+              "minutes": 3
+            }
+          ],
+          "next": null
+        },
+        {
+          "id": "stay",
+          "label": "Resto",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.final"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "fuga"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.defeat",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Abbiamo sporcato la conversazione. Ripartiamo da un pavimento pulito, almeno metaforico.",
+      "when": [],
+      "choices": [
+        {
+          "id": "retry",
+          "label": "Riprova il dialogo",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "resetDuel"
+            },
+            {
+              "op": "advance",
+              "minutes": 5
+            }
+          ],
+          "next": "giulio.final"
+        },
+        {
+          "id": "leave",
+          "label": "Pausa",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "sconfitta",
+        "retry"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.rules",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "[Scena futura] Pulisci sei zone prima che il caos arrivi a 100. Spugna pulisce; Ventaglio riduce il fumo. Mestolo dimezza il caos; Telecomando ferma Giulio per 5 secondi; Tazza ripristina la concentrazione. Un uso per reliquia, ripristinato a ogni tentativo.",
+      "when": [],
+      "choices": [
+        {
+          "id": "start",
+          "label": "Accetto la gara",
+          "tone": "azione",
+          "when": [
+            {
+              "op": "item",
+              "id": "sponge",
+              "value": true
+            },
+            {
+              "op": "item",
+              "id": "fan",
+              "value": true
+            }
+          ],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "boss_active",
+              "value": true
+            },
+            {
+              "op": "signal",
+              "id": "boss"
+            }
+          ],
+          "next": "giulio.game"
+        },
+        {
+          "id": "tools",
+          "label": "Prima recupero gli strumenti",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "regole_boss"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.game",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "[Esito futuro del minigioco, non una scelta del giocatore] L’ingresso si trasforma in una pista di pulizie.",
+      "when": [],
+      "choices": [
+        {
+          "id": "win",
+          "label": "Esito: sei zone pulite",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "flag",
+              "id": "boss_won",
+              "value": true
+            }
+          ],
+          "next": "giulio.victory"
+        },
+        {
+          "id": "lose",
+          "label": "Esito: caos a 100 o concentrazione a 0",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "giulio.loss"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "specifica_non_integrata"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.loss",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Il fumo ha vinto ai punti. Giulio apre una finestra, ti restituisce il fiato e rimette le cose a posto per riprovare.",
+      "when": [],
+      "choices": [
+        {
+          "id": "retry",
+          "label": "Riprova la gara",
+          "tone": "azione",
+          "when": [],
+          "effects": [
+            {
+              "op": "resetDuel"
+            },
+            {
+              "op": "advance",
+              "minutes": 5
+            }
+          ],
+          "next": "giulio.rules"
+        },
+        {
+          "id": "break",
+          "label": "Esploro ancora un po’",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "sconfitta_boss",
+        "retry"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.victory",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "Va bene. Apriamo. Ma non farne un’abitudine: le porte poi si montano la testa.",
+      "when": [],
+      "choices": [
+        {
+          "id": "exit",
+          "label": "Attraverso il portone",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": "epilogue.out"
+        }
+      ],
+      "entry": false,
+      "integrated": false,
+      "tags": [
+        "vittoria"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    },
+    {
+      "id": "giulio.after_rebecca",
+      "scene": "giulio",
+      "speaker": "giulio",
+      "text": "È arrivata Rebecca. Il fumo si è spostato per farle posto. Non l’avevo mai visto così educato.",
+      "when": [
+        {
+          "op": "flag",
+          "id": "rebecca_seen",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "close",
+          "label": "Continuo a esplorare",
+          "tone": "azione",
+          "when": [],
+          "effects": [],
+          "next": null
+        }
+      ],
+      "entry": true,
+      "integrated": false,
+      "tags": [
+        "dopo_rebecca"
+      ],
+      "provenance": "proposta",
+      "onExhausted": null
+    }
+  ],
+  "notApplicable": {
+    "prima/dopo Rebecca nella demo": "L’evento scenico di Rebecca è fuori dalla demo; il flag orario è solo predisposto. I commenti successivi sono scritti e non integrati."
+  }
+}

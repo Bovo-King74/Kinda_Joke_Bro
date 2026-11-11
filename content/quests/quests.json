@@ -1,0 +1,271 @@
+[
+  {
+    "id": "door",
+    "name": "Un’uscita molto teorica",
+    "integrated": true,
+    "requires": [],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "door_seen",
+        "value": true
+      }
+    ],
+    "rewards": [],
+    "description": "Raggiungi il portone."
+  },
+  {
+    "id": "tutorial",
+    "name": "Parlare tra i bocconi",
+    "integrated": true,
+    "requires": [
+      {
+        "op": "flag",
+        "id": "door_seen",
+        "value": true
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "tutorial_done",
+        "value": true
+      }
+    ],
+    "rewards": [
+      "cookie"
+    ],
+    "description": "Aspetta Tommy o usa un ricordo o il Biscotto."
+  },
+  {
+    "id": "dishes",
+    "name": "Prima i piatti",
+    "integrated": true,
+    "requires": [
+      {
+        "op": "flag",
+        "id": "tutorial_done",
+        "value": true
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "demo_done",
+        "value": true
+      }
+    ],
+    "rewards": [
+      "ladle",
+      "sponge"
+    ],
+    "description": "Tre piatti: insapona, strofina, risciacqua. Retry libero."
+  },
+  {
+    "id": "spirit",
+    "name": "Una promessa in cambio",
+    "integrated": false,
+    "requires": [
+      {
+        "op": "flag",
+        "id": "demo_done",
+        "value": true
+      },
+      {
+        "op": "item",
+        "id": "polaroid",
+        "value": true
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "spirit_done",
+        "value": true
+      }
+    ],
+    "rewards": [
+      "batteries"
+    ],
+    "description": "Scambio atomico, nessuna ricarica obbligatoria."
+  },
+  {
+    "id": "jb",
+    "name": "Rilassamento interrotto",
+    "integrated": false,
+    "requires": [
+      {
+        "op": "flag",
+        "id": "spirit_done",
+        "value": true
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "jb_done",
+        "value": true
+      }
+    ],
+    "rewards": [
+      "remote"
+    ],
+    "description": "Pile e una conversazione rispettosa."
+  },
+  {
+    "id": "rebecca",
+    "name": "Sono già le sei",
+    "integrated": false,
+    "requires": [
+      {
+        "op": "time",
+        "minutes": 1080
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "rebecca_seen",
+        "value": true
+      }
+    ],
+    "rewards": [
+      "rebecca_tip"
+    ],
+    "description": "Evento deterministico, mai interrompere una scena."
+  },
+  {
+    "id": "gobbi",
+    "name": "Il contrario esatto",
+    "integrated": false,
+    "requires": [
+      {
+        "op": "flag",
+        "id": "rebecca_seen",
+        "value": true
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "gobbi_done",
+        "value": true
+      }
+    ],
+    "rewards": [
+      "gobbi_clue"
+    ],
+    "description": "Tre bugie con interpretazioni esplicite."
+  },
+  {
+    "id": "baldi",
+    "name": "Prendete i quaderni",
+    "integrated": false,
+    "requires": [
+      {
+        "op": "flag",
+        "id": "gobbi_done",
+        "value": true
+      },
+      {
+        "op": "flag",
+        "id": "rebecca_seen",
+        "value": true
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "baldi_done",
+        "value": true
+      }
+    ],
+    "rewards": [
+      "cup"
+    ],
+    "description": "Tre risposte concatenate, errori ripetibili."
+  },
+  {
+    "id": "plan",
+    "name": "Un’altra mezz’ora",
+    "integrated": false,
+    "requires": [
+      {
+        "op": "relic",
+        "id": "ladle",
+        "value": true
+      },
+      {
+        "op": "relic",
+        "id": "remote",
+        "value": true
+      },
+      {
+        "op": "relic",
+        "id": "cup",
+        "value": true
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "plan_read",
+        "value": true
+      }
+    ],
+    "rewards": [],
+    "description": "Il passaggio camera 1 → 2 rivela la cena infinita."
+  },
+  {
+    "id": "boss",
+    "name": "Gara di pulizie",
+    "integrated": false,
+    "requires": [
+      {
+        "op": "flag",
+        "id": "plan_read",
+        "value": true
+      },
+      {
+        "op": "item",
+        "id": "sponge",
+        "value": true
+      },
+      {
+        "op": "item",
+        "id": "fan",
+        "value": true
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "boss_won",
+        "value": true
+      }
+    ],
+    "rewards": [],
+    "description": "Specifica futura: caos e concentrazione separati."
+  },
+  {
+    "id": "epilogue",
+    "name": "È pronto!",
+    "integrated": false,
+    "requires": [
+      {
+        "op": "flag",
+        "id": "boss_won",
+        "value": true
+      }
+    ],
+    "complete": [
+      {
+        "op": "flag",
+        "id": "epilogue_done",
+        "value": true
+      }
+    ],
+    "rewards": [],
+    "description": "Esci, poi ti richiamano per cena."
+  }
+]

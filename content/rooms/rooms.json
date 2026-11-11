@@ -1,0 +1,165 @@
+[
+  {
+    "id": "living",
+    "name": "Salotto",
+    "integrated": true,
+    "connections": [
+      "entrance",
+      "kitchen",
+      "stairs",
+      "pleasure_hall"
+    ],
+    "description": "Tommy alto-sx, Baldi alto-dx; divano del risveglio.",
+    "provenance": "misto"
+  },
+  {
+    "id": "entrance",
+    "name": "Ingresso",
+    "integrated": true,
+    "connections": [
+      "living"
+    ],
+    "description": "Portone bloccato da Giulio e dal fumo.",
+    "provenance": "misto"
+  },
+  {
+    "id": "kitchen",
+    "name": "Cucina",
+    "integrated": true,
+    "connections": [
+      "living"
+    ],
+    "description": "Ori, lavello, piatti e ventaglio.",
+    "provenance": "misto"
+  },
+  {
+    "id": "stairs",
+    "name": "Scale",
+    "integrated": false,
+    "connections": [
+      "living",
+      "night_hall"
+    ],
+    "description": "Rampa scricchiolante; minigioco futuro facoltativo.",
+    "provenance": "misto"
+  },
+  {
+    "id": "pleasure_hall",
+    "name": "Corridoio del piacere",
+    "integrated": false,
+    "connections": [
+      "living",
+      "pleasure",
+      "storage",
+      "bath1",
+      "bath2",
+      "bath3",
+      "bath4"
+    ],
+    "description": "Passaggio compatto proposto; evento Rebecca.",
+    "provenance": "misto"
+  },
+  {
+    "id": "pleasure",
+    "name": "Stanza del piacere",
+    "integrated": false,
+    "connections": [
+      "pleasure_hall"
+    ],
+    "description": "JB e il telecomando senza pile.",
+    "provenance": "misto"
+  },
+  {
+    "id": "storage",
+    "name": "Magazzino / ripostiglio",
+    "integrated": false,
+    "connections": [
+      "pleasure_hall"
+    ],
+    "description": "Lo Spirito tra scatole e promesse.",
+    "provenance": "misto"
+  },
+  {
+    "id": "bath1",
+    "name": "Bagno 1",
+    "integrated": false,
+    "connections": [
+      "pleasure_hall"
+    ],
+    "description": "Cartello e rubinetto che conta male.",
+    "provenance": "misto"
+  },
+  {
+    "id": "bath2",
+    "name": "Bagno 2",
+    "integrated": false,
+    "connections": [
+      "pleasure_hall"
+    ],
+    "description": "Specchio e indizio facoltativo.",
+    "provenance": "misto"
+  },
+  {
+    "id": "bath3",
+    "name": "Bagno 3",
+    "integrated": false,
+    "connections": [
+      "pleasure_hall"
+    ],
+    "description": "Collocazione proposta di Gobbi.",
+    "provenance": "misto"
+  },
+  {
+    "id": "bath4",
+    "name": "Bagno 4",
+    "integrated": false,
+    "connections": [
+      "pleasure_hall",
+      "secret"
+    ],
+    "description": "Quadro e passaggio segreto facoltativo.",
+    "provenance": "misto"
+  },
+  {
+    "id": "secret",
+    "name": "Stanza segreta",
+    "integrated": false,
+    "connections": [
+      "bath4"
+    ],
+    "description": "Il Salvatore della Pazienza.",
+    "provenance": "misto"
+  },
+  {
+    "id": "night_hall",
+    "name": "Corridoio zona notte",
+    "integrated": false,
+    "connections": [
+      "stairs",
+      "bed1"
+    ],
+    "description": "Collega le camere, nessuna quest obbligatoria ulteriore.",
+    "provenance": "misto"
+  },
+  {
+    "id": "bed1",
+    "name": "Camera 1",
+    "integrated": false,
+    "connections": [
+      "night_hall",
+      "bed2"
+    ],
+    "description": "Tre HorcRox aprono il passaggio proposto.",
+    "provenance": "misto"
+  },
+  {
+    "id": "bed2",
+    "name": "Camera 2",
+    "integrated": false,
+    "connections": [
+      "bed1"
+    ],
+    "description": "Piano KJB; nessun omicidio.",
+    "provenance": "misto"
+  }
+]

@@ -1,0 +1,312 @@
+ESPORTATO — NON MODIFICARE QUESTO TXT
+Fonte unica: content/dialogues/it/jb.json
+Comando: npm run content:export
+JB — il potere del telecomando
+Espansioni creative [PROPOSTA]; battute della fonte riconoscibili in provenienza misto/fonte. Stati e diramazioni limitati al modello v0.1.
+
+[NODO: jb.post]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: post_finale
+CONDIZIONE: [{"op":"flag","id":"epilogue_done","value":true}]
+TESTO: «Sei uscito e rientrato. Hai capito il rilassamento circolare.»
+SCELTA close (azione): Continua
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: jb.all_relics]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: tre_horcrox
+CONDIZIONE: [{"op":"relic","id":"ladle","value":true},{"op":"relic","id":"remote","value":true},{"op":"relic","id":"cup","value":true}]
+TESTO: «Mestolo, telecomando, tazza. Il kit completo per non alzarsi mai più. Stai usando male il potenziale.»
+SCELTA close (azione): Continuo a esplorare
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: jb.repeat]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: completata, gia_consegnato, ripetizione
+CONDIZIONE: [{"op":"flag","id":"jb_done","value":true}]
+TESTO: «Il Telecomando è già tuo. Per un minuto ho pensato di alzarmi a cambiare canale. Terribile.»
+SCELTA rebecca (azione): Commenta l’arrivo di Rebecca
+  CONDIZIONE: [{"op":"flag","id":"rebecca_seen","value":true}]
+  CONSEGUENZA: nessuna
+  VAI A: jb.after_rebecca
+SCELTA close (azione): Continua
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: jb.first]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: fonte
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: primo_incontro, non_disponibile, attiva
+CONDIZIONE: nessuna
+TESTO: «Shhh. Stiamo facendo il rilassamento avanzato.»
+SCELTA talk (azione): Parla
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.talk
+SCELTA offer (azione): Offri
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.offer
+SCELTA remember (azione): Ricorda
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.remember
+SCELTA flee (azione): Scappa
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.flee
+
+[NODO: jb.talk]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: jb.defeat
+STATI: parla
+CONDIZIONE: nessuna
+TESTO: «Lo schermo è spento. JB lo guarda con concentrazione impeccabile.»
+SCELTA serious (seria): Posso interromperti un minuto?
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"trust","delta":3}]
+  VAI A: jb.respect
+SCELTA meme (meme): È il canale del silenzio assoluto?
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-2}]
+  VAI A: jb.silence
+SCELTA absurd (assurda): Premo il divano per cambiare canale.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-3}]
+  VAI A: jb.sofa
+
+[NODO: jb.respect]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: raccordo
+CONDIZIONE: nessuna
+TESTO: «Un minuto sì. Il Telecomando però aspetta le pile. Io aspetto tutto il resto.»
+SCELTA offer (azione): Parliamo delle pile
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.offer
+
+[NODO: jb.silence]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: errore
+CONDIZIONE: nessuna
+TESTO: «È una stagione sperimentale. Niente spoiler.»
+SCELTA back (azione): Torno al punto
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.first
+
+[NODO: jb.sofa]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: errore
+CONDIZIONE: nessuna
+TESTO: «Il divano ha solo un canale: seduto.»
+SCELTA back (azione): Riprovo da in piedi
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.first
+
+[NODO: jb.offer]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: jb.defeat
+STATI: offerta
+CONDIZIONE: nessuna
+TESTO: «Senza batterie il Potere è un soprammobile lungo.»
+SCELTA batteries (azione): Inserisci le batterie
+  CONDIZIONE: [{"op":"item","id":"batteries","value":true}]
+  CONSEGUENZA: [{"op":"flag","id":"jb_active","value":true}]
+  VAI A: jb.power
+SCELTA wrong (azione): Gli mostro qualcos’altro
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-2}]
+  VAI A: jb.wrong
+SCELTA back (azione): Le cerco dallo Spirito
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.first
+
+[NODO: jb.wrong]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: offerta_sbagliata
+CONDIZIONE: nessuna
+TESTO: «Se entra nel vano pile stiamo sbagliando qualcosa.»
+SCELTA back (azione): Rimetto via l’oggetto
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.first
+
+[NODO: jb.power]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: misto
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: jb.defeat
+STATI: raccordo
+CONDIZIONE: nessuna
+TESTO: «Questo non è un telecomando, è il Potere. Ora dimmi perché dovrei alzare il volume della conversazione.»
+SCELTA reason (seria): Per uscire senza portarmi via il divano.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"trust","delta":3}]
+  VAI A: jb.won
+SCELTA meme (meme): Il silenzio ha finito le puntate.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-2}]
+  VAI A: jb.silence
+SCELTA absurd (assurda): Nomino il divano ministro degli esteri.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-3}]
+  VAI A: jb.sofa
+
+[NODO: jb.remember]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: ricordo
+CONDIZIONE: nessuna
+TESTO: «Lo Spirito ti ha promesso qualcosa? Di solito non serve la parte dopo «qualcosa».»
+SCELTA shared (azione): Ricordo quella cena lunghissima
+  CONDIZIONE: [{"op":"memory","id":"shared_dinner","value":true}]
+  CONSEGUENZA: [{"op":"stat","id":"trust","delta":2}]
+  VAI A: jb.recall
+SCELTA none (azione): Non ho ancora quel ricordo
+  CONDIZIONE: [{"op":"memory","id":"shared_dinner","value":false}]
+  CONSEGUENZA: nessuna
+  VAI A: jb.no_memory
+SCELTA back (azione): Parliamo
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.first
+
+[NODO: jb.recall]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: raccordo
+CONDIZIONE: nessuna
+TESTO: «Eravamo tutti qui. La televisione era accesa e nessuno la guardava. Va bene, parliamo: ma prima le pile.»
+SCELTA offer (azione): Mostra le pile
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.offer
+
+[NODO: jb.no_memory]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: ricordo_assente
+CONDIZIONE: nessuna
+TESTO: «Guarda la Polaroid in salotto. Si vede il divano: è il testimone più attendibile.»
+SCELTA back (azione): Torno alla conversazione
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: jb.first
+
+[NODO: jb.flee]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: fuga
+CONDIZIONE: nessuna
+TESTO: «Chiudi piano. La stanza ha appena raggiunto la temperatura ideale di pigrizia.»
+SCELTA leave (azione): Esco in silenzio
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"advance","minutes":2}]
+  VAI A: TERMINE
+
+[NODO: jb.defeat]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: sconfitta, retry
+CONDIZIONE: nessuna
+TESTO: «La conversazione è entrata in standby. Nessun danno: riparte quando vuoi.»
+SCELTA retry (azione): Riaccendo il dialogo
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"resetDuel"},{"op":"advance","minutes":5}]
+  VAI A: jb.first
+SCELTA leave (azione): Mi prendo una pausa
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: jb.won]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: vittoria
+CONDIZIONE: [{"op":"flag","id":"jb_active","value":true},{"op":"stat","id":"trust","min":3}]
+TESTO: «Prendilo. Una tacca basta per cambiare il destino. Poi, se trovi un canale interessante, chiamami.»
+SCELTA take (azione): Prendi il Telecomando Supremo
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"relic","id":"remote"},{"op":"flag","id":"jb_done","value":true},{"op":"advance","minutes":5}]
+  VAI A: TERMINE
+
+[NODO: jb.after_rebecca]
+SCENA: jb
+PARLANTE: jb
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: dopo_rebecca
+CONDIZIONE: [{"op":"flag","id":"rebecca_seen","value":true}]
+TESTO: «Rebecca ha alzato il volume della stanza. Io non ho toccato niente.»
+SCELTA close (azione): Continuo a esplorare
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+STATI NON APPLICABILI
+prima/dopo Rebecca nella demo: L’evento scenico di Rebecca è fuori dalla demo; il flag orario è solo predisposto. I commenti successivi sono scritti e non integrati.

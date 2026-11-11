@@ -1,0 +1,344 @@
+ESPORTATO — NON MODIFICARE QUESTO TXT
+Fonte unica: content/dialogues/it/baldi.json
+Comando: npm run content:export
+Baldi — tre domande, nessun quaderno obbligatorio
+Espansioni creative [PROPOSTA]; battute della fonte riconoscibili in provenienza misto/fonte. Stati e diramazioni limitati al modello v0.1.
+
+[NODO: baldi.post]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: post_finale
+CONDIZIONE: [{"op":"flag","id":"epilogue_done","value":true}]
+TESTO: «La cena infinita aveva un problema: non potevo fare l’appello della fine.»
+SCELTA close (azione): Continua
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: baldi.all_relics]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: tre_horcrox
+CONDIZIONE: [{"op":"relic","id":"ladle","value":true},{"op":"relic","id":"remote","value":true},{"op":"relic","id":"cup","value":true}]
+TESTO: «Hai completato la raccolta. Come compito per casa: trova il Piano KJB. Sì, sei già a casa.»
+SCELTA close (azione): Continuo a esplorare
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: baldi.repeat]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: misto
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: completata, ripetizione, gia_consegnato
+CONDIZIONE: [{"op":"flag","id":"baldi_done","value":true}]
+TESTO: «Ottimo lavoro! Anche se non mi piace. La Tazza è tua: non somministrerò un quarto problema.»
+SCELTA close (azione): Continua
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: baldi.demo_boundary]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: demo; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: confine_demo
+CONDIZIONE: [{"op":"flag","id":"demo_done","value":false}]
+TESTO: «Il compito di oggi è in cucina. Le mie domande arrivano nel prossimo capitolo.»
+SCELTA close (azione): Continua
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: baldi.before]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: prima_rebecca, non_disponibile
+CONDIZIONE: [{"op":"flag","id":"rebecca_seen","value":false}]
+TESTO: «Prima delle sei non ricevo studenti. Dopo le sei valuto se riceverli.»
+SCELTA close (azione): Continua
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: baldi.no_clue]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: non_disponibile, dopo_rebecca
+CONDIZIONE: [{"op":"flag","id":"gobbi_done","value":false}]
+TESTO: «Rebecca mi distrae, ma tu non hai ancora gli appunti. Gobbi, bagno 3. Non costringermi a consigliartelo due volte.»
+SCELTA close (azione): Continua
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: baldi.first]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: fonte
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: primo_incontro, attiva, dopo_rebecca
+CONDIZIONE: nessuna
+TESTO: «Bravi ragazzi, prendete i quaderni. Domanda numero uno.»
+SCELTA talk (azione): Parla
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: baldi.talk
+SCELTA offer (azione): Offri
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: baldi.offer
+SCELTA remember (azione): Ricorda
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: baldi.remember
+SCELTA flee (azione): Scappa
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: baldi.flee
+
+[NODO: baldi.talk]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: baldi.defeat
+STATI: parla
+CONDIZIONE: nessuna
+TESTO: «La penna batte sul tavolo. Rebecca fa cadere un sacchetto. La penna perde il tempo.»
+SCELTA serious (seria): Ascolto le tre domande.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: baldi.q1
+SCELTA meme (meme): La verifica è anche in streaming?
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-2}]
+  VAI A: baldi.streaming
+SCELTA absurd (assurda): Porto il quaderno in bagno per sicurezza.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-3}]
+  VAI A: baldi.notebook
+
+[NODO: baldi.streaming]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: errore
+CONDIZIONE: nessuna
+TESTO: «Solo in presenza. Purtroppo per entrambi.»
+SCELTA back (azione): Riprovo
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: baldi.first
+
+[NODO: baldi.notebook]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: errore
+CONDIZIONE: nessuna
+TESTO: «È già un argomento avanzato. Torna all’ascolto.»
+SCELTA back (azione): Riprovo
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: baldi.first
+
+[NODO: baldi.q1]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: baldi.defeat
+STATI: enigma_1
+CONDIZIONE: nessuna
+TESTO: «Prima domanda: quando devi rispondere? Rispondi solo dopo il mio via. … Via.»
+SCELTA wait (azione): Ho aspettato il via: rispondo adesso.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"trust","delta":1}]
+  VAI A: baldi.q2
+SCELTA early (azione): Dico che avrei risposto prima del via.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-2}]
+  VAI A: baldi.error
+
+[NODO: baldi.q2]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: baldi.defeat
+STATI: enigma_2
+CONDIZIONE: nessuna
+TESTO: «Se divido sei biscotti in parti uguali fra tre persone, quanti biscotti riceve ciascuna?»
+SCELTA two (azione): Due biscotti a persona.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"trust","delta":1}]
+  VAI A: baldi.q3
+SCELTA six (azione): Sei biscotti a persona.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-2}]
+  VAI A: baldi.error
+SCELTA zero (azione): Zero, perché Tommy li ha mangiati.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-2}]
+  VAI A: baldi.error
+
+[NODO: baldi.q3]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: baldi.defeat
+STATI: enigma_3
+CONDIZIONE: nessuna
+TESTO: «Sul tavolo ci sono tre tazze. Ne porti via due. Quante tazze rimangono sul tavolo?»
+SCELTA one (azione): Una tazza sul tavolo.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"trust","delta":1}]
+  VAI A: baldi.won
+SCELTA two (azione): Due tazze sul tavolo.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-2}]
+  VAI A: baldi.error
+SCELTA three (azione): Tre: nego il trasporto.
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-2}]
+  VAI A: baldi.error
+
+[NODO: baldi.error]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: misto
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: errore, retry
+CONDIZIONE: nessuna
+TESTO: «Hai sbagliato. Che peccato. Rileggi gli appunti: non ti tolgo né oggetti né possibilità.»
+SCELTA retry (azione): Riparto dalla prima domanda
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: baldi.q1
+
+[NODO: baldi.offer]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: baldi.defeat
+STATI: offerta, offerta_sbagliata
+CONDIZIONE: nessuna
+TESTO: «La verifica non si corrompe. Il sottobicchiere non vale come giustificazione.»
+SCELTA back (azione): Tengo i miei oggetti
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-1}]
+  VAI A: baldi.first
+
+[NODO: baldi.remember]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: ricordo
+CONDIZIONE: nessuna
+TESTO: «Puoi consultare gli appunti. Non chiamarlo suggerimento: chiamalo manutenzione della memoria.»
+SCELTA clue (azione): Leggo: aspetta il via / due / una
+  CONDIZIONE: [{"op":"memory","id":"gobbi_clue","value":true}]
+  CONSEGUENZA: nessuna
+  VAI A: baldi.q1
+SCELTA none (azione): Non ho gli appunti
+  CONDIZIONE: [{"op":"memory","id":"gobbi_clue","value":false}]
+  CONSEGUENZA: nessuna
+  VAI A: baldi.no_memory
+SCELTA back (azione): Torno al dialogo
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: baldi.first
+
+[NODO: baldi.no_memory]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: ricordo_assente
+CONDIZIONE: nessuna
+TESTO: «Gobbi ti ha lasciato un indizio al contrario. Rebecca sa dove cercarlo.»
+SCELTA leave (azione): Vado a informarmi
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: baldi.flee]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: baldi.defeat
+STATI: fuga
+CONDIZIONE: nessuna
+TESTO: «La musica nella tua testa accelera. Baldi apre il registro. Puoi comunque interrompere: nessuna porta si chiude.»
+SCELTA stay (azione): Resto
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"stat","id":"patience","delta":-1}]
+  VAI A: baldi.first
+SCELTA leave (azione): Interrompo il duello
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"advance","minutes":3}]
+  VAI A: TERMINE
+
+[NODO: baldi.defeat]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: sconfitta, retry
+CONDIZIONE: nessuna
+TESTO: «Per oggi basta ansia. La Tazza resta qui. Anche le domande: nessuno le ruba.»
+SCELTA retry (azione): Riprova da capo
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"resetDuel"},{"op":"advance","minutes":5}]
+  VAI A: baldi.first
+SCELTA leave (azione): Esco dal dialogo
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: baldi.won]
+SCENA: baldi
+PARLANTE: baldi
+PROVENIENZA: misto
+INTEGRAZIONE: solo scritto; INGRESSO: no
+A PAZIENZA ZERO: nessuna transizione
+STATI: vittoria
+CONDIZIONE: nessuna
+TESTO: «Ottimo lavoro! Anche se non mi piace. Prendi la Tazza Eterna. Conserva gli appunti: non si sa mai.»
+SCELTA take (azione): Prendi la Tazza
+  CONDIZIONE: nessuna
+  CONSEGUENZA: [{"op":"relic","id":"cup"},{"op":"flag","id":"baldi_done","value":true},{"op":"advance","minutes":5}]
+  VAI A: TERMINE
+
+STATI NON APPLICABILI
+offerta_giusta: Il progresso richiede rispettivamente il favore, la decodifica o le risposte. Gli oggetti non sostituiscono la prova e le offerte sbagliate non li consumano.

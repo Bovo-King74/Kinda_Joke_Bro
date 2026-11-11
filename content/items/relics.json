@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ladle",
+    "name": "Mestolo del Destino",
+    "description": "[PROPOSTA] Nel finale dimezza il caos."
+  },
+  {
+    "id": "remote",
+    "name": "Telecomando Supremo",
+    "description": "[PROPOSTA] Nel finale ferma Giulio per cinque secondi."
+  },
+  {
+    "id": "cup",
+    "name": "Tazza Eterna",
+    "description": "[PROPOSTA] Nel finale ripristina la concentrazione."
+  }
+]

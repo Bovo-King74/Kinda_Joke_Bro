@@ -1,0 +1,176 @@
+ESPORTATO — NON MODIFICARE QUESTO TXT
+Fonte unica: content/dialogues/it/heroes.json
+Comando: npm run content:export
+Protagonisti — voci proposte
+Espansioni creative [PROPOSTA]; battute della fonte riconoscibili in provenienza misto/fonte. Stati e diramazioni limitati al modello v0.1.
+
+[NODO: heroes.orfeo_selection]
+SCENA: heroes
+PARLANTE: orfeo
+PROVENIENZA: proposta
+INTEGRAZIONE: demo; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: selection
+CONDIZIONE: [{"op":"hero","id":"orfeo"}]
+TESTO: «Orfeo Pozzani. Se c’è un’uscita, cominciamo da quella.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.orfeo_wake]
+SCENA: heroes
+PARLANTE: orfeo
+PROVENIENZA: proposta
+INTEGRAZIONE: demo; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: wake
+CONDIZIONE: [{"op":"hero","id":"orfeo"}]
+TESTO: «Mi sono addormentato cinque minuti. La casa ha sviluppato una mitologia.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.orfeo_observation]
+SCENA: heroes
+PARLANTE: orfeo
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: observation
+CONDIZIONE: [{"op":"hero","id":"orfeo"}]
+TESTO: «Un mestolo. Quindi la profezia aveva un cassetto.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.orfeo_reply]
+SCENA: heroes
+PARLANTE: orfeo
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: reply
+CONDIZIONE: [{"op":"hero","id":"orfeo"}]
+TESTO: «Posso aspettare. La masticazione ha i suoi diritti.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.matteo_selection]
+SCENA: heroes
+PARLANTE: matteo
+PROVENIENZA: proposta
+INTEGRAZIONE: demo; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: selection
+CONDIZIONE: [{"op":"hero","id":"matteo"}]
+TESTO: «Matteo Massagrandi. Prima la foto, poi eventualmente il panico.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.matteo_wake]
+SCENA: heroes
+PARLANTE: matteo
+PROVENIENZA: proposta
+INTEGRAZIONE: demo; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: wake
+CONDIZIONE: [{"op":"hero","id":"matteo"}]
+TESTO: «Ho fotografato il divano ieri. Oggi sono parte dell’arredamento.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.matteo_observation]
+SCENA: heroes
+PARLANTE: matteo
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: observation
+CONDIZIONE: [{"op":"hero","id":"matteo"}]
+TESTO: «Il Mestolo entra nell’album. Pagina: archeologia della cucina.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.matteo_reply]
+SCENA: heroes
+PARLANTE: matteo
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: reply
+CONDIZIONE: [{"op":"hero","id":"matteo"}]
+TESTO: «Aspetta, questa l’ho già fotografata: dopo il boccone ascolta.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.giovanni_selection]
+SCENA: heroes
+PARLANTE: giovanni
+PROVENIENZA: proposta
+INTEGRAZIONE: demo; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: selection
+CONDIZIONE: [{"op":"hero","id":"giovanni"}]
+TESTO: «Giovanni Elia Boniotto. Vorrei una spiegazione. Anche approssimativa.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.giovanni_wake]
+SCENA: heroes
+PARLANTE: giovanni
+PROVENIENZA: proposta
+INTEGRAZIONE: demo; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: wake
+CONDIZIONE: [{"op":"hero","id":"giovanni"}]
+TESTO: «Portone chiuso, casa piena. Sono sveglio o è un verbale?»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.giovanni_observation]
+SCENA: heroes
+PARLANTE: giovanni
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: observation
+CONDIZIONE: [{"op":"hero","id":"giovanni"}]
+TESTO: «Chiedo che il titolo di Mestolo sia messo per iscritto.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+[NODO: heroes.giovanni_reply]
+SCENA: heroes
+PARLANTE: giovanni
+PROVENIENZA: proposta
+INTEGRAZIONE: solo scritto; INGRESSO: sì
+A PAZIENZA ZERO: nessuna transizione
+STATI: reply
+CONDIZIONE: [{"op":"hero","id":"giovanni"}]
+TESTO: «Facciamo una cosa alla volta. Tu mastichi, poi mi spieghi.»
+SCELTA close (azione): Va bene
+  CONDIZIONE: nessuna
+  CONSEGUENZA: nessuna
+  VAI A: TERMINE
+
+STATI NON APPLICABILI
+offerta/fuga: Le voci del protagonista accompagnano le scene, non formano un duello separato.
