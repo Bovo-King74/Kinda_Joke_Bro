@@ -1,0 +1,28 @@
+{
+  "name": "kjb-murder-mistery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "content:validate": "tsx scripts/content.ts validate",
+    "content:export": "tsx scripts/content.ts export",
+    "content:check": "tsx scripts/content.ts check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build": "npm run typecheck && npm run content:check && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "npm run content:validate && npm run test && npm run build"
+  },
+  "dependencies": { "phaser": "3.90.0", "zod": "4.6.7" },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "24.10.1",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}
