@@ -6,7 +6,7 @@ I 13 file JSON in `content/dialogues/it/` sono l’unica fonte editabile dei dia
 
 188 nodi coprono prologo, tre protagonisti, otto NPC, ambiente, rivelazione ed epilogo. I nodi hanno condizioni, scelte, effetti, destinazioni, ingressi e transizioni di sconfitta. Il validatore verifica il grafo statico senza promettere di dimostrare ogni combinazione logica. I test seguono i percorsi critici, incluso il finale come esecuzione dei dati **senza** renderer: ciò non equivale a un finale giocabile.
 
-La [matrice completa](COVERAGE.md) associa personaggio, stato, nodo, TXT e integrazione. I raccordi senza tag sono comunque esportati. Il deposito pieno è trasversale a ogni ricompensa (`environment.inventory_full` e messaggio UI); gli indizi e le memorie non occupano slot. Gli stati non pertinenti hanno una ragione nei `notApplicable` dei singoli copioni.
+La [matrice completa](../COVERAGE.md) associa personaggio, stato, nodo, TXT e integrazione. I raccordi senza tag sono comunque esportati. Il deposito pieno è trasversale a ogni ricompensa (`environment.inventory_full` e messaggio UI); gli indizi e le memorie non occupano slot. Gli stati non pertinenti hanno una ragione nei `notApplicable` dei singoli copioni.
 
 ## Cronologia e prerequisiti
 

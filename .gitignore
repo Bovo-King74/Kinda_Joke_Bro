@@ -7,6 +7,3 @@ test-results/
 .taste-skill/
 .DS_Store
 *.local
-
-# Input originale lasciato nella radice; copia identica e tracciata in docs/source/.
-/KJB_Murder_Mistery (1).docx

@@ -6,6 +6,50 @@ Un’avventura 2D dall’alto nell’Oikia: ti svegli sul divano, Giulio blocca 
 
 ![Menu della demo](docs/qa/menu-desktop.png)
 
+## Dove trovare i file importanti
+
+| Cosa cerchi | Percorso |
+| --- | --- |
+| **Documento originale e fotografie estratte** | [docs/source/](docs/source/) — DOCX, trascrizione e `media/` |
+| **Prompt per l’evoluzione futura** | [docs/briefs/Prompt_Codex_KJB_Evoluzione.md](docs/briefs/Prompt_Codex_KJB_Evoluzione.md) — specifica futura, non descrizione di funzionalità già implementate |
+| **Dialoghi da modificare** | [content/dialogues/it/](content/dialogues/it/) — JSON canonici |
+| Personaggi, oggetti, reliquie, stanze e quest | [content/](content/) — cataloghi JSON divisi per argomento |
+| **Codice del gioco** | [src/](src/) — avvio in `main.ts` |
+| Regole, inventario e salvataggi | [src/domain/](src/domain/) |
+| Mappe, collisioni, personaggi e disegno degli ambienti | [src/game/](src/game/) — `maps.ts`, `HouseScene.ts`, `art.ts` |
+| Menu, dialoghi, stili e audio | [src/ui/](src/ui/) — `App.ts`, `styles.css`, `audio.ts` |
+| Asset statici caricabili dal browser | [public/assets/](public/assets/) — attualmente la favicon; gli sprite sono disegnati in codice |
+| Design del gioco, trama e grafica/audio | [docs/design/](docs/design/) |
+| Piano, roadmap e decisioni | [docs/planning/](docs/planning/) |
+| Architettura e guida per modificare i contenuti | [docs/technical/](docs/technical/) |
+| Risultati delle verifiche e screenshot | [docs/QA.md](docs/QA.md) e [docs/qa/](docs/qa/) |
+| Copioni leggibili esportati | [narrative/scripts/it/](narrative/scripts/it/) — non modificarli a mano |
+| Test automatici | [tests/](tests/) — dominio in `domain.test.ts`, browser in `e2e/` |
+| Esportazione e validazione | [scripts/](scripts/) — `content.ts` ed `extract_source.py` |
+
+```text
+content/          Contenuti modificabili del gioco
+src/              Codice TypeScript: domain, game, ui
+public/assets/    File statici distribuiti con il gioco
+docs/
+  briefs/         Richieste e specifiche di evoluzione
+  source/         Fonti originali e immagini estratte
+  design/         Regole, narrativa, grafica e audio
+  planning/       Piano, roadmap e decisioni
+  technical/      Architettura e guide operative
+  qa/             Screenshot delle verifiche
+  QA.md           Rapporto di collaudo
+  COVERAGE.md     Matrice generata dai JSON
+narrative/        Copioni generati, consultabili senza leggere JSON
+scripts/          Strumenti per contenuti e fonti
+tests/            Test di dominio e browser
+.github/          Controlli automatici su GitHub
+```
+
+Nella radice restano README, istruzioni per gli agenti, pagina di avvio e configurazioni degli strumenti. `package.json` contiene i comandi; `package-lock.json` fissa le dipendenze e va conservato. `node_modules/` contiene le dipendenze installate. `dist/` viene ricreata dalla build e `test-results/` dai test: non sono sorgenti e non vengono versionate.
+
+Il DOCX duplicato nella radice è stato rimosso dopo verifica SHA-256: la copia completa resta in `docs/source/`. I percorsi citati nel brief conservato descrivono la struttura precedente; usa questa mappa per trovare i documenti spostati.
+
 ## Avvio
 
 Verificato su macOS con Node **24.21.0**, npm **11.12.1** e Google Chrome. Richiesto Node ≥22.12; nessuna chiave API, account o servizio esterno.
@@ -67,14 +111,14 @@ Impostazioni: musica ed effetti separati, mute persistente, testo grande, contra
 | Tutta la trama, enigmi di Gobbi/Baldi e finale | **Scritti e validati, non giocabili** oltre Ori |
 | Altre stanze e gara finale contro Giulio | Dati/progetto; rendering e minigiochi futuri |
 
-Salvataggio sul dispositivo: automatico dopo azioni e cambi stanza, ogni 15 secondi durante l’esplorazione e manuale in pausa. Un salvataggio corrotto/incompatibile è protetto; una nuova partita ne conserva prima una copia locale. Vedi [architettura](docs/ARCHITECTURE.md).
+Salvataggio sul dispositivo: automatico dopo azioni e cambi stanza, ogni 15 secondi durante l’esplorazione e manuale in pausa. Un salvataggio corrotto/incompatibile è protetto; una nuova partita ne conserva prima una copia locale. Vedi [architettura](docs/technical/ARCHITECTURE.md).
 
 ## Modificare e continuare
 
-I testi si modificano **solo** in [`content/dialogues/it/`](content/dialogues/it/). `npm run content:export` produce i 13 copioni TXT in [`narrative/scripts/it/`](narrative/scripts/it/) e la [matrice di copertura](docs/COVERAGE.md). Non modificare gli export a mano.
+I testi si modificano **solo** in [`content/dialogues/it/`](content/dialogues/it). `npm run content:export` produce i 13 copioni TXT in [`narrative/scripts/it/`](narrative/scripts/it) e la [matrice di copertura](docs/COVERAGE.md). Non modificare gli export a mano.
 
-Leggi la [guida ai contenuti](docs/CONTENT_GUIDE.md), il [disegno del gioco](docs/GAME_DESIGN.md), la [guida narrativa con soluzioni](docs/NARRATIVE.md), le [decisioni aperte](docs/DECISIONS.md) e gli [esiti QA](docs/QA.md).
+Leggi la [guida ai contenuti](docs/technical/CONTENT_GUIDE.md), il [disegno del gioco](docs/design/GAME_DESIGN.md), la [guida narrativa con soluzioni](docs/design/NARRATIVE.md), le [decisioni aperte](docs/planning/DECISIONS.md) e gli [esiti QA](docs/QA.md).
 
 Da confermare: identità/distinzione Giovanni–JB, personalità proposte, topologia, reliquie e finale della cena. Prossima milestone: rendere giocabile il ciclo **Polaroid → Spirito → Batterie → JB → secondo HorcRox**.
 
-La [fonte originale e le trascrizioni](docs/source/) sono conservate. Grafica e motivo audio della demo sono originali e sostituibili; la traccia nominata nel DOCX non è stata fornita né recuperata. Nessun sito è stato pubblicato: questo progetto si esegue localmente e viene versionato su GitHub.
+La [fonte originale e le trascrizioni](docs/source) sono conservate. Grafica e motivo audio della demo sono originali e sostituibili; la traccia nominata nel DOCX non è stata fornita né recuperata. Nessun sito è stato pubblicato: questo progetto si esegue localmente e viene versionato su GitHub.
