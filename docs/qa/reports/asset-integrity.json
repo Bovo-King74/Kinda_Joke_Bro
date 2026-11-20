@@ -1,0 +1,6986 @@
+[
+  {
+    "path": "Anteprima.html",
+    "ok": true
+  },
+  {
+    "path": "LEGGIMI.md",
+    "ok": true
+  },
+  {
+    "path": "audio/audio_manifest.json",
+    "ok": true
+  },
+  {
+    "path": "audio/music/01_due_minuti.mid",
+    "ok": true
+  },
+  {
+    "path": "audio/music/01_due_minuti.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/music/01_due_minuti.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/music/02_oikia_in_giro.mid",
+    "ok": true
+  },
+  {
+    "path": "audio/music/02_oikia_in_giro.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/music/02_oikia_in_giro.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/music/03_cornice_in_fuga.mid",
+    "ok": true
+  },
+  {
+    "path": "audio/music/03_cornice_in_fuga.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/music/03_cornice_in_fuga.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/music/04_aura_di_jb.mid",
+    "ok": true
+  },
+  {
+    "path": "audio/music/04_aura_di_jb.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/music/04_aura_di_jb.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/music/05_borlotti_a_tempo.mid",
+    "ok": true
+  },
+  {
+    "path": "audio/music/05_borlotti_a_tempo.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/music/05_borlotti_a_tempo.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/music/06_ancora_un_pushup.mid",
+    "ok": true
+  },
+  {
+    "path": "audio/music/06_ancora_un_pushup.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/music/06_ancora_un_pushup.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/music/07_pulizie_finali.mid",
+    "ok": true
+  },
+  {
+    "path": "audio/music/07_pulizie_finali.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/music/07_pulizie_finali.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/music/08_bro_apparecchia.mid",
+    "ok": true
+  },
+  {
+    "path": "audio/music/08_bro_apparecchia.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/music/08_bro_apparecchia.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/rhythm_cues.json",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/aura_hit.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/aura_hit.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/brush_sweep.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/brush_sweep.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/camera_shutter.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/camera_shutter.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/clock_tick.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/clock_tick.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/clue_found.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/clue_found.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/door_open.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/door_open.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/footstep_cotto.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/footstep_cotto.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/footstep_legno.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/footstep_legno.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/horcrox_found.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/horcrox_found.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/item_pickup.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/item_pickup.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/page_turn.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/page_turn.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/quest_complete.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/quest_complete.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/retry.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/retry.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/rhythm_cue.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/rhythm_cue.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/ui_back.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/ui_back.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/ui_confirm.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/ui_confirm.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/ui_move.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/ui_move.wav",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/ventilation_start.ogg",
+    "ok": true
+  },
+  {
+    "path": "audio/sfx/ventilation_start.wav",
+    "ok": true
+  },
+  {
+    "path": "catalog.json",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/power_nap/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/power_nap/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/power_nap/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/power_nap/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/power_nap/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/power_nap/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/power_nap/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/power_nap/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/power_nap/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/power_nap/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/power_nap/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/power_nap/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/power_nap/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/power_nap/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/power_nap/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/power_nap/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/previews/power_nap.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/andrea_vignato/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/speech/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/speech/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/speech/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/speech/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/speech/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/speech/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/speech/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/speech/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/speech/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/speech/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/speech/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/speech/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/speech/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/speech/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/speech/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/speech/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/previews/speech.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/berlusconi/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/guitar/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/guitar/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/guitar/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/guitar/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/guitar/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/guitar/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/guitar/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/guitar/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/guitar/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/guitar/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/guitar/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/guitar/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/guitar/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/guitar/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/guitar/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/guitar/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/previews/guitar.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/davide_crema/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pushup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pushup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pushup/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pushup/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pushup/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pushup/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pushup/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/pushup/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pushup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pushup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pushup/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pushup/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pushup/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pushup/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pushup/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/pushup/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/previews/pushup.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/federico_perazzani/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/discover/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/discover/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/discover/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/discover/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/discover/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/discover/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/discover/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/discover/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/discover/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/discover/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/discover/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/discover/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/discover/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/discover/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/discover/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/discover/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/previews/discover.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/giovanni_elia_boniotto/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/sweep/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/sweep/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/sweep/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/sweep/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/sweep/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/sweep/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/sweep/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/sweep/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/sweep/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/sweep/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/sweep/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/sweep/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/sweep/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/sweep/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/sweep/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/sweep/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/previews/sweep.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/giulio_foscarin/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/read/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/read/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/read/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/read/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/read/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/read/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/read/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/read/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/read/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/read/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/read/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/read/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/read/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/read/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/read/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/read/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/previews/read.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/jb/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/photo/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/photo/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/photo/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/photo/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/photo/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/photo/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/photo/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/photo/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/photo/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/photo/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/photo/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/photo/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/photo/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/photo/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/photo/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/photo/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/previews/photo.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/matteo_massagrandi/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/dash/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/dash/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/dash/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/dash/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/dash/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/dash/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/dash/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/dash/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/dash/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/dash/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/dash/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/dash/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/dash/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/dash/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/dash/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/dash/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/previews/dash.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/orfeo_pozzani/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/cook/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/cook/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/cook/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/cook/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/cook/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/cook/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/cook/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/cook/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/cook/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/cook/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/cook/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/cook/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/cook/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/cook/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/cook/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/cook/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/previews/cook.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/ori_leonardo_andres/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/cheer/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/cheer/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/cheer/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/cheer/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/cheer/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/cheer/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/cheer/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/cheer/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/cheer/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/cheer/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/cheer/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/cheer/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/cheer/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/cheer/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/cheer/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/cheer/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/previews/cheer.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/samuele_gobbi/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/animations.json",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/atlas.json",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/atlas.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/atlas_master.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/eat/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/eat/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/eat/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/eat/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/eat/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/eat/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/eat/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/eat/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/eat/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/eat/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/eat/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/eat/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/eat/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/eat/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/eat/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/eat/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/idle_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/idle_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/idle_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/idle_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/idle_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/idle_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/idle_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/idle_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/interact/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/interact/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/pickup/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/pickup/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/react/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/react/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/run_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/run_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/run_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/run_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/run_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/run_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/run_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/run_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/talk/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/talk/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_down/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_down/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_down/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_down/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_down/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_down/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_down/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_down/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_left/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_left/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_left/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_left/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_left/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_left/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_left/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_left/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_right/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_right/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_right/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_right/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_right/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_right/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_right/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_right/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_up/00.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_up/01.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_up/02.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_up/03.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_up/04.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_up/05.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_up/06.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/frames_master/walk_up/07.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/idle_preview.png",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/previews/eat.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/previews/walk_down.gif",
+    "ok": true
+  },
+  {
+    "path": "characters/tommaso_bianchini/source_sheet.png",
+    "ok": true
+  },
+  {
+    "path": "docs/GUIDA_IMPORTAZIONE.md",
+    "ok": true
+  },
+  {
+    "path": "docs/INTEGRAZIONE_README.md",
+    "ok": true
+  },
+  {
+    "path": "docs/README_precedente_fonte.md",
+    "ok": true
+  },
+  {
+    "path": "docs/VERIFICHE.md",
+    "ok": true
+  },
+  {
+    "path": "docs/audio_checks.json",
+    "ok": true
+  },
+  {
+    "path": "docs/package_checks.json",
+    "ok": true
+  },
+  {
+    "path": "docs/personaggi_anteprima.png",
+    "ok": true
+  },
+  {
+    "path": "docs/preview_checks.json",
+    "ok": true
+  },
+  {
+    "path": "docs/sprite_checks.json",
+    "ok": true
+  },
+  {
+    "path": "horcrox/borlotti/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "horcrox/borlotti/icon_128.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/borlotti/icon_256.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/borlotti/icon_32.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/borlotti/icon_64.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/borlotti/master.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/catalog.json",
+    "ok": true
+  },
+  {
+    "path": "horcrox/foscarinda/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "horcrox/foscarinda/icon_128.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/foscarinda/icon_256.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/foscarinda/icon_32.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/foscarinda/icon_64.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/foscarinda/master.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/jb_lettura/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "horcrox/jb_lettura/icon_128.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/jb_lettura/icon_256.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/jb_lettura/icon_32.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/jb_lettura/icon_64.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/jb_lettura/master.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/libro_del_piacere/generation_prompt.txt",
+    "ok": true
+  },
+  {
+    "path": "horcrox/libro_del_piacere/icon_128.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/libro_del_piacere/icon_256.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/libro_del_piacere/icon_32.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/libro_del_piacere/icon_64.png",
+    "ok": true
+  },
+  {
+    "path": "horcrox/libro_del_piacere/master.png",
+    "ok": true
+  },
+  {
+    "path": "source_manifest.json",
+    "ok": true
+  },
+  {
+    "path": "tools/compose_audio.py",
+    "ok": true
+  },
+  {
+    "path": "tools/prepare_sprites.py",
+    "ok": true
+  }
+]

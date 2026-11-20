@@ -1,0 +1,34 @@
+[
+  {
+    "id": "mef",
+    "name": "Mef",
+    "fullName": "Matteo Massagrandi",
+    "asset": "matteo_massagrandi",
+    "bonus": "Album fotografico con trascrizioni complete.",
+    "malus": "Comandi invertiti ogni 5 minuti, disattivabili."
+  },
+  {
+    "id": "nanni",
+    "name": "Nanni",
+    "fullName": "Giovanni Elia Boniotto",
+    "asset": "giovanni_elia_boniotto",
+    "bonus": "Nota gli oggetti nascosti e collega tre dettagli.",
+    "malus": "Tremolio ogni 3 minuti, disattivabile."
+  },
+  {
+    "id": "sbanghe",
+    "name": "Sbanghe",
+    "fullName": "Andrea Vignato",
+    "asset": "andrea_vignato",
+    "bonus": "Risposte extra e incoraggiamenti che recuperano Aura.",
+    "malus": "Power nap: rallenta per un minuto ogni 3 minuti."
+  },
+  {
+    "id": "orfy",
+    "name": "Orfy",
+    "fullName": "Orfeo Pozzani",
+    "asset": "orfeo_pozzani",
+    "bonus": "Scatto con Maiusc. Dopo 8 stanze: ritorno all’Ingresso.",
+    "malus": "Campo visivo ridotto ogni 4 minuti, disattivabile."
+  }
+]

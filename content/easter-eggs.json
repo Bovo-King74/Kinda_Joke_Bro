@@ -1,0 +1,28 @@
+[
+  {
+    "id": "vaso-in-ferie",
+    "room": "ingresso",
+    "label": "Leggi il cartellino del vaso",
+    "title": "Il vaso è in ferie",
+    "text": "«Agli avventurieri: oggi niente cocci. Le rupie sono finite; il vaso ha un contratto a tempo indeterminato.» Sotto, un disegno del vaso con il caschetto. Lo lasci intero. Per una volta, l'eroe è lui.",
+    "image": "vaso-in-ferie.png",
+    "alt": "Disegno in pixel art di un vaso con un caschetto giallo su uno sgabello.",
+    "proposal": true
+  },
+  {
+    "id": "aggiornamento-eterno",
+    "room": "salotto",
+    "label": "Controlla di nuovo il computer al 99%",
+    "title": "Manca soltanto un minuto",
+    "text": "Aggiornamento: 99%. Tempo rimanente: due minuti. Premi «Ricalcola»: tempo rimanente, due minuti e una riunione. Il computer è già un membro del KJB.",
+    "proposal": true
+  },
+  {
+    "id": "tesoro-del-lavello",
+    "room": "cucina",
+    "label": "Solleva il coperchio misterioso",
+    "title": "Hai trovato… un altro piatto",
+    "text": "Alzi il coperchio con entrambe le mani. Parte una fanfara immaginaria. Sotto c'è un piatto sporco e un biglietto: «Oggetto leggendario. Lavabile in lavastoviglie». Lo rimetti giù: la missione secondaria può aspettare.",
+    "proposal": true
+  }
+]

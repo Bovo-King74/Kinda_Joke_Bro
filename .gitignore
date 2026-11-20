@@ -1,9 +1,7 @@
 node_modules/
 dist/
-.vite/
-coverage/
-playwright-report/
+reference/
+*.zip
 test-results/
-.taste-skill/
+playwright-report/
 .DS_Store
-*.local

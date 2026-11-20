@@ -1,49 +1,66 @@
-# Architettura v0.1
+# Architettura
 
-## Confini
+## Stack e flusso
 
-- `src/domain/schema.ts`: schema Zod, ID permessi, unioni discriminate di condizioni ed effetti. Nessun `eval`.
-- `src/domain/content.ts`: carica i JSON tramite Vite e valida i cataloghi prima di usarli.
-- `state.ts`: stato serializzabile e orologio; `engine.ts`: condizioni, effetti, dialoghi, inventario, deposito e conclusione dei piatti. Nessun import di Phaser, DOM o storage.
-- `save.ts`: porta `StorageLike`, formato versionato e protezione dell’archivio. Testabile con una Map in memoria.
-- `src/game/maps.ts`: tre mappe, collisioni dei piedi e interazioni nominate. Separato dalle illustrazioni.
-- `art.ts`: raster originali in canvas, sprite a due frame; `HouseScene.ts`: presentazione Phaser, movimento continuo, animazione e prompt di prossimità.
-- `src/ui/App.ts`: menu, pannelli HTML semantici, focus, tastiera, timer dei piatti e connessione tra dominio e scena. `audio.ts` sintetizza il motivo originale tramite Web Audio.
+TypeScript + Vite + Phaser 3.90. Il DOM gestisce pannelli, controlli, form, dialoghi e minigiochi accessibili; Phaser gestisce il mondo 640×360 e i personaggi. Nessun backend o framework UI. Web Audio è separato dal motore grafico.
 
-Nessun framework UI aggiuntivo. Un’unica scena Phaser cambia lo sfondo: tre stanze non richiedono un sistema astratto di scene e plugin. I pannelli `dialog` offrono focus contenuto, pulsanti nativi e testo ad alta risoluzione; il canvas conserva lo stile pixel.
+`src/main.ts` avvia `App`. `App` possiede lo stato validato e un `Bridge` passato a `HouseScene`. La scena legge input e collisioni, aggiorna posizione, emette interazioni; le transazioni di inventario e trama restano in `src/domain/engine.ts`. I salvataggi serializzano lo stato, non oggetti Phaser o frame intermedi.
 
-## Flusso di un’azione
+| Modulo | Responsabilità |
+|---|---|
+| `content.ts` | Tipi e cataloghi JSON |
+| `engine.ts` | Stato iniziale, tempo, porte, oggetti, deposito, craft, quest, enigmi, finale |
+| `navigation.ts` | Hitbox piedi, ostacoli e ricerca del percorso su griglia di 8 px; grafo delle stanze |
+| `validation.ts` / `save.ts` | Validazione strutturale e spaziale, quattro slot, recovery e importazione di bundle |
+| `world.ts` / `objectives.ts` / `easterEggs.ts` | NPC per orario, bersaglio comune a prompt/input, stato dei punti, prossimi passi e scoperte facoltative |
+| `HouseScene.ts` | Caricamento, animazioni con durate per frame, camera, input, camminata e feedback |
+| `ui/App.ts` / `ui/screens/` | Coordinamento e focus / presenter di dialoghi, diario, mappa, zaino, salvataggi e opzioni |
+| `ui/challenges/` | Ciclo comune in `index.ts`, prove separate in `dance`, `dodge`, `micro`, `clean`; cancellazione dei callback obsoleti |
+| `audio/Mixer.ts` | Decodifica, loop, musica unica, mixer, mute, pause e posizione del tempo audio |
 
-Input DOM E/Spazio → prossimità nella scena → interazione → `startDialogue` seleziona il primo ingresso con condizioni vere → UI legge il nodo → `choose` valida la scelta e applica effetti su una copia → eventuale transizione di sconfitta → UI aggiorna taccuino/inventario → scena legge lo stato successivo.
+## Coordinate
 
-WASD/frecce sono continui e restano a Phaser. Le azioni discrete vengono gestite una volta per evento nativo: resettare i tasti di Phaser durante un cambio stanza poteva rielaborare eventi in coda e attraversare due porte con una pressione. Il percorso browser verifica il comportamento con pressioni brevi, senza ritardi artificiali nel tasto E.
+I dati di porte, punti e ostacoli usano coordinate di riferimento 640×360. Ogni stanza le converte nelle proprie dimensioni di mondo. Gli sprite restano frame 48×48, sagoma circa 32 px, origine 24/42. La collisione considera i piedi (12×6), non l’intero rettangolo trasparente. Il controllo contenuti verifica anche che tutti i punti possano essere raggiunti dalla prima porta.
 
-Gli effetti speciali ammessi sono segnali `dishes`, `pause`, `demo`, `boss`. I primi tre hanno un controller UI nella demo. `boss` è una specifica per il futuro; nessun ingresso di produzione raggiunge quei nodi. Il visualizzatore sviluppo legge i copioni senza applicare effetti.
+Le mappe grandi non vengono ridotte a una singola schermata. Phaser segue il protagonista con deadzone, limiti della stanza e coordinate di camera arrotondate. La UI rimane fuori dal canvas per mantenere leggibili i testi su mobile. Le fotografie/concept originali rimangono in `docs/source/`; solo le risorse runtime sono in `public/assets/`.
 
-## Stato e invarianti
+## Timer
 
-`version`, protagonista, stanza, posizione dei piedi, minuti interi, flag enumerati, `inventory` (≤5), `delivery`, `acquired`, reliquie uniche (≤3), memorie e barre del duello.
+- `tick`: un secondo di esplorazione attiva = un minuto di gioco.
+- Malus personali: contatore del solo movimento; niente avanzamento nei menu.
+- Rotazione quadro: esplorazione, congelata nel bagno corretto.
+- Esposizione: attiva nel retro delle sole tre stanze insidiose; soglia e ventilazione gratuite.
+- Ritmo: `AudioContext.currentTime`, cue JSON; la pausa conserva offset audio.
+- Boss: delta della prova, sospeso quando la pagina è nascosta o con il pulsante di pausa; non avanza l’orologio narrativo.
 
-`acquired` registra l’acquisizione storica: depositare o scambiare non cancella la provenienza. `give` è idempotente. `exchange` lavora su una copia, verifica l’oggetto da consegnare, libera il suo slot e assegna la ricompensa. Se fallisce, lo stato originale resta identico. Gli oggetti di deposito e tasca non si sovrappongono. Le memorie sono indipendenti dagli oggetti scambiati.
+I callback delle prove vengono rimossi alla chiusura. Le azioni assistite fanno avanzare solo le quantità della prova interessata. Le ricariche restano visibili e i controlli indisponibili sono realmente disabilitati.
 
-Le quest sono viste derivate da condizioni e flag. I cataloghi hanno ID tecnici separati dalle etichette visualizzate. Collisioni su una griglia di riferimento 32 px, risoluzione interna 640 × 384, piedi con ingombro 16 × 8; collisione separata su X e Y, diagonale normalizzata, delta limitato a 40 ms per evitare attraversamenti dopo rallentamenti.
+## Persistenza
 
-## Salvataggi
+Formato, contenuti e asset hanno versione separata (attualmente 1/1/1). La validazione verifica tipi, dizionari effettivi, numeri rappresentabili, limiti degli slot, unicità, ID propri di stanza/oggetto/reliquia, coordinate libere, timer, parole e consistenza del finale. Un import è limitato a 5 MB. I salvataggi della vecchia demo restano in un namespace diverso.
 
-Chiave `kjb.oikia.save`, envelope `{version:1,savedAt:ISO,state}`. Zod valida envelope, enum, limiti e invarianti strutturali. Non è una protezione contro utenti che alterano volontariamente dati semanticamente plausibili.
+Tre slot manuali e uno automatico. Salvare sopra un altro run o con sostituzione esplicita conserva prima il testo originale nella recovery. Un file corrotto/incompatibile non viene caricato né sovrascritto in autosave. La UI segnala errori di quota e offre esportazione. Le recovery non vengono potate automaticamente: l’utente può esportarle e reimportare il bundle scegliendo una copia compatibile. Due scritture identiche non creano nuovi backup; le chiavi di recovery hanno un UUID.
 
-Salva dopo azioni terminali, cambi stanza, ricompensa, deposito, in pausa e ogni 15 secondi attivi. Ripresa conserva protagonista, inventario, memorie, reliquie, orario e progresso. Posizioni dentro un solido vengono corrette allo spawn della stanza. Una stanza futura priva di renderer riprende dal salotto con messaggio e progresso conservato.
+Nessun frame di animazione viene serializzato. Un reload ricostruisce la posa e riprende l’esplorazione o il round incompleto. Lo stato temporaneo di una prova non completata viene ricreato; le ricompense già ottenute sono idempotenti.
 
-Dati corrotti o versione diversa da 1 disabilitano la ripresa, spiegano il limite e impediscono l’autosovrascrittura. «Nuova partita» prima copia il raw in `kjb.oikia.save.backup.<timestamp>.<suffix>`, poi libera la chiave principale. Anche un salvataggio valido viene conservato prima di sostituirlo. Se la copia fallisce, non si cancella nulla: la nuova partita rimane in memoria e lo comunica. Nessuna migrazione inventata.
+## Test
 
-Impostazioni sotto `kjb.oikia.settings`, validate per tipo/intervallo, con default in caso di errore. Il salvataggio non conserva il millisecondo residuo dell’orologio né lo stadio temporaneo del minigioco: dopo ricarica il tentativo dei piatti ricomincia. Un dialogo incompleto riprende dal suo ingresso alla visita seguente; gli effetti già confermati rimangono nello stato.
+Il dominio copre i 24 ordini di progressione, conservazione degli oggetti, salvataggi, orari e percorsi. Playwright percorre l’interfaccia reale: il test completo non concede oggetti tramite API di debug. I test mirati caricano checkpoint JSON esplicitamente preparati in `tests/fixtures/`, esclusi dalla build. I test a tempo rispondono ai segnali visibili; il motore audio non viene sostituito con un clock finto.
 
-Per consultare/ripristinare una copia locale: DevTools → Application/Storage → Local Storage dell’origine usata. Copiare il valore della chiave backup sulla chiave `kjb.oikia.save`, poi ricaricare. Le origini di dev e preview hanno archivi separati.
+## Mappa delle responsabilità
 
-## Strumenti e bundle
+```mermaid
+flowchart TD
+    C[content: JSON editabili] --> D[src/domain: stato e regole]
+    C --> X[scripts/content: export]
+    X --> N[narrative e COVERAGE: generati]
+    D --> U[src/ui: schermate e minigiochi]
+    D --> G[src/game: mondo Phaser]
+    U --> A[src/audio: mixer]
+    P[public/assets: risorse runtime] --> G
+    P --> A
+    T[tests: unit e browser] --> D
+    T --> U
+```
 
-`scripts/content.ts` valida i cataloghi, unicità, scene/parlanti, destinazioni, sconfitte, raggiungibilità da ingressi e almeno una via a un terminale. `content:check` confronta byte per byte i TXT/matrice con l’export atteso. Le condizioni contraddittorie richiedono test mirati: il validatore non è un risolutore SAT.
-
-Debug solo con `import.meta.env.DEV`: stanza fra quelle integrate, flag/quest, inventario, orologio e lettore dei copioni. Telemetria `window.__KJB_DEBUG__.state()` restituisce una copia per i test: nessuna mutazione o vittoria automatica. Nella build di produzione il pannello rimane nascosto, non ha comandi collegati e la telemetria non viene esposta.
-
-Phaser è separato in un chunk vendor: è la parte più pesante (~1,2 MB minificato, ~318 kB gzip). La build segnala il superamento del limite generico di 500 kB; non è un errore. Ottimizzare renderer/moduli solo quando una misura di avvio lo richiede.
+I presenter in `screens/` e le prove ricevono un host tipizzato (`this: App` / `this: Challenge`), legato una sola volta. Gli import di tipo non aggiungono dipendenze circolari nel runtime. Il contenuto dialogico resta JSON; le transazioni dei favori ancora nei presenter sono un punto di estrazione futuro, dichiarato nella revisione.

@@ -1,0 +1,1296 @@
+{
+  "ingresso": {
+    "id": "ingresso",
+    "name": "Ingresso",
+    "width": 640,
+    "height": 360,
+    "image": "ingresso",
+    "description": "Il portone è chiuso. Un ficus, tre simboli e una cosa velocissima da sbrigare.",
+    "obstacles": [
+      [
+        36,
+        100,
+        100,
+        58
+      ],
+      [
+        500,
+        220,
+        80,
+        75
+      ]
+    ],
+    "points": [
+      {
+        "id": "fosca",
+        "label": "Parla con Fosca",
+        "kind": "npc",
+        "x": 352,
+        "y": 202,
+        "ref": "fosca"
+      },
+      {
+        "id": "leati",
+        "label": "Chiedi a Leati",
+        "kind": "npc",
+        "x": 208,
+        "y": 190,
+        "ref": "leati"
+      },
+      {
+        "id": "poster",
+        "label": "Esamina il poster",
+        "kind": "clue",
+        "x": 466,
+        "y": 156,
+        "ref": "poster"
+      },
+      {
+        "id": "torcia",
+        "label": "Raccogli la torcia",
+        "kind": "key",
+        "x": 540,
+        "y": 163,
+        "ref": "torcia"
+      },
+      {
+        "id": "monete-ingresso",
+        "label": "Apri il cassetto",
+        "kind": "coins",
+        "x": 145,
+        "y": 165,
+        "ref": 2
+      },
+      {
+        "id": "serratura",
+        "label": "Esamina la serratura",
+        "kind": "lock",
+        "x": 320,
+        "y": 105,
+        "ref": ""
+      },
+      {
+        "id": "panca",
+        "label": "Attendi sulla panca",
+        "kind": "wait",
+        "x": 160,
+        "y": 260,
+        "ref": ""
+      },
+      {
+        "id": "segreto-ingresso",
+        "label": "Leggi il registro",
+        "kind": "secret",
+        "x": 440,
+        "y": 280,
+        "ref": "registro"
+      },
+      {
+        "id": "egg-vaso-in-ferie",
+        "label": "Leggi il cartellino del vaso",
+        "kind": "easter-egg",
+        "x": 180,
+        "y": 205,
+        "ref": "vaso-in-ferie"
+      }
+    ],
+    "doors": [
+      {
+        "to": "scale",
+        "x": 180,
+        "y": 190
+      },
+      {
+        "to": "salotto",
+        "x": 32,
+        "y": 205
+      },
+      {
+        "to": "cucina",
+        "x": 605,
+        "y": 205
+      },
+      {
+        "to": "corridoio",
+        "x": 470,
+        "y": 90
+      }
+    ]
+  },
+  "scale": {
+    "id": "scale",
+    "name": "Scale",
+    "width": 640,
+    "height": 540,
+    "image": "scale",
+    "description": "Il rettangolo di polvere ha la forma esatta di una cornice.",
+    "obstacles": [
+      [
+        250,
+        65,
+        150,
+        125
+      ],
+      [
+        65,
+        80,
+        100,
+        65
+      ],
+      [
+        450,
+        88,
+        115,
+        60
+      ]
+    ],
+    "points": [
+      {
+        "id": "chiodo",
+        "label": "Esamina il chiodo vuoto",
+        "kind": "clue",
+        "x": 230,
+        "y": 185,
+        "ref": "chiodo"
+      },
+      {
+        "id": "panca-scale",
+        "label": "Riposa sulla panca",
+        "kind": "wait",
+        "x": 442,
+        "y": 205,
+        "ref": ""
+      },
+      {
+        "id": "riserva",
+        "label": "Raccogli la torcia di riserva",
+        "kind": "key",
+        "x": 174,
+        "y": 162,
+        "ref": "torcia"
+      },
+      {
+        "id": "segreto-scale",
+        "label": "Leggi il cartellino del letto",
+        "kind": "secret",
+        "x": 466,
+        "y": 270,
+        "ref": "letto"
+      }
+    ],
+    "doors": [
+      {
+        "to": "ingresso",
+        "x": 320,
+        "y": 322
+      },
+      {
+        "to": "notte",
+        "x": 40,
+        "y": 220
+      }
+    ]
+  },
+  "salotto": {
+    "id": "salotto",
+    "name": "Salotto",
+    "width": 1280,
+    "height": 720,
+    "image": "salotto",
+    "description": "Divano rosso a ovest, tavolata a est. Tommaso sta finendo di mangiare.",
+    "obstacles": [
+      [
+        40,
+        142,
+        60,
+        138
+      ],
+      [
+        138,
+        190,
+        86,
+        70
+      ],
+      [
+        420,
+        167,
+        124,
+        130
+      ],
+      [
+        195,
+        90,
+        120,
+        65
+      ]
+    ],
+    "points": [
+      {
+        "id": "tommaso",
+        "label": "Parla con Tommaso",
+        "kind": "npc",
+        "x": 135,
+        "y": 155,
+        "ref": "tommaso"
+      },
+      {
+        "id": "baldi",
+        "label": "Parla con Baldi",
+        "kind": "npc",
+        "x": 556,
+        "y": 138,
+        "ref": "baldi"
+      },
+      {
+        "id": "minecraft",
+        "label": "Leggi la lavagnetta",
+        "kind": "clue",
+        "x": 170,
+        "y": 140,
+        "ref": "minecraft"
+      },
+      {
+        "id": "pane-sala",
+        "label": "Raccogli il pane",
+        "kind": "item",
+        "x": 408,
+        "y": 190,
+        "ref": "pane"
+      },
+      {
+        "id": "ketchup-sala",
+        "label": "Raccogli il ketchup",
+        "kind": "item",
+        "x": 554,
+        "y": 230,
+        "ref": "ketchup"
+      },
+      {
+        "id": "pasta",
+        "label": "Prendi la pasta",
+        "kind": "item",
+        "x": 408,
+        "y": 270,
+        "ref": "pasta"
+      },
+      {
+        "id": "programma",
+        "label": "Prendi il programma",
+        "kind": "key",
+        "x": 347,
+        "y": 140,
+        "ref": "programma"
+      },
+      {
+        "id": "murale",
+        "label": "Fotografa il murale",
+        "kind": "secret",
+        "x": 310,
+        "y": 170,
+        "ref": "murale"
+      },
+      {
+        "id": "polaroid",
+        "label": "Prendi la Polaroid",
+        "kind": "key",
+        "x": 230,
+        "y": 270,
+        "ref": "polaroid"
+      },
+      {
+        "id": "biscotto",
+        "label": "Prendi un biscotto",
+        "kind": "item",
+        "x": 350,
+        "y": 265,
+        "ref": "biscotto"
+      },
+      {
+        "id": "segreto-pc",
+        "label": "Osserva il caricamento",
+        "kind": "clue",
+        "x": 570,
+        "y": 185,
+        "ref": "pc"
+      },
+      {
+        "id": "cola",
+        "label": "Prendi la Coca-Cola",
+        "kind": "item",
+        "x": 360,
+        "y": 270,
+        "ref": "cola"
+      },
+      {
+        "id": "egg-aggiornamento-eterno",
+        "label": "Controlla di nuovo il computer al 99%",
+        "kind": "easter-egg",
+        "x": 570,
+        "y": 200,
+        "ref": "aggiornamento-eterno"
+      }
+    ],
+    "doors": [
+      {
+        "to": "ingresso",
+        "x": 600,
+        "y": 320
+      },
+      {
+        "to": "cucina",
+        "x": 602,
+        "y": 245
+      }
+    ]
+  },
+  "cucina": {
+    "id": "cucina",
+    "name": "Cucina",
+    "width": 640,
+    "height": 360,
+    "image": "cucina",
+    "description": "Pane, Nutella, Mortadella. Poi Formaggio, Pesce e Ketchup. Ori non ammette verdure.",
+    "obstacles": [
+      [
+        30,
+        75,
+        570,
+        92
+      ],
+      [
+        400,
+        166,
+        153,
+        47
+      ],
+      [
+        120,
+        230,
+        240,
+        68
+      ]
+    ],
+    "points": [
+      {
+        "id": "ori",
+        "label": "Parla con Ori",
+        "kind": "npc",
+        "x": 345,
+        "y": 192,
+        "ref": "ori"
+      },
+      {
+        "id": "pane",
+        "label": "Raccogli il pane",
+        "kind": "item",
+        "x": 390,
+        "y": 226,
+        "ref": "pane"
+      },
+      {
+        "id": "mortadella",
+        "label": "Prendi la mortadella",
+        "kind": "item",
+        "x": 581,
+        "y": 185,
+        "ref": "mortadella"
+      },
+      {
+        "id": "ketchup",
+        "label": "Prendi il ketchup",
+        "kind": "item",
+        "x": 102,
+        "y": 184,
+        "ref": "ketchup"
+      },
+      {
+        "id": "banco",
+        "label": "Prepara il panino",
+        "kind": "craft",
+        "x": 478,
+        "y": 235,
+        "ref": ""
+      },
+      {
+        "id": "cassetti",
+        "label": "Apri i tre cassetti",
+        "kind": "storage",
+        "x": 555,
+        "y": 245,
+        "ref": "kitchen"
+      },
+      {
+        "id": "radio",
+        "label": "Accendi la radio",
+        "kind": "dance",
+        "x": 230,
+        "y": 190,
+        "ref": ""
+      },
+      {
+        "id": "pentola",
+        "label": "Esamina la Pentola",
+        "kind": "relic",
+        "x": 303,
+        "y": 183,
+        "ref": "pot"
+      },
+      {
+        "id": "piatti",
+        "label": "Lava i piatti",
+        "kind": "dishes",
+        "x": 390,
+        "y": 185,
+        "ref": ""
+      },
+      {
+        "id": "verdure",
+        "label": "Esamina le verdure",
+        "kind": "clue",
+        "x": 560,
+        "y": 225,
+        "ref": "verdure"
+      },
+      {
+        "id": "egg-tesoro-del-lavello",
+        "label": "Solleva il coperchio misterioso",
+        "kind": "easter-egg",
+        "x": 370,
+        "y": 220,
+        "ref": "tesoro-del-lavello"
+      }
+    ],
+    "doors": [
+      {
+        "to": "ingresso",
+        "x": 595,
+        "y": 317
+      },
+      {
+        "to": "salotto",
+        "x": 50,
+        "y": 310
+      }
+    ]
+  },
+  "corridoio": {
+    "id": "corridoio",
+    "name": "Corridoio del Piacere",
+    "width": 640,
+    "height": 720,
+    "image": "corridoio",
+    "description": "Tre porte a est. Goat presidia soltanto la sala in fondo.",
+    "obstacles": [
+      [
+        73,
+        151,
+        100,
+        97
+      ],
+      [
+        210,
+        70,
+        65,
+        100
+      ]
+    ],
+    "points": [
+      {
+        "id": "goat",
+        "label": "Parla con Goat",
+        "kind": "npc",
+        "x": 348,
+        "y": 116,
+        "ref": "goat"
+      },
+      {
+        "id": "mosse",
+        "label": "Leggi il cartello",
+        "kind": "clue",
+        "x": 380,
+        "y": 150,
+        "ref": "mosse"
+      },
+      {
+        "id": "campanello",
+        "label": "Chiama JB dalla porta",
+        "kind": "call",
+        "x": 405,
+        "y": 165,
+        "ref": ""
+      },
+      {
+        "id": "trofeo",
+        "label": "Esamina il trofeo",
+        "kind": "secret",
+        "x": 185,
+        "y": 132,
+        "ref": "trofeo"
+      }
+    ],
+    "doors": [
+      {
+        "to": "ingresso",
+        "x": 322,
+        "y": 330
+      },
+      {
+        "to": "bagno3",
+        "x": 574,
+        "y": 282
+      },
+      {
+        "to": "bagno4",
+        "x": 574,
+        "y": 202
+      },
+      {
+        "to": "magazzino",
+        "x": 574,
+        "y": 122
+      },
+      {
+        "to": "piacere",
+        "x": 320,
+        "y": 78
+      }
+    ]
+  },
+  "piacere": {
+    "id": "piacere",
+    "name": "Stanza del Piacere",
+    "width": 640,
+    "height": 360,
+    "image": "piacere",
+    "description": "Una stanza riservata ai verbali, ai meme e a un duello di Aura.",
+    "obstacles": [
+      [
+        40,
+        65,
+        120,
+        100
+      ],
+      [
+        440,
+        65,
+        120,
+        100
+      ],
+      [
+        287,
+        146,
+        74,
+        80
+      ]
+    ],
+    "points": [
+      {
+        "id": "jb",
+        "label": "Parla con JB",
+        "kind": "npc",
+        "x": 395,
+        "y": 220,
+        "ref": "jb"
+      },
+      {
+        "id": "libro",
+        "label": "Esamina il Libro",
+        "kind": "relic",
+        "x": 324,
+        "y": 239,
+        "ref": "book"
+      },
+      {
+        "id": "verbale",
+        "label": "Leggi il verbale",
+        "kind": "secret",
+        "x": 475,
+        "y": 185,
+        "ref": "verbale"
+      },
+      {
+        "id": "rotonde",
+        "label": "Esamina il plastico",
+        "kind": "secret",
+        "x": 190,
+        "y": 210,
+        "ref": "rotonde"
+      }
+    ],
+    "doors": [
+      {
+        "to": "corridoio",
+        "x": 320,
+        "y": 324
+      }
+    ]
+  },
+  "bagno1": {
+    "id": "bagno1",
+    "name": "Bagno 1 · Lo Specchio",
+    "width": 640,
+    "height": 360,
+    "image": "bagno1",
+    "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
+    "obstacles": [
+      [
+        42,
+        120,
+        116,
+        117
+      ],
+      [
+        202,
+        105,
+        60,
+        110
+      ],
+      [
+        530,
+        130,
+        60,
+        100
+      ]
+    ],
+    "points": [
+      {
+        "id": "bagno1-cerca",
+        "label": "Cerca la cornice",
+        "kind": "search",
+        "x": 320,
+        "y": 280,
+        "ref": ""
+      },
+      {
+        "id": "bagno1-specchio",
+        "label": "Esamina specchio",
+        "kind": "inspect",
+        "x": 170,
+        "y": 245,
+        "ref": "specchio"
+      },
+      {
+        "id": "bagno1-mobile",
+        "label": "Esamina mobile",
+        "kind": "inspect",
+        "x": 225,
+        "y": 228,
+        "ref": "mobile"
+      },
+      {
+        "id": "bagno1-cassetta",
+        "label": "Esamina cassetta",
+        "kind": "inspect",
+        "x": 515,
+        "y": 244,
+        "ref": "cassetta"
+      },
+      {
+        "id": "panno",
+        "label": "Raccogli il panno",
+        "kind": "item",
+        "x": 180,
+        "y": 280,
+        "ref": "panno"
+      }
+    ],
+    "doors": [
+      {
+        "to": "notte",
+        "x": 320,
+        "y": 326
+      }
+    ]
+  },
+  "bagno2": {
+    "id": "bagno2",
+    "name": "Bagno 2 · Il Retroletto",
+    "width": 640,
+    "height": 360,
+    "image": "bagno2",
+    "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
+    "obstacles": [
+      [
+        80,
+        127,
+        250,
+        74
+      ],
+      [
+        455,
+        92,
+        109,
+        128
+      ],
+      [
+        576,
+        214,
+        45,
+        90
+      ]
+    ],
+    "points": [
+      {
+        "id": "bagno2-cerca",
+        "label": "Cerca la cornice",
+        "kind": "search",
+        "x": 320,
+        "y": 280,
+        "ref": ""
+      },
+      {
+        "id": "bagno2-specchio",
+        "label": "Esamina specchio",
+        "kind": "inspect",
+        "x": 180,
+        "y": 215,
+        "ref": "specchio"
+      },
+      {
+        "id": "bagno2-nicchia",
+        "label": "Esamina nicchia",
+        "kind": "inspect",
+        "x": 388,
+        "y": 229,
+        "ref": "nicchia"
+      },
+      {
+        "id": "bagno2-cassetta",
+        "label": "Esamina cassetta",
+        "kind": "inspect",
+        "x": 462,
+        "y": 235,
+        "ref": "cassetta"
+      },
+      {
+        "id": "alfabeto",
+        "label": "Leggi il foglio",
+        "kind": "clue",
+        "x": 120,
+        "y": 250,
+        "ref": "alfabeto"
+      }
+    ],
+    "doors": [
+      {
+        "to": "camera2",
+        "x": 320,
+        "y": 326
+      }
+    ]
+  },
+  "bagno3": {
+    "id": "bagno3",
+    "name": "Bagno 3 · La Foschia",
+    "width": 640,
+    "height": 360,
+    "image": "bagno3",
+    "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
+    "obstacles": [
+      [
+        218,
+        110,
+        120,
+        86
+      ],
+      [
+        365,
+        75,
+        80,
+        128
+      ],
+      [
+        480,
+        90,
+        110,
+        130
+      ]
+    ],
+    "points": [
+      {
+        "id": "bagno3-cerca",
+        "label": "Cerca la cornice",
+        "kind": "search",
+        "x": 320,
+        "y": 280,
+        "ref": ""
+      },
+      {
+        "id": "bagno3-specchio",
+        "label": "Esamina specchio",
+        "kind": "inspect",
+        "x": 275,
+        "y": 210,
+        "ref": "specchio"
+      },
+      {
+        "id": "bagno3-mobile",
+        "label": "Esamina mobile",
+        "kind": "inspect",
+        "x": 395,
+        "y": 220,
+        "ref": "mobile"
+      },
+      {
+        "id": "bagno3-cassetta",
+        "label": "Esamina cassetta",
+        "kind": "inspect",
+        "x": 475,
+        "y": 238,
+        "ref": "cassetta"
+      },
+      {
+        "id": "bagno3-ventola",
+        "label": "Attiva l’aspiratore",
+        "kind": "vent",
+        "x": 250,
+        "y": 294,
+        "ref": ""
+      },
+      {
+        "id": "crepa",
+        "label": "Osserva la crepa",
+        "kind": "secret",
+        "x": 450,
+        "y": 245,
+        "ref": "crepa"
+      }
+    ],
+    "doors": [
+      {
+        "to": "corridoio",
+        "x": 320,
+        "y": 326
+      }
+    ]
+  },
+  "bagno4": {
+    "id": "bagno4",
+    "name": "Bagno 4 · La Doccia infinita",
+    "width": 640,
+    "height": 360,
+    "image": "bagno4",
+    "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
+    "obstacles": [
+      [
+        60,
+        120,
+        90,
+        124
+      ],
+      [
+        380,
+        70,
+        163,
+        200
+      ],
+      [
+        560,
+        187,
+        60,
+        100
+      ]
+    ],
+    "points": [
+      {
+        "id": "bagno4-cerca",
+        "label": "Cerca la cornice",
+        "kind": "search",
+        "x": 320,
+        "y": 280,
+        "ref": ""
+      },
+      {
+        "id": "bagno4-specchio",
+        "label": "Esamina specchio",
+        "kind": "inspect",
+        "x": 166,
+        "y": 235,
+        "ref": "specchio"
+      },
+      {
+        "id": "bagno4-vano asciutto",
+        "label": "Esamina vano asciutto",
+        "kind": "inspect",
+        "x": 344,
+        "y": 248,
+        "ref": "vano asciutto"
+      },
+      {
+        "id": "bagno4-panca",
+        "label": "Esamina panca",
+        "kind": "inspect",
+        "x": 552,
+        "y": 295,
+        "ref": "panca"
+      },
+      {
+        "id": "bagno4-ventola",
+        "label": "Attiva l’aspiratore",
+        "kind": "vent",
+        "x": 250,
+        "y": 294,
+        "ref": ""
+      }
+    ],
+    "doors": [
+      {
+        "to": "corridoio",
+        "x": 320,
+        "y": 326
+      }
+    ]
+  },
+  "magazzino": {
+    "id": "magazzino",
+    "name": "Magazzino",
+    "width": 640,
+    "height": 360,
+    "image": "magazzino",
+    "description": "Il vecchio televisore ha qualcosa da dire. La ventola è accanto all’ingresso.",
+    "obstacles": [
+      [
+        95,
+        120,
+        60,
+        175
+      ],
+      [
+        242,
+        100,
+        65,
+        153
+      ],
+      [
+        368,
+        115,
+        65,
+        120
+      ],
+      [
+        484,
+        155,
+        68,
+        112
+      ],
+      [
+        30,
+        294,
+        125,
+        40
+      ]
+    ],
+    "points": [
+      {
+        "id": "spirito",
+        "label": "Parla con lo Spirito",
+        "kind": "npc",
+        "x": 54,
+        "y": 155,
+        "ref": "spirito"
+      },
+      {
+        "id": "pesce",
+        "label": "Prendi il pesce",
+        "kind": "item",
+        "x": 66,
+        "y": 240,
+        "ref": "pesce"
+      },
+      {
+        "id": "ventola",
+        "label": "Accendi il ventilatore",
+        "kind": "vent",
+        "x": 573,
+        "y": 294,
+        "ref": ""
+      },
+      {
+        "id": "scatole",
+        "label": "Riordina tre scatole",
+        "kind": "boxes",
+        "x": 205,
+        "y": 260,
+        "ref": ""
+      },
+      {
+        "id": "deposito",
+        "label": "Apri il deposito",
+        "kind": "storage",
+        "x": 450,
+        "y": 273,
+        "ref": "spirit"
+      },
+      {
+        "id": "registro-magazzino",
+        "label": "Esamina lo scatolone",
+        "kind": "secret",
+        "x": 335,
+        "y": 260,
+        "ref": "debiti"
+      }
+    ],
+    "doors": [
+      {
+        "to": "corridoio",
+        "x": 578,
+        "y": 316
+      }
+    ]
+  },
+  "notte": {
+    "id": "notte",
+    "name": "Corridoio notte",
+    "width": 1280,
+    "height": 360,
+    "image": "notte",
+    "description": "Camera 1 vicino alle Scale, Camera 2 al centro e Bagno 1 verso ovest.",
+    "obstacles": [
+      [
+        62,
+        60,
+        100,
+        105
+      ],
+      [
+        258,
+        90,
+        100,
+        78
+      ],
+      [
+        466,
+        85,
+        75,
+        87
+      ]
+    ],
+    "points": [
+      {
+        "id": "turni",
+        "label": "Leggi i turni",
+        "kind": "secret",
+        "x": 350,
+        "y": 200,
+        "ref": "turni"
+      },
+      {
+        "id": "programma-riserva",
+        "label": "Prendi il programma",
+        "kind": "key",
+        "x": 495,
+        "y": 190,
+        "ref": "programma"
+      }
+    ],
+    "doors": [
+      {
+        "to": "scale",
+        "x": 606,
+        "y": 210
+      },
+      {
+        "to": "camera1",
+        "x": 475,
+        "y": 270
+      },
+      {
+        "to": "camera2",
+        "x": 323,
+        "y": 270
+      },
+      {
+        "to": "bagno1",
+        "x": 131,
+        "y": 270
+      }
+    ]
+  },
+  "camera1": {
+    "id": "camera1",
+    "name": "Camera 1",
+    "width": 640,
+    "height": 360,
+    "image": "camera1",
+    "description": "Creams conosce il bagno giusto. Ma anche le soglie raccontano qualcosa.",
+    "obstacles": [
+      [
+        35,
+        112,
+        79,
+        209
+      ],
+      [
+        234,
+        100,
+        95,
+        87
+      ],
+      [
+        505,
+        90,
+        110,
+        161
+      ]
+    ],
+    "points": [
+      {
+        "id": "creams",
+        "label": "Parla con Creams",
+        "kind": "npc",
+        "x": 351,
+        "y": 182,
+        "ref": "creams"
+      },
+      {
+        "id": "formaggio",
+        "label": "Prendi il formaggio",
+        "kind": "item",
+        "x": 139,
+        "y": 240,
+        "ref": "formaggio"
+      },
+      {
+        "id": "nutella-alt",
+        "label": "Chiedi la Nutella",
+        "kind": "item",
+        "x": 330,
+        "y": 198,
+        "ref": "nutella"
+      },
+      {
+        "id": "letto1",
+        "label": "Riposa sul letto",
+        "kind": "wait",
+        "x": 135,
+        "y": 285,
+        "ref": ""
+      },
+      {
+        "id": "orari",
+        "label": "Leggi il taccuino",
+        "kind": "secret",
+        "x": 430,
+        "y": 206,
+        "ref": "orari"
+      }
+    ],
+    "doors": [
+      {
+        "to": "notte",
+        "x": 352,
+        "y": 322
+      }
+    ]
+  },
+  "camera2": {
+    "id": "camera2",
+    "name": "Camera 2",
+    "width": 1280,
+    "height": 720,
+    "image": "camera2",
+    "description": "Pera continua l’allenamento. L’armadio contiene un ingrediente improbabile.",
+    "obstacles": [
+      [
+        83,
+        65,
+        72,
+        100
+      ],
+      [
+        218,
+        80,
+        100,
+        120
+      ],
+      [
+        323,
+        88,
+        110,
+        103
+      ],
+      [
+        436,
+        76,
+        108,
+        104
+      ],
+      [
+        50,
+        245,
+        81,
+        90
+      ],
+      [
+        197,
+        251,
+        75,
+        80
+      ],
+      [
+        294,
+        253,
+        79,
+        80
+      ],
+      [
+        408,
+        253,
+        77,
+        80
+      ],
+      [
+        532,
+        251,
+        85,
+        80
+      ]
+    ],
+    "points": [
+      {
+        "id": "pera",
+        "label": "Parla con Pera",
+        "kind": "npc",
+        "x": 175,
+        "y": 219,
+        "ref": "pera"
+      },
+      {
+        "id": "nutella",
+        "label": "Prendi la Nutella",
+        "kind": "item",
+        "x": 165,
+        "y": 165,
+        "ref": "nutella"
+      },
+      {
+        "id": "letto2",
+        "label": "Riposa sul letto",
+        "kind": "wait",
+        "x": 350,
+        "y": 231,
+        "ref": ""
+      },
+      {
+        "id": "letto-storto",
+        "label": "Esamina il letto storto",
+        "kind": "secret",
+        "x": 490,
+        "y": 227,
+        "ref": "storto"
+      }
+    ],
+    "doors": [
+      {
+        "to": "notte",
+        "x": 570,
+        "y": 204
+      },
+      {
+        "to": "bagno2",
+        "x": 30,
+        "y": 212
+      }
+    ]
+  }
+}

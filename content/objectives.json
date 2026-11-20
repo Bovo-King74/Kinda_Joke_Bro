@@ -1,0 +1,16 @@
+{
+  "proposal": true,
+  "round": "Torna da Fosca o alla serratura per riprendere la gara dal round {round}.",
+  "exit": "Il portone è aperto: puoi uscire o tornare alla cena.",
+  "lock": "Torna alla serratura dell’Ingresso e metti le parole nell’ordine del poster.",
+  "decode": "Esamina l’HorcRox nella cintura per decifrare la sua parola.",
+  "portraitSearch": "Segui il filo dorato nei bagni: entrando in quello giusto fermerai la cornice.",
+  "duel": "La porta del Piacere è aperta. Parla con JB per il duello.",
+  "dance": "Il panino è consegnato. Prova la radio di Ori, anche senza timer.",
+  "deliverSandwich": "Porta il panino nello zaino e consegnalo a Ori in Cucina.",
+  "craft": "Prepara Base e Cima al banco di Cucina. Usa i cassetti se lo zaino è pieno.",
+  "portraitStart": "Cerca il chiodo vuoto sulle Scale.",
+  "talkMinecraft": "Parla a Tommaso di Minecraft nel Salotto.",
+  "readMinecraft": "Leggi la lavagnetta vicino a Tommaso nel Salotto.",
+  "recipe": "Parla con Ori in Cucina per annotare la ricetta."
+}

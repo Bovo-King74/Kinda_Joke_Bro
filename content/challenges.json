@@ -1,0 +1,205 @@
+{
+  "duel": [
+    {
+      "line": "Sono il capo. Ma Fosca deve approvare tutto.",
+      "answer": "Ascolta",
+      "hint": "La contraddizione è fra capo e approvazione."
+    },
+    {
+      "line": "Abbiamo conquistato il mondo. Il plastico è sul tavolo.",
+      "answer": "Ribalta la battuta",
+      "hint": "Un plastico non è il mondo."
+    },
+    {
+      "line": "Qui tutti hanno sempre votato sì.",
+      "answer": "Ricorda",
+      "hint": "Il verbale ha un NO a margine."
+    },
+    {
+      "line": "Le regole le scrivo io. Il registro però è di Fosca.",
+      "answer": "Ascolta",
+      "hint": "Chi custodisce le regole?"
+    },
+    {
+      "line": "Le nostre rotonde non hanno rivali. Sono di cartone.",
+      "answer": "Ribalta la battuta",
+      "hint": "La forza del club è tutta nel cartone."
+    },
+    {
+      "line": "Nessuno è mai entrato per una cosa veloce.",
+      "answer": "Ricorda",
+      "hint": "Ricordi i «due minuti» all’ingresso?"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Quale parola è sulla Pentola?",
+      "options": [
+        "BALDI",
+        "BRO",
+        "KJB"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Chi custodisce la chiave?",
+      "options": [
+        "Fosca",
+        "Ori",
+        "JB"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Quale mossa fa perdere il filo?",
+      "options": [
+        "Ascolta",
+        "Urla più forte",
+        "Ricorda"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "A che ora finisce la doccia di JB?",
+      "options": [
+        "13:00",
+        "16:00",
+        "18:00"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Quanti slot ha lo zaino?",
+      "options": [
+        "Tre",
+        "Cinque",
+        "Sei"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Dove si trova il pesce?",
+      "options": [
+        "Freezer del Magazzino",
+        "Ficus",
+        "Scale"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Quale protagonista scatta?",
+      "options": [
+        "Nanni",
+        "Orfy",
+        "Mef"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Quando arriva Rebecca?",
+      "options": [
+        "18:00",
+        "16:00",
+        "08:00"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Qual è il primo ingrediente?",
+      "options": [
+        "Pesce",
+        "Pane",
+        "Formaggio"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Il Mestolo è…",
+      "options": [
+        "Un quarto HorcRox",
+        "Il potere della Pentola",
+        "Una chiave"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Quale stanza porta al Bagno 2?",
+      "options": [
+        "Cucina",
+        "Camera 2",
+        "Scale"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Chi conserva l’album completo?",
+      "options": [
+        "Mef",
+        "Orfy",
+        "Sbanghe"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Dove si trova il chiodo vuoto?",
+      "options": [
+        "Scale",
+        "Cucina",
+        "Ingresso"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Chi può aprire la porta di Goat?",
+      "options": [
+        "Tommaso",
+        "Pera",
+        "Rebecca"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Cosa succede dopo domenica?",
+      "options": [
+        "Partita cancellata",
+        "Si continua fuori orario",
+        "Si perde tutto"
+      ],
+      "answer": 1
+    }
+  ],
+  "bookLines": [
+    "Cartone per tutte le rotonde.",
+    "Hanno approvato nuovi tornei.",
+    "Il conto degli snack aumenta.",
+    "Le pulizie vengono rimandate.",
+    "La chiave resta a Fosca."
+  ],
+  "dance": [
+    "Sinistra",
+    "Su",
+    "Destra",
+    "Giù"
+  ],
+  "memory": [
+    "Spazza",
+    "Pausa",
+    "Ventila",
+    "Spazza"
+  ],
+  "quotes": [
+    {
+      "q": "«Bro, apparecchia»",
+      "answer": "Ori"
+    },
+    {
+      "q": "«Io so dov’è»",
+      "answer": "Creams"
+    },
+    {
+      "q": "«Ancora un push-up»",
+      "answer": "Pera"
+    }
+  ],
+  "proposal": true
+}

@@ -1,223 +1,1280 @@
-import { cast, character, item, nodeMap, nodes, relics, rooms, dialogues } from '../domain/content';
-import { choose, eligible, finishDishes, objective, startDialogue, claimDelivery } from '../domain/engine';
-import { advanceTime, clone, newGame, timeLabel, type GameState } from '../domain/state';
-import { archivePrevious, loadGame, saveGame, type StorageLike } from '../domain/save';
-import type { DialogueNode, HeroId, ItemId, RoomId } from '../domain/schema';
-import type { HouseBridge, HouseScene } from '../game/HouseScene';
-import { canStand, maps, type Interaction } from '../game/maps';
-import { person } from '../game/art';
-import { AudioSystem } from './audio';
-import { escapeHtml as esc, icon } from './icons';
-type Screen='menu'|'select'|'play';
-function browserStorage():StorageLike {
- try{return window.localStorage;}catch{const unavailable=()=>{throw new Error('Archivio locale non accessibile');};return {getItem:unavailable,setItem:unavailable,removeItem:unavailable};}
-}
+import { saves, download, exportRecovery } from "./screens/saves";
+import { options, calibrate, credits } from "./screens/settings";
+import { inventory, storage, recipeInfo, crafting } from "./screens/inventory";
+import { journal } from "./screens/journal";
+import { map, explore } from "./screens/map";
+import { talk, hintMenu, showHint, creams } from "./screens/dialogues";
+import Phaser from "phaser";
+import {
+  rooms,
+  heroes,
+  quests,
+  dialogues,
+  challenges,
+  type Point,
+} from "../domain/content";
+import {
+  fresh,
+  has,
+  flag,
+  note,
+  tick,
+  travel,
+  clockLabel,
+  pickup,
+  examine,
+  decode,
+  findPortrait,
+  finishDuel,
+  finishDance,
+  openFinale,
+  bossWin,
+  grade,
+  hour,
+  day,
+  shower,
+  waitUntil,
+  type State,
+  type Hero,
+  type Relic,
+} from "../domain/engine";
+import { save, PREFIX } from "../domain/save";
+import { HouseScene, type Bridge } from "../game/HouseScene";
+import { discoverEasterEgg } from "../domain/easterEggs";
+import { Mixer } from "../audio/Mixer";
+import { Challenge } from "./challenges";
+import { escapeHtml as esc } from "./shared/html";
+import type { Action, Settings } from "./shared/types";
 export class App {
- private state:GameState=newGame('orfeo');
- private storage=browserStorage();
- private screen:Screen='menu';
- private modal:HTMLDialogElement;
- private modalBody:HTMLElement;
- private modalKind='';
- private scene?:HouseScene;
- private activeNode?:DialogueNode;
- private typer?:ReturnType<typeof setInterval>;
- private typeComplete=true;
- private displayText='';
- private plateTimer?:ReturnType<typeof setInterval>;
- private gameMinutes=0;
- private lastFrame=performance.now();
- private clockTimer:ReturnType<typeof setInterval>;
- private autosaveTimer:ReturnType<typeof setInterval>;
- private audio=new AudioSystem();
- private savingEnabled=true;
- private selected:HeroId='orfeo';
- private pauseNext?:string;
- private returnFocus?:HTMLElement;
- private lastWasBlocked=true;
- private plate={index:0,step:0,remaining:45};
- private destroyed=false;
- bridge:HouseBridge={state:()=>this.state,blocked:()=>this.blocked(),move:(x,y)=>{this.state.position={x,y};},interact:i=>this.interact(i),prompt:text=>{this.root.querySelector('#prompt')!.textContent=text;},reduced:()=>this.reduced()};
- constructor(private root:HTMLElement){
-  root.innerHTML=`<div class="shell"><header class="topbar"><a class="brand" href="./" aria-label="KJB Murder Mistery, menu iniziale">${icon('ladle','KJB')}<span>KJB<span>MURDER MISTERY</span></span></a><span class="edition">Un’avventura nell’Oikia <span>Bozza giocabile · v0.1</span></span><nav aria-label="Menu"><button id="sound" class="plain" aria-label="Disattiva audio">Audio on</button><button id="settings" class="plain">Impostazioni</button><button id="pause" class="plain" hidden>Pausa <kbd>Esc</kbd></button></nav></header>
-  <main class="main-layout menu-mode"><section id="menu-panel" class="menu-panel"><span class="chapter-label">Una casa. Tre reliquie. Nessuna fretta.</span><h1>L’ultima<br><em>mezz’ora.</em></h1><p class="menu-copy">Ti svegli all’Oikia. Il portone è chiuso.<br>I tuoi amici hanno un piano.<br>Tu vorresti solo uscire.</p><div class="menu-actions"><button id="new" class="primary">Entra nell’Oikia <span>↗</span></button><button id="continue" class="secondary">Riprendi partita <span>↗</span></button></div><p id="save-note" class="save-note"></p><p class="demo-note">Capitolo 01 — Prima i piatti<br><span>Una piccola avventura fino al primo HorcRox.</span></p></section>
-  <section class="world-panel" aria-label="Esplorazione dell’Oikia"><div class="room-bar"><span><span class="status-dot"></span><strong id="room-name">Oikia · Salotto</strong></span><span class="clock">${icon('clock','Orologio')}<time id="clock">17:10</time></span></div><div class="canvas-wrap"><div id="world"></div><div class="world-caption" id="world-caption"><span>Qualcuno ha detto</span><strong>«Ancora cinque minuti.»</strong></div><div class="room-transition" aria-hidden="true"></div></div><div class="interaction-bar"><span><kbd>E</kbd> <span id="prompt">Il pomeriggio può cominciare.</span></span><span class="move-hint">W A S D <span>/ muoviti</span></span></div><div class="touch-controls" aria-label="Comandi touch"><div class="dpad"><button data-dir="0,-1" aria-label="Muovi su">↑</button><button data-dir="-1,0" aria-label="Muovi sinistra">←</button><button data-dir="0,1" aria-label="Muovi giù">↓</button><button data-dir="1,0" aria-label="Muovi destra">→</button></div><button id="interact-touch">Interagisci</button></div></section>
-  <aside id="journal" class="journal" hidden><span class="chapter-label">Il tuo pomeriggio</span><h2>Prima i piatti.</h2><p id="objective"></p><ol id="quest-list"></ol><div class="relic-heading"><h3>Cintura HorcRox</h3><span id="relic-count">0 / 3</span></div><div id="relics" class="relic-slots"></div><div class="bag-heading"><h3>In tasca</h3><button id="inventory" class="text-button">Apri <kbd>I</kbd></button></div><div id="slots" class="bag-slots"></div><div class="journal-bottom"><span id="hero-name"></span><button id="memories" class="text-button">Ricordi <kbd>R</kbd></button></div><button id="wait" class="wait-button">Aspetta 10 minuti <span>→</span></button><p class="boundary">Il resto dell’Oikia arriverà nei prossimi capitoli.</p></aside></main>
-  <footer><span>KJB / Oikia stories</span><span id="footer-controls">WASD o frecce per muoverti · E per interagire · Esc per pausa</span><span>Fatto per restare ancora un po’.</span></footer><p id="toast" role="status" class="toast" hidden></p><details id="debug" class="debug" hidden><summary>Debug sviluppo</summary><div id="debug-body"></div></details></div><dialog id="modal" aria-label="Pannello di gioco"><div id="modal-body"></div></dialog>`;
-  this.modal=root.querySelector('#modal')!;this.modalBody=root.querySelector('#modal-body')!;
-  const bind=(id:string,fn:()=>void)=>root.querySelector<HTMLButtonElement>(`#${id}`)!.addEventListener('click',()=>{this.audio.activate();this.audio.click();fn();});
-  bind('new',()=>this.showSelection());bind('continue',()=>this.resumeSave());bind('settings',()=>this.showSettings());bind('pause',()=>this.showPause());bind('inventory',()=>this.showInventory());bind('memories',()=>this.showMemories());bind('wait',()=>this.wait());bind('sound',()=>{this.audio.settings.muted=!this.audio.settings.muted;this.audio.save();this.applySettings();});bind('interact-touch',()=>this.scene?.interactNearby());
-  root.querySelector('.brand')!.addEventListener('click',e=>{e.preventDefault();if(this.screen==='play')this.showPause();else this.showMenu();});
-  root.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);const [x,y]=b.dataset.dir!.split(',').map(Number);this.scene?.setTouch(x,y);});for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,()=>this.scene?.setTouch(0,0));});
-  this.modal.addEventListener('cancel',e=>{e.preventDefault();this.escape();});
-  document.addEventListener('keydown',this.keydown);
-  document.addEventListener('visibilitychange',this.visibility);
-  window.addEventListener('blur',this.blur);
-  this.clockTimer=setInterval(()=>this.tick(),200);
-  this.autosaveTimer=setInterval(()=>{if(this.screen==='play'&&!this.blocked())this.save(false);},15000);
-  this.applySettings();this.showMenu();
-  if(import.meta.env.DEV){root.querySelector<HTMLElement>('#debug')!.hidden=false;this.renderDebug();}
- }
- attach(scene:HouseScene){this.scene=scene;}
- private reduced(){return this.audio.settings.reducedMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;}
- private blocked(){return this.screen!=='play'||this.modal.open||document.hidden;}
- private applySettings(){const s=this.audio.settings;this.root.classList.toggle('large-text',s.largeText);this.root.classList.toggle('high-contrast',s.highContrast);this.root.classList.toggle('reduced-motion',this.reduced());this.root.querySelector('#sound')!.textContent=s.muted?'Audio off':'Audio on';this.root.querySelector('#sound')!.setAttribute('aria-label',s.muted?'Attiva audio':'Disattiva audio');}
- private showMenu(){this.pauseNext=undefined;this.screen='menu';this.closeModal();this.root.querySelector('.main-layout')!.classList.add('menu-mode');this.root.querySelector<HTMLElement>('#menu-panel')!.hidden=false;this.root.querySelector<HTMLElement>('#journal')!.hidden=true;this.root.querySelector<HTMLElement>('#pause')!.hidden=true;this.root.querySelector<HTMLElement>('#world-caption')!.hidden=false;const save=loadGame(this.storage);this.root.querySelector<HTMLButtonElement>('#continue')!.disabled=!save.ok;this.root.querySelector('#save-note')!.textContent=save.ok?`Ultima partita: ${character(save.state.hero).name} · ${timeLabel(save.state)}`:save.message;this.audio.music(false);}
- private showSelection(){this.screen='select';this.open('selection',`<span class="chapter-label">PRIMA DI COMINCIARE</span><h2>Chi si è addormentato?</h2><p>Stessa casa, tre punti di vista. Le voci sono ancora una proposta.</p><div class="hero-options">${cast.filter(c=>c.role==='hero').map(c=>`<button class="hero-card ${c.id===this.selected?'selected':''}" data-hero="${c.id}" aria-pressed="${c.id===this.selected}"><img src="${person(c.color,'#4c382b',c.id==='matteo'?'camera':c.id==='giovanni'?'glasses':'plain').toDataURL()}" alt="Sprite di ${c.name}"><strong>${c.name}</strong><span>${esc(c.playHint)}</span></button>`).join('')}</div><p id="hero-quote" class="hero-quote"></p><div class="modal-actions"><button id="start" class="primary">Svegliati all’Oikia →</button><button id="back" class="secondary">Indietro</button></div><p class="fineprint">Una nuova partita conserva una copia del salvataggio precedente.</p>`);
-  this.modalBody.querySelectorAll<HTMLButtonElement>('[data-hero]').forEach(b=>b.addEventListener('click',()=>{this.selected=b.dataset.hero as HeroId;this.audio.click();this.showSelection();}));
-  this.modalBody.querySelector('#hero-quote')!.textContent=nodeMap.get(`heroes.${this.selected}_selection`)!.text;
-  this.on('start',()=>this.startNew());this.on('back',()=>this.showMenu());
- }
- private startNew(){this.audio.activate();const archived=archivePrevious(this.storage);this.savingEnabled=archived.ok;this.state=newGame(this.selected);this.gameMinutes=0;this.beginPlay();this.showNode('prologue.wake');if(!archived.ok)this.toast(archived.message);}
- private resumeSave(){const result=loadGame(this.storage);if(!result.ok){this.toast(result.message);return;}this.state=result.state;this.savingEnabled=true;
-  if(!maps[this.state.room]){this.toast('La stanza salvata appartiene a un capitolo futuro. Riparti dal salotto con il progresso conservato.');this.state.room='living';this.state.position={x:290,y:246};}
-  if(!canStand(this.state.room,this.state.position.x,this.state.position.y))this.state.position={...maps[this.state.room]!.spawn};
-  this.gameMinutes=0;this.beginPlay();if(!this.state.flags.intro_done)this.showNode('prologue.wake');
- }
- private beginPlay(){this.screen='play';this.closeModal();this.root.querySelector('.main-layout')!.classList.remove('menu-mode');this.root.querySelector<HTMLElement>('#menu-panel')!.hidden=true;this.root.querySelector<HTMLElement>('#journal')!.hidden=false;this.root.querySelector<HTMLElement>('#pause')!.hidden=false;this.root.querySelector<HTMLElement>('#world-caption')!.hidden=true;this.renderState();this.audio.music(true);this.lastFrame=performance.now();this.scene?.clearInput();}
- private open(kind:string,html:string){
-  if(this.typer)clearInterval(this.typer);if(this.plateTimer)clearInterval(this.plateTimer);this.plateTimer=undefined;
-  if(!this.modal.open)this.returnFocus=document.activeElement as HTMLElement;
-  this.modalKind=kind;this.modalBody.innerHTML=html;this.modal.className=`modal-${kind}`;
-  if(!this.modal.open)this.modal.showModal();
-  this.modal.setAttribute('aria-label',kind==='dialogue'?'Dialogo':kind==='dishes'?'Lava i piatti':'Pannello di gioco');
-  this.scene?.clearInput();this.modalBody.querySelector<HTMLElement>('button:not(:disabled),input,select')?.focus();
- }
- private closeModal(){if(this.typer)clearInterval(this.typer);if(this.plateTimer)clearInterval(this.plateTimer);this.typer=undefined;this.plateTimer=undefined;this.modal.close();this.activeNode=undefined;this.modalKind='';this.scene?.clearInput();this.lastFrame=performance.now();if(this.returnFocus?.isConnected)this.returnFocus.focus();}
- private on(id:string,fn:()=>void){this.modalBody.querySelector<HTMLElement>(`#${id}`)!.addEventListener('click',()=>{this.audio.click();fn();});}
- private showNode(id:string){
-  const node=nodeMap.get(id);if(!node||!node.integrated)throw new Error(`Nodo non integrato: ${id}`);
-  this.activeNode=node;this.displayText=node.text+(id==='prologue.wake'?`\n\n${character(this.state.hero).name}: ${nodeMap.get(`heroes.${this.state.hero}_wake`)!.text}`:'');const spokenText=this.displayText;const speaker=character(node.speaker);const isNpc=speaker.role==='npc';
-  this.open('dialogue',`<div class="dialogue-head"><img class="portrait" src="${person(speaker.color,'#4f3d2d',speaker.id==='ori'?'apron':speaker.id==='tommy'?'food':speaker.id==='matteo'?'camera':'plain').toDataURL()}" alt="Ritratto di ${esc(speaker.name)}"><div><span class="chapter-label">${isNpc?'CONVERSAZIONE':'NEL FRATTEMPO, ALL’OIKIA'}</span><h2>${esc(speaker.name)}</h2></div>${isNpc&&this.state.duel.npc===speaker.id?`<div class="duel-stats"><label>Pazienza <strong>${this.state.duel.patience}/6</strong><meter min="0" max="6" value="${this.state.duel.patience}"></meter></label><label>Fiducia <strong>${this.state.duel.trust}/3</strong><meter min="0" max="3" value="${Math.min(3,this.state.duel.trust)}"></meter></label></div>`:''}</div><p class="dialogue-text" id="dialogue-text"></p><div class="dialogue-tools"><button id="complete-text" class="text-button">Mostra tutto <kbd>Spazio</kbd></button><span>Scelte: ↑ ↓ · Invio</span></div><div class="dialogue-choices">${node.choices.filter(c=>eligible(this.state,c.when)).map((c,i)=>`<button class="choice" data-choice="${c.id}"><span class="choice-index">${i+1}</span><span>${esc(c.label)}</span>${c.tone!=='azione'?`<small>${c.tone}</small>`:''}</button>`).join('')}</div>`);
-  const text=this.modalBody.querySelector<HTMLElement>('#dialogue-text')!;this.typeComplete=this.reduced();let count=0;
-  if(this.typeComplete)text.textContent=spokenText;else{this.typer=setInterval(()=>{count=Math.min(spokenText.length,count+3);text.textContent=spokenText.slice(0,count);if(count>=spokenText.length)this.completeText();},18);}
-  this.on('complete-text',()=>this.completeText());
-  this.modalBody.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(b=>b.addEventListener('click',()=>{this.audio.click();this.selectChoice(node,b.dataset.choice!);}));
-  this.activeNode=node;
- }
- private completeText(){if(this.typer)clearInterval(this.typer);this.typer=undefined;this.typeComplete=true;if(this.activeNode)this.modalBody.querySelector('#dialogue-text')!.textContent=this.displayText;const b=this.modalBody.querySelector<HTMLButtonElement>('#complete-text');if(b)b.hidden=true;}
- private selectChoice(node:DialogueNode,id:string){
-  const before=this.state.delivery.length;const result=choose(this.state,node,id,nodeMap);this.state=result.state;this.renderState();
-  if(result.signals.includes('dishes')){this.showDishes();return;}
-  if(result.signals.includes('demo')){this.showReward();return;}
-  if(result.signals.includes('pause')){const next=result.next;this.showPause(next??undefined);return;}
-  if(result.next)this.showNode(result.next);else{this.closeModal();this.save(false);}
-  if(this.state.delivery.length>before)this.toast(nodeMap.get('environment.inventory_full')!.text);
- }
- private interact(i:Interaction){
-  if(this.blocked())return;this.audio.click();
-  if(i.kind==='door'){this.changeRoom(i.target as RoomId);return;}
-  if(i.kind==='npc'){
-   if(i.target==='baldi'){this.showNode('baldi.demo_boundary');return;}
-   const result=startDialogue(this.state,i.target,nodes.filter(n=>n.integrated));this.state=result.state;this.showNode(result.node.id);return;
+  state: State = fresh();
+  settings: Settings = {
+    muted: false,
+    music: 0.25,
+    effects: 0.5,
+    large: false,
+    contrast: false,
+    reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    shake: false,
+    distortion: false,
+    fov: false,
+    latency: 0,
+    assist: false,
+  };
+  mixer = new Mixer();
+  scene?: HouseScene;
+  game?: Phaser.Game;
+  bridge?: Bridge;
+  challenge: Challenge;
+  started = false;
+  panelOpen = false;
+  currentPanel = "";
+  route: string[] = [];
+  auto = 0;
+  hudClock = 0;
+  saveWarning = false;
+  beltMarkup = "";
+  returnFocus?: HTMLElement;
+  pendingCleanup = () => {};
+  constructor() {
+    try {
+      const stored = JSON.parse(
+        localStorage.getItem(PREFIX + "settings") ?? "{}",
+      );
+      for (const k of Object.keys(this.settings) as (keyof Settings)[]) {
+        if (
+          typeof stored[k] === typeof this.settings[k] &&
+          (typeof stored[k] !== "number" || Number.isFinite(stored[k]))
+        )
+          Object.assign(this.settings, { [k]: stored[k] });
+      }
+    } catch {}
+    this.applySettings();
+    document.querySelector("#app")!.innerHTML =
+      `<header class="topbar"><h1>KJB Escape Room</h1><div id="belt" class="belt"></div><span id="clock"></span><button id="fullscreen" aria-label="Schermo intero">Schermo intero</button></header><main><div id="welcome"></div><div id="play" hidden><div id="game-frame"><div id="game" role="img" aria-label="Oikia, esplorazione in pixel art. Usa WASD o frecce, E per interagire, oppure il menu Esplora."></div><div id="loading">Caricamento della Oikia…</div><div id="room-label"></div></div><div class="game-bottom"><p id="near">WASD o frecce per muoverti</p><nav aria-label="Comandi del gioco"><button data-nav="explore">Esplora</button><button data-nav="inventory">Zaino · I</button><button data-nav="journal">Diario · R</button><button data-nav="map">Mappa · M</button><button data-nav="pause">Pausa · Esc</button></nav><div id="status"></div></div><div class="touch-controls" aria-label="Controlli touch"><div class="dpad"><button data-move="0,-1" aria-label="Muovi su">↑</button><button data-move="-1,0" aria-label="Muovi a sinistra">←</button><button data-move="0,1" aria-label="Muovi giù">↓</button><button data-move="1,0" aria-label="Muovi a destra">→</button></div><button id="touch-interact">Interagisci</button></div></div></main><div id="modal-root"></div><div id="toast" role="status" aria-live="polite"></div><footer id="footer">Kinda Joking Bro · Oikia, Bovolone · Un’avventura del gruppo</footer>`;
+    this.challenge = new Challenge({
+      panel: (t, b, a) => this.panel(t, b, a),
+      close: () => this.close(),
+      toast: (t) => this.toast(t),
+      mixer: this.mixer,
+      difficulty: this.state.difficulty,
+      latency: this.settings.latency,
+      useAssist: () => {
+        this.state.assisted = true;
+      },
+      sponsors: () => this.state.sponsors,
+      consumeSponsor: (id) => {
+        if (
+          !this.state.sponsors.includes(id) ||
+          has(this.state, "sponsor-used-" + id)
+        )
+          return false;
+        flag(this.state, "sponsor-used-" + id);
+        this.persist();
+        return true;
+      },
+      precision: () =>
+        has(this.state, "pera-help") ||
+        (this.state.daily.colaUntil ?? 0) > this.state.active,
+      done: (id, score) => this.challengeDone(id, score),
+    });
+    document.querySelector("#fullscreen")!.addEventListener("click", () => {
+      if (document.fullscreenElement) void document.exitFullscreen();
+      else
+        document.documentElement
+          .requestFullscreen()
+          .catch(() =>
+            this.toast("Schermo intero non disponibile in questo browser."),
+          );
+    });
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-nav]")
+      .forEach((b) => (b.onclick = () => this.nav(b.dataset.nav!)));
+    document.querySelectorAll<HTMLButtonElement>("[data-move]").forEach((b) => {
+      b.onpointerdown = (e) => {
+        e.preventDefault();
+        b.setPointerCapture(e.pointerId);
+        const [x, y] = b.dataset.move!.split(",").map(Number);
+        if (this.scene) this.scene.touch = { x, y };
+      };
+      b.onpointerup = b.onpointercancel = () => {
+        if (this.scene) this.scene.touch = { x: 0, y: 0 };
+      };
+    });
+    document
+      .querySelector("#touch-interact")!
+      .addEventListener("click", () => this.scene?.interact());
+    window.addEventListener("keydown", (e) => this.key(e));
+    window.addEventListener("blur", () => {
+      this.scene?.stop();
+      if (this.started && !this.panelOpen) this.pause();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        this.scene?.stop();
+        this.mixer.pause();
+        this.persist();
+        if (this.started && !this.panelOpen) this.pause();
+      }
+    });
+    window.addEventListener("pagehide", () => this.persist());
+    this.welcome();
   }
-  const t=i.target;
-  if(t==='sink'){if(this.state.flags.ori_active&&!this.state.flags.dishes_done)this.showDishes();else this.toast(this.state.flags.dishes_done?'Tre piatti puliti. Torna da Ori.':'Chiedi prima a Ori come puoi aiutarla.');return;}
-  if(t==='photo')this.showNode(this.state.flags.photo_taken?'environment.photo_repeat':'environment.photo');
-  else if(t==='jar')this.showNode(this.state.acquired.includes('cookie')?'environment.jar_repeat':'environment.jar');
-  else if(t==='fan')this.showNode(this.state.acquired.includes('fan')?'environment.fan_repeat':'environment.fan');
-  else this.showNode(`environment.${t}`);
- }
- private changeRoom(room:RoomId){
-  if(!maps[room])return;const previous=this.state.room;this.state=advanceTime(this.state,2);this.state.room=room;
-  this.state.position=room==='living'?(previous==='kitchen'?{x:560,y:236}:{x:320,y:290}):{...maps[room]!.spawn};
-  this.scene?.clearInput();this.renderState();this.save(false);
-  const el=this.root.querySelector('.room-transition')!;el.classList.remove('flash');if(!this.reduced()){void (el as HTMLElement).offsetWidth;el.classList.add('flash');}
- }
- private renderState(){
-  this.root.querySelector('#room-name')!.textContent=`Oikia · ${maps[this.state.room]?.name??'Salotto'}`;
-  this.root.querySelector('#clock')!.textContent=timeLabel(this.state);
-  this.root.querySelector('#objective')!.textContent=objective(this.state);
-  this.root.querySelector('#quest-list')!.innerHTML=[['Il portone è bloccato',this.state.flags.door_seen],['Tommy sa qualcosa',this.state.flags.tutorial_done],['Aiuta Ori in cucina',this.state.flags.demo_done]].map(([label,done],i)=>`<li class="${done?'done':''}"><span>${done?icon('check','Completato'):`${i+1}`}</span>${label}</li>`).join('');
-  this.root.querySelector('#relic-count')!.textContent=`${this.state.relics.length} / 3`;
-  this.root.querySelector('#relics')!.innerHTML=relics.map(r=>`<div class="relic ${this.state.relics.includes(r.id)?'owned':''}" title="${esc(r.name)}">${icon(r.id,r.name)}<span>${r.id==='ladle'?'Mestolo':r.id==='remote'?'Telecomando':'Tazza'}</span></div>`).join('');
-  this.root.querySelector('#slots')!.innerHTML=Array.from({length:5},(_,i)=>`<button class="bag-slot" aria-label="${this.state.inventory[i]?esc(item(this.state.inventory[i]).name):`Slot ${i+1} vuoto`}">${this.state.inventory[i]?icon(this.state.inventory[i],item(this.state.inventory[i]).name):'<span>·</span>'}</button>`).join('');
-  this.root.querySelectorAll('.bag-slot').forEach(b=>b.addEventListener('click',()=>this.showInventory()));
-  this.root.querySelector('#hero-name')!.textContent=character(this.state.hero).name;
-  this.renderDebug();
- }
- private showInventory(){
-  this.open('inventory',`<span class="chapter-label">OGGETTI ORDINARI, DESTINI STRAORDINARI</span><h2>Le tue cinque tasche.</h2><div class="inventory-list">${this.state.inventory.length?this.state.inventory.map(id=>`<article>${icon(id,item(id).name)}<div><h3>${esc(item(id).name)}</h3><p>${esc(item(id).description)}</p></div><button class="secondary small" data-deposit="${id}">Deposita</button></article>`).join(''):'<p>Per ora, solo le mani libere. Guarda sul tavolino.</p>'}</div><h3>Deposito dell’Oikia <span>(${this.state.delivery.length})</span></h3><p class="fineprint">Gli oggetti restano qui al sicuro. Se le tasche sono piene, deposita prima un oggetto. Gli HorcRox hanno la loro cintura.</p><div class="delivery-list">${this.state.delivery.length?this.state.delivery.map(id=>`<button class="secondary" data-claim="${id}" ${this.state.inventory.length===5?'disabled':''}>${icon(id,item(id).name)} Ritira ${esc(item(id).name)}</button>`).join(''):'<p>Niente in deposito.</p>'}</div><button id="close" class="primary">Torna all’Oikia</button>`);
-  this.modalBody.querySelectorAll<HTMLButtonElement>('[data-deposit]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.deposit as ItemId;this.state.inventory=this.state.inventory.filter(i=>i!==id);if(!this.state.delivery.includes(id))this.state.delivery.push(id);this.renderState();this.save(false);this.showInventory();}));
-  this.modalBody.querySelectorAll<HTMLButtonElement>('[data-claim]').forEach(b=>b.addEventListener('click',()=>{this.state=claimDelivery(this.state,b.dataset.claim as ItemId);this.renderState();this.save(false);this.showInventory();}));this.on('close',()=>this.closeModal());
- }
- private showMemories(){
-  const labels:Record<string,[string,string]>={shared_dinner:['Una cena fuori fuoco','Tutti a tavola. Anche Tommy ascoltava, tra un boccone e l’altro.'],photo_album:['Album di Matteo','Matteo fotografa tutto. Durante il tutorial ha una risposta in più.'],gobbi_clue:['Appunti al contrario','Aspetta il via. Due biscotti per persona. Una tazza sul tavolo.'],rebecca_tip:['Il consiglio di Rebecca','Gobbi mente sempre: inverti le sue tre frasi.']};
-  this.open('memories',`<span class="chapter-label">LE COSE CHE RESTANO</span><h2>Ricordi & indizi.</h2>${this.state.memories.length?this.state.memories.map(id=>`<article class="memory"><h3>${labels[id][0]}</h3><p>${labels[id][1]}</p></article>`).join(''):'<p>La Polaroid sul tavolino è un buon inizio. Tutti possono ricordare.</p>'}<button id="close" class="primary">Torno al presente</button>`);this.on('close',()=>this.closeModal());
- }
- private wait(){this.state=advanceTime(this.state,10);this.renderState();this.save(false);this.toast(this.state.flags.rebecca_arrived?'Sono passate le 18. L’arrivo di Rebecca appartiene al prossimo capitolo.':'Passano dieci minuti nell’Oikia. Nessuna attesa reale.');}
- private showPause(next?:string){
-  if(this.screen!=='play')return;this.pauseNext=next;this.open('pause',`<span class="chapter-label">ANCORA CINQUE MINUTI</span><h2>Anche l’Oikia aspetta.</h2><p>Orologio e piatti sono in pausa. Riprendi quando vuoi.</p><div class="pause-actions"><button id="resume" class="primary">Riprendi →</button><button id="save" class="secondary">Salva partita</button><button id="options" class="secondary">Impostazioni</button><button id="menu" class="text-button">Salva e torna al menu</button></div>`);this.on('resume',()=>this.resumePause());this.on('save',()=>this.save(true));this.on('options',()=>this.showSettings());this.on('menu',()=>{this.save(false);this.showMenu();});
- }
- private resumePause(){const next=this.pauseNext;this.pauseNext=undefined;if(next)this.showNode(next);else this.closeModal();}
- private showSettings(){
-  const previous=this.screen;const s=this.audio.settings;
-  this.open('settings',`<span class="chapter-label">A MODO TUO</span><h2>Un po’ di comfort.</h2><label class="setting-row">Musica <input id="music-volume" aria-label="Volume musica" type="range" min="0" max="1" step="0.05" value="${s.music}"></label><label class="setting-row">Effetti <input id="effects-volume" aria-label="Volume effetti" type="range" min="0" max="1" step="0.05" value="${s.effects}"></label>${[['muted','Silenzia tutto'],['reducedMotion','Riduci movimento e mostra subito il testo'],['largeText','Testo più grande'],['highContrast','Contrasto elevato']].map(([id,label])=>`<label class="setting-row">${label}<input id="${id}" type="checkbox" ${s[id as keyof typeof s]?'checked':''}></label>`).join('')}<button id="close" class="primary">Fatto</button>`);
-  for(const id of ['music','effects'] as const)this.modalBody.querySelector<HTMLInputElement>(`#${id}-volume`)!.addEventListener('input',e=>{s[id]=+(e.target as HTMLInputElement).value;this.audio.save();});
-  for(const id of ['muted','reducedMotion','largeText','highContrast'] as const)this.modalBody.querySelector<HTMLInputElement>(`#${id}`)!.addEventListener('change',e=>{s[id]=(e.target as HTMLInputElement).checked;this.audio.save();this.applySettings();});
-  this.on('close',()=>{if(previous==='play')this.showPause(this.pauseNext);else this.closeModal();});
- }
- private showDishes(reset=true){
-  if(!this.state.flags.ori_active||this.state.flags.dishes_done)return;
-  if(reset)this.plate={index:0,step:0,remaining:45};
-  this.open('dishes',`<span class="chapter-label">MINIGIOCO / IL LAVELLO DEL DESTINO</span><h2>Prima i piatti.</h2><p>Insapona → strofina → risciacqua. Tre piatti, una sola leggenda.</p><div class="wash-scene"><div class="tap"></div><div class="wash-plate step-${this.plate.step}" aria-hidden="true"><i></i><i></i><i></i></div><div class="bubbles" aria-hidden="true">○ · ○</div></div><div class="wash-info"><strong id="plate-progress">Piatto ${this.plate.index+1} / 3</strong><span id="wash-time">${Math.ceil(this.plate.remaining)} s</span></div><progress id="wash-progress" max="9" value="${this.plate.index*3+this.plate.step}" aria-label="Avanzamento piatti"></progress><button id="wash" class="primary wash-action">${['Insapona','Strofina','Risciacqua'][this.plate.step]} <kbd>Spazio</kbd></button><button id="wash-pause" class="text-button">Pausa / esci dal lavello</button>`);
-  this.on('wash',()=>this.washStep());this.on('wash-pause',()=>this.pauseDishes());
-  this.plateTimer=setInterval(()=>{
-   if(document.hidden)return;this.plate.remaining=Math.max(0,this.plate.remaining-.1);
-   const label=this.modalBody.querySelector('#wash-time');if(label)label.textContent=`${Math.ceil(this.plate.remaining)} s`;
-   if(this.plate.remaining<=0)this.dishesLost();
-  },100);
- }
- private washStep(){
-  this.audio.click();this.plate.step++;if(this.plate.step===3){this.plate.index++;this.plate.step=0;}
-  if(this.plate.index===3){this.state=finishDishes(this.state);this.renderState();this.save(false);this.audio.reward();const {state,node}=startDialogue(this.state,'ori',nodes.filter(n=>n.integrated));this.state=state;this.showNode(node.id);return;}
-  this.showDishes(false);
- }
- private pauseDishes(){this.open('washpause',`<span class="chapter-label">IL SAPONE PUÒ ASPETTARE</span><h2>Pausa al lavello.</h2><p>Il cronometro è fermo. Tornando all’esplorazione ricomincerai i tre piatti, senza perdere oggetti.</p><button id="resume" class="primary">Riprendi i piatti</button><button id="leave" class="secondary">Torna a esplorare</button>`);this.on('resume',()=>this.showDishes(false));this.on('leave',()=>{this.closeModal();this.save(false);});}
- private dishesLost(){this.open('washlost',`<span class="chapter-label">NESSUN PIATTO È STATO MALTRATTATO</span><h2>Il tempo ha fatto schiuma.</h2><p>Ori: «${esc(nodeMap.get('environment.dishes_loss')!.text)}» Nessun oggetto perso.</p><button id="retry" class="primary">Riprova · 45 secondi</button><button id="leave" class="secondary">Torno più tardi</button>`);this.on('retry',()=>this.showDishes());this.on('leave',()=>this.closeModal());}
- private showReward(){
-  this.audio.reward();const result=this.save(false);this.open('reward',`<span class="chapter-label">HORCROX 01 / 03</span><div class="reward-icon">${icon('ladle','Mestolo del Destino')}</div><h2>Il Mestolo<br>del Destino.</h2><p>Un oggetto normale. Un pomeriggio decisamente meno.</p><div class="reward-extra">${icon('sponge','Spugna')}<span>Hai ottenuto anche la <strong>Spugna</strong>${this.state.delivery.includes('sponge')?' · ti aspetta al deposito':''}.</span></div>${this.state.delivery.includes('sponge')?`<p class="fineprint">${esc(nodeMap.get('environment.inventory_full')!.text)}</p>`:''}<p class="save-confirm">${esc(result)}</p><button id="explore" class="primary">Resta ancora un po’ →</button><p class="fineprint">Fine della demo. Puoi continuare a esplorare salotto, ingresso e cucina. Le altre due reliquie arriveranno nei prossimi capitoli.</p>`);this.on('explore',()=>this.closeModal());
- }
- private save(announce:boolean):string{
-  if(!this.savingEnabled){const message='Partita in memoria: archivio precedente conservato, salvataggio locale non disponibile.';if(announce)this.toast(message);return message;}
-  const result=saveGame(this.storage,this.state);if(announce)this.toast(result.message);return result.message;
- }
- private toast(message:string){const toast=this.root.querySelector<HTMLElement>('#toast')!;toast.textContent=message;toast.hidden=false;setTimeout(()=>{toast.hidden=true;},6000);}
- private tick(){
-  if(this.destroyed)return;const now=performance.now();const elapsed=Math.min(500,now-this.lastFrame);this.lastFrame=now;
-  const blocked=this.blocked();if(blocked||this.lastWasBlocked){this.lastWasBlocked=blocked;return;}
-  this.gameMinutes+=elapsed;
-  if(this.gameMinutes>=5000){const amount=Math.floor(this.gameMinutes/5000);this.gameMinutes%=5000;const was=this.state.flags.rebecca_arrived;this.state=advanceTime(this.state,amount);this.renderState();if(!was&&this.state.flags.rebecca_arrived)this.toast('Sono le 18. Rebecca entrerà nel prossimo capitolo: la demo resta esplorabile.');}
- }
- private escape(){if(this.modalKind==='pause'){this.resumePause();return;}if(this.modalKind==='settings'&&this.screen==='play'){this.showPause(this.pauseNext);return;}if(this.modalKind==='dishes'){this.pauseDishes();return;}if(this.modalKind==='dialogue'){if(!this.typeComplete)this.completeText();else{if(this.activeNode?.id.startsWith('prologue.'))this.state.flags.intro_done=true;this.closeModal();this.save(false);}return;}if(this.modalKind==='selection'){this.showMenu();return;}if(this.modal.open)this.closeModal();else if(this.screen==='play')this.showPause();}
- private keydown=(e:KeyboardEvent)=>{
-  if(e.key==='Escape'){e.preventDefault();this.escape();return;}
-  if((e.target as HTMLElement)?.matches('input,select,textarea'))return;
-  if(this.modal.open){
-   if(this.modalKind==='dialogue'){
-    if(e.code==='Space'){e.preventDefault();e.stopPropagation();this.completeText();return;}
-    const buttons=[...this.modalBody.querySelectorAll<HTMLButtonElement>('[data-choice]')];
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const current=buttons.indexOf(document.activeElement as HTMLButtonElement);buttons[(current+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length]?.focus();}
-    if(/^[1-9]$/.test(e.key)){e.preventDefault();buttons[Number(e.key)-1]?.click();}
-   }else if(this.modalKind==='dishes'&&e.code==='Space'&&!e.repeat){e.preventDefault();this.washStep();}
-   return;
+  applySettings() {
+    this.mixer.muted = this.settings.muted;
+    this.mixer.music = Math.max(0, Math.min(1, this.settings.music));
+    this.mixer.effects = Math.max(0, Math.min(1, this.settings.effects));
+    this.mixer.apply(this.panelOpen);
+    document.documentElement.classList.toggle(
+      "large-text",
+      this.settings.large,
+    );
+    document.documentElement.classList.toggle(
+      "high-contrast",
+      this.settings.contrast,
+    );
+    document.documentElement.classList.toggle(
+      "reduced-motion",
+      this.settings.reduced,
+    );
+    if (this.bridge) {
+      this.bridge.reduced = this.settings.reduced;
+      this.bridge.visualEffects =
+        this.settings.shake || this.settings.distortion || this.settings.fov;
+      this.bridge.shake = this.settings.shake;
+      this.bridge.inversion = this.settings.distortion;
+      this.bridge.fov = this.settings.fov;
+    }
+    try {
+      localStorage.setItem(PREFIX + "settings", JSON.stringify(this.settings));
+    } catch {}
   }
-  // Actions are handled once per native keydown; Phaser owns continuous movement only.
-  if(this.screen==='play'&&(e.key.toLowerCase()==='e'||e.code==='Space')&&!e.repeat){e.preventDefault();this.scene?.interactNearby();return;}
-  if(this.screen==='play'){if(e.key.toLowerCase()==='i'){e.preventDefault();this.showInventory();}if(e.key.toLowerCase()==='r'){e.preventDefault();this.showMemories();}}
- };
- private visibility=()=>{if(document.hidden){this.audio.suspend();if(this.screen==='play'){this.save(false);if(this.modalKind==='dishes')this.pauseDishes();else if(!this.modal.open)this.showPause();}}else{this.lastFrame=performance.now();this.audio.resume();}};
- private blur=()=>{if(this.screen==='play'&&!this.modal.open)this.showPause();else if(this.modalKind==='dishes')this.pauseDishes();};
- private renderDebug(){
-  if(!import.meta.env.DEV)return;const el=this.root.querySelector<HTMLElement>('#debug-body')!;el.innerHTML=`<p>${this.state.room} · ${timeLabel(this.state)} · ${this.state.hero}</p><p>Flag: ${Object.entries(this.state.flags).filter(([,v])=>v).map(([k])=>k).join(', ')||'nessuno'}</p><p>Tasche: ${this.state.inventory.join(', ')||'vuote'} · Deposito: ${this.state.delivery.join(', ')||'vuoto'}</p><label>Stanza <select id="debug-room">${rooms.filter(r=>r.integrated).map(r=>`<option value="${r.id}" ${r.id===this.state.room?'selected':''}>${r.name}</option>`).join('')}</select></label><button id="debug-time">+60 minuti</button><button id="debug-view">Leggi copioni futuri</button>`;
-  el.querySelector('#debug-room')!.addEventListener('change',e=>{if(this.screen==='play'){const r=(e.target as HTMLSelectElement).value as RoomId;this.changeRoom(r);}});
-  el.querySelector('#debug-time')!.addEventListener('click',()=>{this.state=advanceTime(this.state,60);this.renderState();});el.querySelector('#debug-view')!.addEventListener('click',()=>this.showScriptViewer());
- }
- private showScriptViewer(){
-  this.open('viewer',`<span class="chapter-label">SOLO SVILUPPO / CONTENUTO SCRITTO</span><h2>Copioni della bozza.</h2><p>Consultazione: le quest future e i loro effetti non vengono eseguiti.</p><label>Copione <select id="script-file">${dialogues.map(d=>`<option value="${d.id}">${esc(d.title)}</option>`).join('')}</select></label><div id="script-preview" class="script-preview"></div><button id="close" class="primary">Chiudi</button>`);
-  const render=()=>{const id=this.modalBody.querySelector<HTMLSelectElement>('#script-file')!.value;this.modalBody.querySelector('#script-preview')!.innerHTML=dialogues.find(d=>d.id===id)!.nodes.map(n=>`<article><code>${n.id} · ${n.integrated?'demo':'solo scritto'}</code><p><strong>${character(n.speaker).name}:</strong> ${esc(n.text)}</p>${n.choices.map(c=>`<p>→ ${esc(c.label)} <code>${c.next??'fine'}</code></p>`).join('')}</article>`).join('');};render();this.modalBody.querySelector('#script-file')!.addEventListener('change',render);this.on('close',()=>this.closeModal());
- }
- dispose(){this.destroyed=true;if(this.screen==='play')this.save(false);clearInterval(this.clockTimer);clearInterval(this.autosaveTimer);if(this.typer)clearInterval(this.typer);if(this.plateTimer)clearInterval(this.plateTimer);document.removeEventListener('keydown',this.keydown);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('blur',this.blur);this.audio.dispose();}
- // Public observation only; tests use normal keyboard controls for the playable route.
- snapshot(){return clone(this.state);}
+  welcome() {
+    this.started = false;
+    document.querySelector<HTMLElement>("#play")!.hidden = true;
+    const el = document.querySelector<HTMLElement>("#welcome")!;
+    el.hidden = false;
+    el.innerHTML = `<div class="welcome-art"><img src="/assets/rooms/ingresso.png" alt="Il portone della Oikia, il ficus e il tappeto blu"><div class="welcome-relics">${quests.map((q) => `<img src="/assets/horcrox/${q.asset}/icon_128.png" alt="${q.title}">`).join("")}</div></div><div class="welcome-copy"><h2>Due minuti.<br>Poi esci.</h2><p>Una porta chiusa, tre HorcRox e una casa che ha sempre un’altra cosa da chiederti.</p><button class="primary" id="new-game">Entra nella Oikia</button><button id="resume">Riprendi una partita</button><div class="welcome-links"><button id="welcome-settings">Impostazioni</button><button id="credits">Crediti e fonti</button></div><p class="small">Esplora, ascolta, collega gli indizi.<br>Puoi giocare anche senza audio e senza prove a tempo.</p></div>`;
+    el.querySelector("#new-game")!.addEventListener("click", () =>
+      this.selectHero(),
+    );
+    el.querySelector("#resume")!.addEventListener("click", () =>
+      this.saves(false),
+    );
+    el.querySelector("#welcome-settings")!.addEventListener("click", () =>
+      this.options(),
+    );
+    el.querySelector("#credits")!.addEventListener("click", () =>
+      this.credits(),
+    );
+    document.querySelector("#clock")!.textContent = "";
+    document.querySelector("#belt")!.innerHTML = "";
+    this.beltMarkup = "";
+    void this.mixer.play("01_due_minuti");
+  }
+  async selectHero() {
+    await this.mixer.unlock();
+    void this.mixer.play("01_due_minuti");
+    this.panel(
+      "Chi entra nella Oikia?",
+      `<p>Quattro protagonisti, la stessa storia. I tre non scelti ti aspettano in casa.</p><div class="hero-select">${heroes.map((h) => `<button data-hero="${h.id}"><img src="/assets/characters/${h.asset}/idle_preview.png" alt=""><strong>${h.name}</strong><span>${h.fullName}</span><span>${h.bonus}</span><small>${h.malus}</small></button>`).join("")}</div><label class="select-label">Difficoltà <select id="difficulty"><option>Relax</option><option selected>Standard</option><option>Caos</option></select></label>`,
+      [],
+    );
+    document.querySelectorAll<HTMLButtonElement>("[data-hero]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const d = (document.querySelector("#difficulty") as HTMLSelectElement)
+            .value as State["difficulty"];
+          this.state = fresh(b.dataset.hero as Hero, d);
+          this.start();
+          this.panel(
+            "Due minuti e poi esci",
+            `<p>${esc(dialogues.intro.text)}</p><p>WASD o frecce per muoverti. E per interagire. Il menu <strong>Esplora</strong> ti accompagna fino a oggetti e porte. Le schermate fermano l’orologio.</p>`,
+            [
+              { label: "Ascolta Leati", run: () => this.talk("leati") },
+              { label: "Salta intro e gioca", run: () => this.close() },
+            ],
+          );
+        }),
+    );
+  }
+  start() {
+    this.started = true;
+    this.route = [];
+    document.querySelector<HTMLElement>("#welcome")!.hidden = true;
+    document.querySelector<HTMLElement>("#play")!.hidden = false;
+    document.querySelector<HTMLElement>("#footer")!.hidden = true;
+    this.challenge.h.difficulty = this.state.difficulty;
+    this.challenge.h.latency = this.settings.latency;
+    if (!this.game) {
+      this.bridge = {
+        state: this.state,
+        paused: true,
+        reduced: this.settings.reduced,
+        visualEffects: false,
+        shake: this.settings.shake,
+        inversion: this.settings.distortion,
+        fov: this.settings.fov,
+        onInteract: (p) => this.interact(p),
+        onDoor: (to) => this.door(to),
+        onStep: (dt, moving) => {
+          tick(this.state, dt, moving);
+          this.auto += dt;
+          this.hudClock += dt;
+          if (this.auto >= 15) {
+            this.auto = 0;
+            this.persist();
+          }
+          if (
+            hour(this.state) >= 20 &&
+            hour(this.state) < 20.15 &&
+            !has(this.state, "dinner-" + day(this.state))
+          ) {
+            flag(this.state, "dinner-" + day(this.state));
+            this.panel(
+              "È ora di cena",
+              "<p>Il gruppo si ritrova in Salotto. Gli scambi restano disponibili. Dopo la breve pausa ognuno torna al suo posto.</p>",
+              [{ label: "Continua", run: () => this.close() }],
+            );
+          }
+          if (this.hudClock > 0.25) {
+            this.hudClock = 0;
+            this.hud();
+          }
+        },
+        onFoot: () => {
+          void this.mixer.effect(
+            ["camera1", "camera2", "piacere"].includes(this.state.room)
+              ? "footstep_legno"
+              : "footstep_cotto",
+          );
+        },
+        onNear: (t) => {
+          document.querySelector("#near")!.textContent = t;
+        },
+        onReady: () => {
+          document.querySelector<HTMLElement>("#loading")!.hidden = true;
+          this.hud();
+        },
+        onError: (t) => this.toast(t),
+      };
+      this.scene = new HouseScene(this.bridge);
+      this.game = new Phaser.Game({
+        type: Phaser.AUTO,
+        parent: "game",
+        width: 640,
+        height: 360,
+        pixelArt: true,
+        roundPixels: true,
+        backgroundColor: "#171614",
+        scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+        scene: this.scene,
+        audio: { noAudio: true },
+        banner: false,
+      });
+    } else {
+      this.bridge!.state = this.state;
+      this.scene!.loadRoom();
+    }
+    this.persist(true);
+    this.hud();
+    void this.mixer.unlock().then(() => this.music());
+  }
+  music() {
+    const track = this.state.finished
+      ? "08_bro_apparecchia"
+      : this.state.bossRound > 0
+        ? "07_pulizie_finali"
+        : ["bagno1", "bagno2", "bagno3", "bagno4", "magazzino"].includes(
+              this.state.room,
+            )
+          ? "03_cornice_in_fuga"
+          : this.state.room === "camera2"
+            ? "06_ancora_un_pushup"
+            : "02_oikia_in_giro";
+    if (this.mixer.track === track && this.mixer.paused)
+      void this.mixer.resume();
+    else void this.mixer.play(track);
+  }
+  hud() {
+    if (!this.started) return;
+    document.querySelector("#clock")!.textContent = clockLabel(this.state);
+    document.querySelector("#room-label")!.textContent =
+      rooms[this.state.room].name;
+    const beltMarkup = quests
+      .map(
+        (q) =>
+          `<button class="relic ${this.state.relics.includes(q.id as Relic) ? "owned" : ""}" data-relic="${q.id}" aria-label="${q.title}: ${this.state.words[q.id] ?? (this.state.relics.includes(q.id as Relic) ? "da decifrare" : "da trovare")}"><img src="/assets/horcrox/${q.asset}/icon_32.png" alt=""><span>${this.state.words[q.id] ?? "—"}</span></button>`,
+      )
+      .join("");
+    if (beltMarkup !== this.beltMarkup) {
+      document.querySelector("#belt")!.innerHTML = beltMarkup;
+      this.beltMarkup = beltMarkup;
+      document
+        .querySelectorAll<HTMLButtonElement>("[data-relic]")
+        .forEach(
+          (b) => (b.onclick = () => this.relic(b.dataset.relic as Relic)),
+        );
+    }
+    const h = heroes.find((h) => h.id === this.state.hero)!;
+    const period = ({ mef: 300, nanni: 180, sbanghe: 180, orfy: 240 } as const)[
+      this.state.hero
+    ];
+    const warning =
+      this.state.moving % period > period - 5
+        ? " · Malus fra " +
+          Math.ceil(period - (this.state.moving % period)) +
+          " s"
+        : "";
+    document.querySelector("#status")!.textContent =
+      `${h.name} · Aura ${Math.round(this.state.aura)} · Zaino ${this.state.inventory.length}/5 · ${this.state.coins} monete${this.state.hero === "orfy" ? " · Scatto: " + (this.scene?.dashCooldown ? Math.ceil(this.scene.dashCooldown) + " s" : "pronto") : ""}${warning}`;
+  }
+  persist(replace = false) {
+    if (!this.started) return;
+    try {
+      const ok = save(localStorage, "auto", this.state, replace);
+      if (!ok && !this.saveWarning) {
+        this.saveWarning = true;
+        this.toast(
+          "Autosave indisponibile o incompatibile: nessun dato precedente eliminato. Usa uno slot manuale o esporta una copia.",
+        );
+      }
+    } catch (e) {
+      this.toast("Salvataggio non riuscito. Esporta una copia dal menu Pausa.");
+    }
+  }
+  toast(text: string) {
+    const el = document.querySelector("#toast")!;
+    el.textContent = text;
+    el.classList.add("show");
+    window.setTimeout(() => {
+      if (el.textContent === text) el.classList.remove("show");
+    }, 5500);
+  }
+  panel(title: string, body: string, actions: Action[]) {
+    if (!this.panelOpen)
+      this.returnFocus = document.activeElement as HTMLElement;
+    this.pendingCleanup();
+    this.pendingCleanup = () => {};
+    document
+      .querySelectorAll<HTMLElement>("#app > header, #app > main, #footer")
+      .forEach((e) => (e.inert = true));
+    this.panelOpen = true;
+    this.currentPanel = title;
+    if (this.bridge) this.bridge.paused = true;
+    this.scene?.stop();
+    this.mixer.apply(true);
+    const root = document.querySelector("#modal-root")!;
+    root.innerHTML = `<div class="modal-shade"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="panel-heading"><h2 id="panel-title">${esc(title)}</h2><button id="close-panel" aria-label="Chiudi pannello">Chiudi</button></div><div class="panel-body">${body}</div><div class="actions">${actions.map((a, i) => `<button data-action="${i}" ${i === 0 ? 'class="primary"' : ""}>${esc(a.label)}</button>`).join("")}</div></section></div>`;
+    root.querySelector("#close-panel")!.addEventListener("click", () => {
+      this.challenge.stop();
+      this.close();
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-action]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          void this.mixer.effect("ui_confirm");
+          actions[Number(b.dataset.action)].run();
+          if (this.started) {
+            this.persist();
+            this.hud();
+          }
+        }),
+    );
+    (
+      root.querySelector(
+        ".actions button, .panel-body button, input, #close-panel",
+      ) as HTMLElement
+    )?.focus();
+    if (
+      this.started &&
+      this.state.hero === "mef" &&
+      (Object.values(dialogues).some((d) => title.startsWith(d.speaker)) ||
+        title.startsWith("JB ·"))
+    ) {
+      const transcript =
+        title +
+        ": " +
+        (root.querySelector(".panel-body")?.textContent ?? "") +
+        " Scelte: " +
+        actions.map((a) => a.label).join(" / ");
+      if (!this.state.album.includes(transcript))
+        this.state.album.push(transcript);
+    }
+  }
+  close() {
+    this.pendingCleanup();
+    this.pendingCleanup = () => {};
+    this.panelOpen = false;
+    document
+      .querySelectorAll<HTMLElement>("#app > header, #app > main, #footer")
+      .forEach((e) => (e.inert = false));
+    this.currentPanel = "";
+    document.querySelector("#modal-root")!.innerHTML = "";
+    if (this.bridge) this.bridge.paused = !this.started;
+    this.scene?.stop();
+    this.mixer.apply();
+    if (this.returnFocus?.isConnected) this.returnFocus.focus();
+    else
+      document
+        .querySelector<HTMLButtonElement>(
+          this.started ? '[data-nav="explore"]' : "#new-game",
+        )
+        ?.focus();
+    if (this.started) {
+      this.persist();
+      this.hud();
+      this.music();
+    }
+  }
+  key(e: KeyboardEvent) {
+    const target = e.target as HTMLElement;
+    if (this.panelOpen) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        this.challenge.stop();
+        this.close();
+        return;
+      }
+      const panel = document.querySelector(".panel")!;
+      if (e.key === "Tab") {
+        const focus = [
+          ...panel.querySelectorAll<HTMLElement>(
+            "button:not(:disabled),input,select,a[href]",
+          ),
+        ];
+        const first = focus[0],
+          last = focus.at(-1);
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+        return;
+      }
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName)) return;
+      if (/^[1-4]$/.test(e.key)) {
+        const b = panel.querySelector<HTMLButtonElement>(
+          `[data-action="${Number(e.key) - 1}"]`,
+        );
+        b?.click();
+        e.preventDefault();
+      }
+      return;
+    }
+    if (!this.started) return;
+    if (
+      ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName) ||
+      (e.key === " " && target.closest("button, a[href]"))
+    )
+      return;
+    if (
+      ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)
+    )
+      e.preventDefault();
+    if (e.repeat) return;
+    const key = e.key.toLowerCase();
+    if (key === "e" || key === " ") this.scene?.interact();
+    if (key === "i") this.inventory();
+    if (key === "r" || key === "j") this.journal();
+    if (key === "m") this.map();
+    if (key === "escape") this.pause();
+  }
+  nav(name: string) {
+    if (name === "explore") this.explore();
+    if (name === "inventory") this.inventory();
+    if (name === "journal") this.journal();
+    if (name === "map") this.map();
+    if (name === "pause") this.pause();
+  }
+  explore = explore.bind(this);
+  door(to: string) {
+    const error = travel(this.state, to);
+    if (error) {
+      this.route = [];
+      this.toast(error);
+      return;
+    }
+    void this.mixer.effect("door_open");
+    this.scene?.loadRoom();
+    this.persist();
+    this.hud();
+    this.music();
+    if (this.route[0] === to) this.route.shift();
+    if (this.route.length) this.scene?.goDoor(this.route[0]);
+    if (hour(this.state) < 8 && !this.state.keys.includes("torcia"))
+      this.panel(
+        "La Oikia di notte",
+        "<p>La torcia gratuita è nell’Ingresso. Vuoi continuare oppure riposare fino alle 08:00?</p>",
+        [
+          { label: "Continua a esplorare", run: () => this.close() },
+          {
+            label: "Riposa fino alle 08:00",
+            run: () => {
+              this.state.minutes += waitUntil(this.state, 8);
+              this.close();
+            },
+          },
+        ],
+      );
+  }
+  map = map.bind(this);
+  interact(p: Point) {
+    this.route = [];
+    const s = this.state;
+    void this.mixer.effect("ui_confirm");
+    switch (p.kind) {
+      case "easter-egg": {
+        const found = discoverEasterEgg(s, String(p.ref));
+        if (!found) return;
+        if (found.first) void this.mixer.effect("clue_found");
+        const e = found.egg;
+        this.panel(
+          e.title,
+          `<p class="small">[PROPOSTA] · Easter egg facoltativo</p>${e.image ? `<img class="egg-art" src="/assets/easter-eggs/${e.image}" alt="${esc(e.alt)}">` : ""}<p>${esc(e.text)}</p>`,
+          [{ label: "Conserva il ricordo", run: () => this.close() }],
+        );
+        this.persist();
+        return;
+      }
+      case "npc":
+        this.talk(String(p.ref));
+        return;
+      case "item":
+        if (p.id === "nutella-alt" && !has(s, "creams-help")) {
+          this.toast(
+            "Creams apre il cassetto dopo uno scambio. La Nutella gratuita è nell’armadio di Camera 2.",
+          );
+          return;
+        }
+        {
+          const previous = s.inventory.length;
+          this.toast(pickup(s, String(p.ref)));
+          if (s.inventory.length > previous)
+            void this.mixer.effect("item_pickup");
+        }
+        break;
+      case "photo":
+        if (s.daily.guests !== day(s)) {
+          s.daily.guests = day(s);
+          s.coins += 2;
+          note(
+            s,
+            "Foto di gruppo delle 10:00: due monete e un ricordo della visita.",
+          );
+          if (!s.secrets.includes("ospiti")) s.secrets.push("ospiti");
+          void this.mixer.effect("camera_shutter");
+          this.toast("Foto di gruppo conservata. +2 monete.");
+        } else this.toast("Foto di oggi già conservata.");
+        break;
+      case "key":
+        if (!s.keys.includes(String(p.ref))) {
+          s.keys.push(String(p.ref));
+          this.toast("Recuperato: " + p.ref);
+          void this.mixer.effect("item_pickup");
+        } else this.toast("È già fra i tuoi oggetti chiave.");
+        break;
+      case "coins":
+        if (!has(s, p.id)) {
+          flag(s, p.id);
+          s.coins += Number(p.ref);
+          this.toast(`${p.ref} monete recuperate.`);
+        } else this.toast("Il cassetto è vuoto.");
+        break;
+      case "clue":
+      case "secret": {
+        this.nanniDetail(p.id);
+        const text = examine(s, String(p.ref));
+        void this.mixer.effect(
+          p.ref === "murale" ? "camera_shutter" : "clue_found",
+        );
+        this.panel(p.label, `<p>${esc(text)}</p>`, [
+          { label: "Annotato nel diario", run: () => this.close() },
+        ]);
+        return;
+      }
+      case "wait":
+        this.waitMenu();
+        return;
+      case "craft":
+        this.crafting();
+        return;
+      case "storage":
+        this.storage(String(p.ref) as "kitchen" | "spirit");
+        return;
+      case "dance":
+        if (!has(s, "sandwich")) {
+          this.toast(
+            "La radio funziona. Prima consegna a Ori il panino completo.",
+          );
+          break;
+        }
+        if (s.relics.includes("pot")) this.relic("pot");
+        else this.runChallenge("dance");
+        return;
+      case "relic":
+        this.relic(p.ref as Relic);
+        return;
+      case "search":
+        this.search();
+        return;
+      case "inspect":
+        this.nanniDetail(p.id);
+        this.toast(
+          s.room === s.portraitRoom
+            ? "Un piccolo bordo dorato invita a cercare la cornice."
+            : "Polvere e una freccia verso il prossimo bagno.",
+        );
+        break;
+      case "vent":
+        if (has(s, "vent-" + s.room)) {
+          this.toast("La stanza è aerata.");
+          break;
+        }
+        if (s.room === "bagno3") {
+          flag(s, "vent-" + s.room);
+        } else s.ventSeconds = s.room === "bagno4" ? 5 : 4;
+        this.toast(
+          s.ventSeconds
+            ? `Ventilazione avviata: ${s.ventSeconds} secondi attivi. La soglia è sicura.`
+            : "La foschia si dissolve.",
+        );
+        void this.mixer.effect("ventilation_start");
+        break;
+      case "call":
+        if (!has(s, "goat-open"))
+          this.toast("Prima parla con Tommaso: Goat ti farà chiamare JB.");
+        else {
+          if (shower(s)) {
+            s.minutes += 10;
+            flag(s, `called-${day(s)}`);
+            this.toast(
+              "JB finisce la doccia in dieci minuti di gioco. Lo trovi nella sua stanza.",
+            );
+          } else this.toast("JB è nella Stanza del Piacere.");
+        }
+        break;
+      case "boxes":
+        this.boxes();
+        return;
+      case "dishes":
+        this.dishes();
+        return;
+      case "lock":
+        this.lock();
+        return;
+    }
+    this.persist();
+    this.hud();
+  }
+  talk = talk.bind(this);
+  hintMenu = hintMenu.bind(this);
+  showHint = showHint.bind(this);
+  creams = creams.bind(this);
+  waitMenu() {
+    const s = this.state;
+    this.panel(
+      "Aspetta quanto vuoi",
+      "<p>Il tempo cambia solo dopo la conferma. Gli eventi tornano ogni giorno; non perdi gli oggetti.</p>",
+      [
+        ...([8, 13, 16, 18, 20, 23] as number[]).map((h) => ({
+          label: `Fino alle ${h}:00 · +${Math.ceil(waitUntil(s, h))} min`,
+          run: () => {
+            s.minutes += waitUntil(s, h);
+            this.close();
+            this.scene?.loadRoom();
+          },
+        })),
+        {
+          label: "Dieci minuti di gioco",
+          run: () => {
+            s.minutes += 10;
+            this.close();
+          },
+        },
+      ],
+    );
+  }
+  nanniDetail(id: string) {
+    const s = this.state;
+    if (s.hero !== "nanni") return;
+    flag(s, "detail-" + s.room + "-" + id);
+    if (
+      s.flags.filter((f) => f.startsWith("detail-" + s.room + "-")).length >=
+        3 &&
+      !has(s, "insight-" + s.room)
+    ) {
+      flag(s, "insight-" + s.room);
+      const q = quests.find((q) => !s.words[q.id]);
+      if (q) {
+        note(s, q.hint[1]);
+        this.toast("Intuizione di Nanni: " + q.hint[1]);
+      }
+    }
+  }
+  inventory = inventory.bind(this);
+  storage = storage.bind(this);
+  recipeInfo = recipeInfo.bind(this);
+  crafting = crafting.bind(this);
+  journal = journal.bind(this);
+  relic(id: Relic) {
+    const s = this.state,
+      q = quests.find((q) => q.id === id)!;
+    if (!s.relics.includes(id)) {
+      this.toast(
+        id === "pot"
+          ? "Ori affida la Pentola dopo panino e ballo."
+          : id === "book"
+            ? "JB consegna il Libro dopo il duello."
+            : "Segui la cornice a partire dal chiodo sulle Scale.",
+      );
+      return;
+    }
+    const puzzle =
+      id === "portrait"
+        ? "<p>Una sagoma ferma, una in corsa. Sul retro: <strong>Tu ___ qui.</strong></p><p>Tessere: S · T · A · I · O · R</p>"
+        : id === "book"
+          ? `<p>Il segnalibro: «I capi parlano per primi».</p><blockquote>${challenges.bookLines.map(esc).join("<br>")}</blockquote>`
+          : "<p>Sul fondo della Pentola: <strong>2 · 1 · 12 · 4 · 9</strong></p><p>Sul bordo: A = 1, Z = 26.</p>";
+    this.panel(
+      q.title,
+      `<div class="relic-examine"><img src="/assets/horcrox/${q.asset}/icon_256.png" alt="${q.title}"><div>${puzzle}<form id="decode-form"><label for="word">La parola nascosta</label><input id="word" name="word" maxlength="20" autocomplete="off" value="${esc(s.words[id] ?? "")}"><button class="primary" type="submit">Decifra</button></form><p id="decode-result" role="status">${s.words[id] ? "Parola registrata: " + s.words[id] : ""}</p></div></div>`,
+      [],
+    );
+    document.querySelector("#decode-form")!.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const answer = (document.querySelector("#word") as HTMLInputElement)
+        .value;
+      const ok = decode(s, id, answer);
+      document.querySelector("#decode-result")!.textContent = ok
+        ? "Parola registrata nella cintura: " + q.word
+        : "Non è questa. Osserva l’indizio; puoi riprovare senza perdere l’HorcRox.";
+      if (ok) {
+        void this.mixer.effect("clue_found");
+        this.persist();
+        this.hud();
+      }
+    });
+  }
+  search() {
+    const s = this.state;
+    if (!has(s, "portrait-start")) {
+      this.toast("Sulle Scale c’è un chiodo vuoto: comincia da lì.");
+      return;
+    }
+    if (s.relics.includes("portrait")) {
+      this.relic("portrait");
+      return;
+    }
+    if (s.room !== s.portraitRoom) {
+      this.panel(
+        "La cornice è passata di qui",
+        `<p>La freccia di polvere conduce verso <strong>${rooms[s.portraitRoom].name}</strong>. La posizione si ferma quando entri nel bagno giusto.</p>`,
+        [{ label: "Segui il filo dorato", run: () => this.map() }],
+      );
+      return;
+    }
+    s.portraitLocked = true;
+    const correct = (
+      {
+        bagno1: "specchio",
+        bagno2: "nicchia",
+        bagno3: "specchio",
+        bagno4: "vano asciutto",
+      } as Record<string, string>
+    )[s.room];
+    const spots = rooms[s.room].points
+      .filter((p) => p.kind === "inspect")
+      .map((p) => String(p.ref));
+    const start = (assist: boolean) => {
+      if (assist) s.assisted = true;
+      let left = 10;
+      this.panel(
+        "Trova il bordo dorato",
+        `<p>Il quadro rimane in questa stanza durante il tentativo. ${assist ? "Nessuna fretta." : "Hai 10 secondi."}</p><p id="search-timer" role="status"></p>`,
+        spots.map((p) => ({
+          label: p === correct ? p + " · bordo dorato" : p,
+          run: () => {
+            this.pendingCleanup();
+            if (findPortrait(s, p)) {
+              void this.mixer.effect("horcrox_found");
+              this.persist();
+              this.relic("portrait");
+            } else {
+              this.toast(
+                "Niente cornice. +20 secondi di gioco; puoi riprovare.",
+              );
+              this.search();
+            }
+          },
+        })),
+      );
+      if (!assist) {
+        const t = setInterval(() => {
+          if (document.hidden) return;
+          left--;
+          const e = document.querySelector("#search-timer");
+          if (e) e.textContent = left + " secondi";
+          if (left <= 0) {
+            clearInterval(t);
+            s.minutes += 1 / 3;
+            this.toast("Il quadro è ancora qui. Riprova, anche senza timer.");
+            this.search();
+          }
+        }, 1000);
+        this.pendingCleanup = () => clearInterval(t);
+      }
+    };
+    this.panel(
+      "Tre nascondigli",
+      "<p>Cerca il dettaglio dorato fra specchio, mobili e nicchie.</p>",
+      [
+        { label: "Cerca senza timer", run: () => start(true) },
+        { label: "Cerca in 10 secondi", run: () => start(false) },
+      ],
+    );
+  }
+  duel() {
+    if (this.state.relics.includes("book")) {
+      this.relic("book");
+      return;
+    }
+    let i = 0;
+    const answers: string[] = [];
+    void this.mixer.play("04_aura_di_jb");
+    const render = () => {
+      const q = challenges.duel[i];
+      this.panel(
+        `JB · Round ${Math.floor(i / 3) + 1} di 2`,
+        `<p class="opponent">${esc(q.line)}</p><p>${q.hint}</p><p>Scelta ${(i % 3) + 1} di 3 · Aura ${Math.max(0, 100 - answers.filter((a, j) => a !== challenges.duel[j].answer).length * 15)}</p>`,
+        ["Ascolta", "Ribalta la battuta", "Ricorda", "Urla più forte"].map(
+          (a) => ({
+            label: a,
+            run: () => {
+              answers.push(a);
+              if (a !== q.answer) {
+                void this.mixer.effect("aura_hit");
+                this.toast("La risposta non segue la battuta. −15 Aura.");
+              }
+              if (++i === 6) {
+                if (finishDuel(this.state, answers)) {
+                  void this.mixer.effect("horcrox_found");
+                  this.persist();
+                  this.relic("book");
+                } else
+                  this.panel(
+                    "JB · Puoi riprovare",
+                    "<p>Servono quattro risposte coerenti su sei. Le risposte scoperte restano nel diario. Nessun oggetto è perso.</p>",
+                    [
+                      { label: "Riprova il duello", run: () => this.duel() },
+                      {
+                        label: "Torna all’esplorazione",
+                        run: () => this.close(),
+                      },
+                    ],
+                  );
+              } else render();
+            },
+          }),
+        ),
+      );
+    };
+    render();
+  }
+  debate() {
+    let i = 0,
+      score = 0;
+    const qs = [
+      ["La battuta si contraddice.", "Ascolta"],
+      ["La pretesa è esagerata.", "Ribalta la battuta"],
+      ["Chi urla perde il filo.", "Ascolta"],
+    ];
+    const render = () =>
+      this.panel(
+        "Il dibattito con Goat",
+        `<p>${qs[i][0]}</p>`,
+        ["Ascolta", "Ribalta la battuta", "Urla più forte"].map((a) => ({
+          label: a,
+          run: () => {
+            if (a === qs[i][1]) score++;
+            if (++i === 3) {
+              this.state.hintLevels.goat =
+                (this.state.hintLevels.goat ?? 0) + 1;
+              if (score >= 2 || this.state.hintLevels.goat >= 2) {
+                flag(this.state, "goat-help");
+                flag(this.state, "moves");
+                note(
+                  this.state,
+                  "Ascolta, Ribalta la battuta. Urla più forte è falsa. Tommaso apre l’accesso al club.",
+                );
+                this.toast("Mosse annotate. Goat ti aiuterà al finale.");
+                this.close();
+              } else
+                this.panel(
+                  "Goat ha ancora qualcosa da dire",
+                  "<p>Puoi riprovare gratuitamente. Al prossimo tentativo ti mostrerà comunque le mosse.</p>",
+                  [{ label: "Riprova", run: () => this.debate() }],
+                );
+            } else render();
+          },
+        })),
+      );
+    render();
+  }
+  quiz() {
+    let i = 0,
+      score = 0;
+    const start = (day(this.state) * 5) % 15;
+    const questions = Array.from(
+      { length: 5 },
+      (_, j) => challenges.quiz[(start + j) % 15],
+    );
+    const render = () =>
+      this.panel(
+        `Baldi · Domanda ${i + 1} di 5`,
+        `<p>${questions[i].q}</p>`,
+        questions[i].options.map((a, j) => ({
+          label: a,
+          run: () => {
+            if (j === questions[i].answer) score++;
+            if (++i === 5) {
+              if (score >= 3) {
+                flag(this.state, "baldi-help");
+                this.panel(
+                  "Quiz superato",
+                  `<p>${score} risposte giuste. Scegli la ricompensa.</p>`,
+                  [
+                    {
+                      label: "Tre monete · una volta al giorno",
+                      run: () => {
+                        if (this.state.daily.quiz === day(this.state))
+                          this.toast(
+                            "Monete già ricevute oggi. Torna domani o scegli il pass.",
+                          );
+                        else {
+                          this.state.daily.quiz = day(this.state);
+                          this.state.coins += 3;
+                          this.close();
+                        }
+                      },
+                    },
+                    {
+                      label: "Pass del silenzio",
+                      run: () => {
+                        if (!this.state.keys.includes("silenzio"))
+                          this.state.keys.push("silenzio");
+                        this.close();
+                      },
+                    },
+                    {
+                      label: "Un indizio",
+                      run: () => {
+                        note(
+                          this.state,
+                          "I capi parlano per primi: cerca le iniziali nel Libro.",
+                        );
+                        this.close();
+                      },
+                    },
+                  ],
+                );
+              } else
+                this.panel(
+                  "Baldi · Riproviamo?",
+                  `<p>${score}/5. Servono tre risposte, nessuna penalità.</p>`,
+                  [{ label: "Riprova il quiz", run: () => this.quiz() }],
+                );
+            } else render();
+          },
+        })),
+      );
+    render();
+  }
+  boxes() {
+    let count = 0;
+    const render = () =>
+      this.panel(
+        "Tre scatole al loro posto",
+        `<p>Riordina le scatole nell’ordine scritto sullo scaffale: Snack → Giochi → Pulizie.</p><p>${count}/3 sistemate.</p>`,
+        ["Snack", "Giochi", "Pulizie"].map((n, i) => ({
+          label: n,
+          run: () => {
+            if (i === count) {
+              count++;
+              if (count === 3) {
+                flag(this.state, "spirit-help");
+                flag(this.state, "storage");
+                note(
+                  this.state,
+                  "Lo Spirito apre il deposito. Formaggio disponibile come favore; i debiti del club sono snack e pulizie.",
+                );
+                this.toast("Deposito aperto, senza scadenza.");
+                this.close();
+              } else render();
+            } else this.toast("Leggi l’ordine sullo scaffale.");
+          },
+        })),
+      );
+    render();
+  }
+  dishes() {
+    let count = 0;
+    const steps = ["Insapona", "Strofina", "Risciacqua"];
+    const render = () =>
+      this.panel(
+        "Il lavello · Tutorial facoltativo",
+        `<p>Piatto ${Math.floor(count / 3) + 1} di 3. ${steps[count % 3]}, poi il passo successivo.</p>`,
+        steps.map((n, i) => ({
+          label: n,
+          run: () => {
+            if (i !== count % 3) {
+              this.toast("Prima " + steps[count % 3].toLowerCase() + ".");
+              return;
+            }
+            count++;
+            if (count === 9) {
+              flag(this.state, "dishes");
+              if (!this.state.keys.includes("spugna"))
+                this.state.keys.push("spugna");
+              this.toast(
+                "Piatti puliti. Spugna ottenuta; il panino non richiede questo tutorial.",
+              );
+              this.close();
+            } else render();
+          },
+        })),
+      );
+    render();
+  }
+  runChallenge(id: string) {
+    this.challenge.h.difficulty = this.state.difficulty;
+    this.challenge.h.latency = this.settings.latency;
+    if (this.settings.assist) {
+      this.state.assisted = true;
+      this.challenge.start(id, true);
+    } else this.challenge.select(id);
+  }
+  challengeDone(id: string, score: number) {
+    const s = this.state;
+    let success = false;
+    if (id === "dance") success = finishDance(s, score, s.assisted);
+    else if (id === "dodge" && score > 0) success = bossWin(s, 2);
+    else if (id === "micro" && score >= 2) success = bossWin(s, 3);
+    else if (id === "clean" && score > 0) success = bossWin(s, 4);
+    if (success) {
+      void this.mixer.effect(
+        id === "dance" ? "horcrox_found" : "quest_complete",
+      );
+      this.persist();
+      if (id === "dance") this.relic("pot");
+      else if (s.finished) this.ending();
+      else this.boss();
+    } else {
+      void this.mixer.effect("retry");
+      this.panel(
+        "Un altro tentativo",
+        `<p>${id === "dance" ? `Hai ottenuto ${score}/12. Servono 8 successi; il panino resta consegnato.` : id === "micro" ? `${score}/3 prove vinte. Ne servono due.` : "Questo round si ripete. I round precedenti e gli oggetti sono al sicuro."}</p>`,
+        [
+          { label: "Riprova", run: () => this.runChallenge(id) },
+          {
+            label: "Usa la modalità assistita",
+            run: () => {
+              s.assisted = true;
+              this.challenge.start(id, true);
+            },
+          },
+          { label: "Riposa un momento", run: () => this.close() },
+        ],
+      );
+    }
+  }
+  lock() {
+    const s = this.state;
+    if (s.finished) {
+      this.ending();
+      return;
+    }
+    if (s.bossRound > 0) {
+      this.boss();
+      return;
+    }
+    this.panel(
+      "La serratura del portone",
+      `<p>Tre sedi, nello stesso ordine del poster: <strong>Quadro → Libro → Pentola</strong>.</p><p>${quests.map((q) => `${q.title}: ${s.words[q.id] ?? "parola mancante"}`).join("<br>")}</p><form id="lock-form"><label for="phrase">La frase d’uscita</label><input id="phrase" name="phrase" autocomplete="off" placeholder="Tre parole"><button class="primary" type="submit">Apri il verbale segreto</button></form><p id="lock-result" role="status"></p>`,
+      [],
+    );
+    document.querySelector("#lock-form")!.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (
+        openFinale(
+          s,
+          (document.querySelector("#phrase") as HTMLInputElement).value,
+        )
+      ) {
+        this.persist();
+        this.panel(
+          dialogues.revelation.speaker,
+          `<p>${esc(dialogues.revelation.text)}</p><p>I malus degli HorcRox si dissolvono. Spugna e Ventaglio sono già nel kit.</p>`,
+          [{ label: "Comincia la gara", run: () => this.boss() }],
+        );
+      } else {
+        document.querySelector("#lock-result")!.textContent =
+          s.relics.length < 3 || Object.keys(s.words).length < 3
+            ? "Servono i tre HorcRox e le tre parole decifrate."
+            : "Rileggi l’ordine sul poster. La serratura si sblocca fra 10 secondi attivi.";
+        if (s.relics.length === 3 && Object.keys(s.words).length === 3) {
+          const b =
+            document.querySelector<HTMLButtonElement>("#lock-form button")!;
+          b.disabled = true;
+          let left = 10;
+          const t = setInterval(() => {
+            if (!document.hidden) left--;
+            if (left <= 0) {
+              clearInterval(t);
+              b.disabled = false;
+            }
+          }, 1000);
+          this.pendingCleanup = () => clearInterval(t);
+        }
+      }
+    });
+  }
+  boss() {
+    const s = this.state;
+    if (s.bossRound === 1) {
+      const names = [
+        "jb",
+        "ori",
+        "pera",
+        "tommaso",
+        "baldi",
+        "creams",
+        "goat",
+        "spirit",
+      ];
+      const available = names.filter((n) => has(s, n + "-help"));
+      this.panel(
+        "Tributi · Prima della gara",
+        `<p>Scegli fino a tre sponsor che hai aiutato. Leati fornisce sempre un kit base equivalente: nessuna missione secondaria è obbligatoria.</p><div class="sponsors">${available.map((n) => `<label><input type="checkbox" value="${n}" name="sponsor"> ${n === "spirit" ? "Spirito" : n}</label>`).join("") || "<p>Kit di Leati: Spugna, Ventaglio e i poteri dei tre HorcRox.</p>"}</div>`,
+        [
+          {
+            label: "Entra nell’arena",
+            run: () => {
+              const selected = [
+                ...document.querySelectorAll<HTMLInputElement>(
+                  '[name="sponsor"]:checked',
+                ),
+              ].map((e) => e.value);
+              if (selected.length > 3) {
+                this.toast("Scegli al massimo tre sponsor.");
+                return;
+              }
+              s.sponsors = selected;
+              if (selected.includes("jb")) s.aura = Math.min(100, s.aura + 20);
+              bossWin(s, 1);
+              this.persist();
+              this.runChallenge("dodge");
+            },
+          },
+        ],
+      );
+    } else if (s.bossRound === 2) this.runChallenge("dodge");
+    else if (s.bossRound === 3) this.runChallenge("micro");
+    else if (s.bossRound === 4) this.runChallenge("clean");
+    else if (s.finished) this.ending();
+  }
+  ending() {
+    this.music();
+    this.panel(
+      "Fuori. Finalmente.",
+      `<div class="ending-art"><img src="/assets/rooms/ingresso.png" alt="Il portone della Oikia"></div><p class="ending-line">«Bro, apparecchia».</p><p>${esc(dialogues.ending.text)}</p><p><strong>Grado ${grade(this.state)}</strong> · ${this.state.secrets.length} segreti · ${this.state.assisted ? "Assistenze utilizzate" : "Prove standard"} · ${clockLabel(this.state)}</p><p>Tre HorcRox, una verità e un portone aperto.</p>`,
+      [
+        {
+          label: "Rientra per la cena",
+          run: () => {
+            flag(this.state, "dinner-return");
+            this.state.room = "salotto";
+            this.state.x = 700;
+            this.state.y = 440;
+            this.state.portraitLocked = false;
+            this.state.exposure = 0;
+            this.state.ventSeconds = 0;
+            this.close();
+            this.scene?.loadRoom();
+            this.toast(
+              "La cena ricomincia. Puoi continuare a esplorare liberamente.",
+            );
+          },
+        },
+        { label: "Resta fuori · Crediti", run: () => this.credits() },
+      ],
+    );
+  }
+  pause() {
+    this.panel(
+      "Un momento di pausa",
+      "<p>L’orologio, gli spostamenti e i malus sono fermi. Gli indizi ti aspettano.</p>",
+      [
+        { label: "Riprendi", run: () => this.close() },
+        { label: "Salva o carica", run: () => this.saves(true) },
+        { label: "Impostazioni", run: () => this.options() },
+        {
+          label: "Torna al menu",
+          run: () => {
+            this.persist();
+            this.close();
+            this.welcome();
+            if (this.bridge) this.bridge.paused = true;
+          },
+        },
+      ],
+    );
+  }
+  saves = saves.bind(this);
+  download = download.bind(this);
+  exportRecovery = exportRecovery.bind(this);
+  options = options.bind(this);
+  calibrate = calibrate.bind(this);
+  credits = credits.bind(this);
 }

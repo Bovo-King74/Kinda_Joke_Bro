@@ -1,12 +1,16 @@
-# Piano v0.1
+# Piano della ricostruzione
 
-1. Conservare DOCX, estrarre paragrafi/tabelle, leggere immagini e registrare ambiguità. Verifica: fonte e trascrizioni tracciate.
-2. Definire dominio e unica fonte JSON della trama completa. Verifica: schema, grafo, matrice ed export TXT riproducibile.
-3. Integrare menu, tre protagonisti, salotto/ingresso/cucina, Tommy/Ori, piatti, salvataggi. Verifica: percorso via tastiera e test per tutti.
-4. Collaudare logica e browser, controllare immagini, completare guide. Commit intermedi e push finale autorizzati dall'utente.
+Responsabile: Codex. Fonte: DOCX Oikia, richiesta di ricostruzione completa del 18 novembre 2026.
 
-Direzione: il portone e i tre utensili-reliquie diventano il segno dell'Oikia. Casa pixel calda, cornice verde scuro, carta crema, accento miele; titolo editoriale e comandi leggibili. Il canvas è il contenuto principale. Le regole della skill per dashboard non sostituiscono il brief di un gioco pixel art.
-
-## Esito
-
-Fonte conservata, 188 nodi in 13 copioni esportati, demo con tre protagonisti e tre stanze, verifiche di dominio/browser e guide compilate. Le quest future rimangono soltanto scritte; evidenze e limiti in `QA.md`.
+| Passaggio | Stato | Criterio |
+|---|---|---|
+| Conservazione | Completato | Backup di directory, Git, diff e ZIP prima delle modifiche |
+| Lettura e inventario | Completato | DOCX integrale, tabelle, 20 immagini, guide; checksum manifest |
+| Fondazioni | Completato | Stato puro, navigazione, inventario e salvataggi validati |
+| Stanze e animazioni | Completato | 14 ambienti, 4 protagonisti, JSON con durate, collisioni e scorrimento |
+| Tre archi | Completato | Pentola, Ritratto e Libro indipendenti, enigmi e retry |
+| Finale | Completato | Quattro round, poteri, uscita e rientro facoltativo |
+| Accessibilità | Completato | UI DOM, focus, menu Esplora, mute, varianti senza timer e touch |
+| Collaudo | Rapporto in QA.md | Dominio, percorso browser, audio, pause, collisioni e screenshot |
+| Produzione artistica ulteriore | Aperto | NPC definitivi mancanti, tileset/occlusione, costumi, voci |
+| Playtest umano | Aperto | Durata, difficoltà, comicità e rifinitura dei contatti visivi |

@@ -1,0 +1,905 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/node_modules/.bin/playwright",
+      "test",
+      "--reporter=line,json"
+    ],
+    "configFile": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/playwright.config.ts",
+    "rootDir": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/tests/e2e",
+        "snapshotDir": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "headless": true,
+          "launchOptions": {
+            "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "args": [
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          },
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "controls.spec.ts",
+      "file": "controls.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "tastiera, collisione al bordo, pausa e salvataggio della posizione",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10639,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:51:19.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b018fb422dd9cd1fd1e5-90639655d53222dba7ec",
+          "file": "controls.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "muto, preferenze persistenti e pannelli a 1920 e ultrawide",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2461,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:51:30.747Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b018fb422dd9cd1fd1e5-4f860a07d9705d713374",
+          "file": "controls.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "esposizione riporta davvero lo sprite sulla soglia senza perdere oggetti",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3137,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:51:33.218Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b018fb422dd9cd1fd1e5-507673ee971ab04681bb",
+          "file": "controls.spec.ts",
+          "line": 91,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "full-game.spec.ts",
+      "file": "full-game.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "dall’ingresso ai tre HorcRox e al finale attraverso l’interfaccia",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 232543,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Stanza: cucina\n"
+                    },
+                    {
+                      "text": "Interazione: pane\n"
+                    },
+                    {
+                      "text": "Interazione: mortadella\n"
+                    },
+                    {
+                      "text": "Stanza: camera2\n"
+                    },
+                    {
+                      "text": "Interazione: nutella\n"
+                    },
+                    {
+                      "text": "Stanza: cucina\n"
+                    },
+                    {
+                      "text": "Interazione: banco\n"
+                    },
+                    {
+                      "text": "Stanza: camera1\n"
+                    },
+                    {
+                      "text": "Interazione: formaggio\n"
+                    },
+                    {
+                      "text": "Stanza: magazzino\n"
+                    },
+                    {
+                      "text": "Interazione: ventola\n"
+                    },
+                    {
+                      "text": "Interazione: pesce\n"
+                    },
+                    {
+                      "text": "Stanza: cucina\n"
+                    },
+                    {
+                      "text": "Interazione: ketchup\n"
+                    },
+                    {
+                      "text": "Interazione: banco\n"
+                    },
+                    {
+                      "text": "Interazione: ori\n"
+                    },
+                    {
+                      "text": "Stanza: scale\n"
+                    },
+                    {
+                      "text": "Interazione: chiodo\n"
+                    },
+                    {
+                      "text": "Stanza: bagno1\n"
+                    },
+                    {
+                      "text": "Interazione: bagno1-cerca\n"
+                    },
+                    {
+                      "text": "Stanza: salotto\n"
+                    },
+                    {
+                      "text": "Interazione: minecraft\n"
+                    },
+                    {
+                      "text": "Interazione: tommaso\n"
+                    },
+                    {
+                      "text": "Stanza: piacere\n"
+                    },
+                    {
+                      "text": "Interazione: jb\n"
+                    },
+                    {
+                      "text": "Stanza: ingresso\n"
+                    },
+                    {
+                      "text": "Interazione: serratura\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:51:36.374Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8bf6db894b73be9c7924-5fdb90082c50f1f2c9c1",
+          "file": "full-game.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "menu, pannelli e rapporto 16:9 a 390px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:28.923Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8bf6db894b73be9c7924-e4f91d69d7e2eae9d8b8",
+          "file": "full-game.spec.ts",
+          "line": 196,
+          "column": 3
+        },
+        {
+          "title": "menu, pannelli e rapporto 16:9 a 768px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1760,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:30.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8bf6db894b73be9c7924-1e51b8793a25bf29ac33",
+          "file": "full-game.spec.ts",
+          "line": 196,
+          "column": 3
+        },
+        {
+          "title": "menu, pannelli e rapporto 16:9 a 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1733,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:32.219Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8bf6db894b73be9c7924-ba726a60655bfb7922f2",
+          "file": "full-game.spec.ts",
+          "line": 196,
+          "column": 3
+        },
+        {
+          "title": "salvataggio futuro protetto e nuova partita con copia di recupero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 767,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:33.957Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8bf6db894b73be9c7924-61210ab95f783424cdf8",
+          "file": "full-game.spec.ts",
+          "line": 224,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "review.spec.ts",
+      "file": "review.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "focus della cintura stabile, spazio nativo e dialogo isolato",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2075,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:34.740Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-970a62016164e4c3edd3",
+          "file": "review.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "bundle esportato: scelta della copia e ripristino senza perdere l’originale",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 741,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:36.822Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-bd38bc3bcadd088997e6",
+          "file": "review.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "importazione malformata respinta, testo ostile resta testo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 957,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:37.569Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-35952c238e19d7bc7e1e",
+          "file": "review.spec.ts",
+          "line": 94,
+          "column": 1
+        },
+        {
+          "title": "audio lento: chiudere la prova impedisce che il caricamento la riapra",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2264,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:38.532Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-b93d003b34b1f8542dde",
+          "file": "review.spec.ts",
+          "line": 135,
+          "column": 1
+        },
+        {
+          "title": "audio lento: pausa prima del decode, poi ripresa dallo zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2320,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:40.802Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-98346e2fd83f89e0b2c1",
+          "file": "review.spec.ts",
+          "line": 155,
+          "column": 1
+        },
+        {
+          "title": "senza file musicali passa alla prova assistita e la registra",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:43.128Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-c8e49d743ae408df0bdc",
+          "file": "review.spec.ts",
+          "line": 175,
+          "column": 1
+        },
+        {
+          "title": "tre easter egg scopribili, persistenti e senza ricompense duplicate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14706,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:44.274Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-b7c2f5fc6e36b1875767",
+          "file": "review.spec.ts",
+          "line": 194,
+          "column": 1
+        },
+        {
+          "title": "memoria negata: il menu salvataggi resta utilizzabile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 367,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:58.986Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "12f883ce49bb8436c3d7-c5b36a74a61e2239fdfb",
+          "file": "review.spec.ts",
+          "line": 240,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "timed.spec.ts",
+      "file": "timed.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ritmo audio: 12 cue, pausa coerente, vittoria e panino conservato",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6958,
+                  "error": {
+                    "message": "TimeoutError: page.waitForFunction: Timeout 6000ms exceeded.",
+                    "stack": "TimeoutError: page.waitForFunction: Timeout 6000ms exceeded.\n    at /Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/tests/e2e/timed.spec.ts:26:16",
+                    "location": {
+                      "file": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/tests/e2e/timed.spec.ts",
+                      "column": 16,
+                      "line": 26
+                    },
+                    "snippet": " \u001b[90m 24 |\u001b[39m   \u001b[36mconst\u001b[39m names \u001b[33m=\u001b[39m [\u001b[32m\"Sinistra\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"Su\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"Destra\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"Giù\"\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m \u001b[35m12\u001b[39m\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForFunction(\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m       (name) \u001b[33m=>\u001b[39m {\n \u001b[90m 28 |\u001b[39m         \u001b[36mconst\u001b[39m dot \u001b[33m=\u001b[39m document\u001b[33m.\u001b[39mquerySelector\u001b[33m<\u001b[39m\u001b[33mHTMLElement\u001b[39m\u001b[33m>\u001b[39m(\u001b[32m\"#beat-dot\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 29 |\u001b[39m         \u001b[36mreturn\u001b[39m ("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/tests/e2e/timed.spec.ts",
+                        "column": 16,
+                        "line": 26
+                      },
+                      "message": "TimeoutError: page.waitForFunction: Timeout 6000ms exceeded.\n\n  24 |   const names = [\"Sinistra\", \"Su\", \"Destra\", \"Giù\"];\n  25 |   for (let i = 0; i < 12; i++) {\n> 26 |     await page.waitForFunction(\n     |                ^\n  27 |       (name) => {\n  28 |         const dot = document.querySelector<HTMLElement>(\"#beat-dot\");\n  29 |         return (\n    at /Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/tests/e2e/timed.spec.ts:26:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:55:59.364Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/test-results/timed-ritmo-audio-12-cue-p-a2a67-ittoria-e-panino-conservato/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/test-results/timed-ritmo-audio-12-cue-p-a2a67-ittoria-e-panino-conservato/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/samu/samu08/Progetti_personali/Kinda_Joke_Bro/tests/e2e/timed.spec.ts",
+                    "column": 16,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "02d50759e25743afe94c-c1a20a92b49bda0a8959",
+          "file": "timed.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "boss a tempo: schivate reali e round di pulizia con cooldown",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 55409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:56:06.780Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02d50759e25743afe94c-d951d62fb8a3db15c43a",
+          "file": "timed.spec.ts",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "fallire un duello non consuma oggetti e annota la soluzione",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1491,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-19T05:57:02.559Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "02d50759e25743afe94c-723ae87db04b70741aa1",
+          "file": "timed.spec.ts",
+          "line": 113,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-19T05:51:19.056Z",
+    "duration": 345219.418,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

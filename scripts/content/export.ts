@@ -1,0 +1,123 @@
+import fs from "node:fs";
+import {
+  rooms,
+  heroes,
+  quests,
+  items,
+  dialogues,
+  challenges,
+  easterEggs,
+  clues,
+  secrets,
+} from "../../src/domain/content";
+import { blocked, pathTo } from "../../src/domain/navigation";
+const mode = process.argv[2];
+const errors: string[] = [];
+for (const r of Object.values(rooms)) {
+  if (new Set(r.points.map((p) => p.id)).size !== r.points.length)
+    errors.push("Duplicate point in " + r.id);
+  if (!fs.existsSync(`public/assets/rooms/${r.image}.png`))
+    errors.push("Missing image " + r.id);
+  for (const d of r.doors) {
+    if (!rooms[d.to]?.doors.some((back) => back.to === r.id))
+      errors.push(`One-way door ${r.id} → ${d.to}`);
+    const x = (d.x * r.width) / 640,
+      y = (d.y * r.height) / 360;
+    if (blocked(r, x, y)) errors.push(`Blocked door ${r.id} → ${d.to}`);
+  }
+  const spawn = r.doors[0];
+  for (const p of r.points) {
+    const x = (p.x * r.width) / 640,
+      y = (p.y * r.height) / 360;
+    if (blocked(r, x, y)) errors.push(`Blocked point ${r.id}/${p.id}`);
+    else if (
+      !pathTo(r, (spawn.x * r.width) / 640, (spawn.y * r.height) / 360, x, y)
+        .length &&
+      Math.hypot(
+        x - (spawn.x * r.width) / 640,
+        y - (spawn.y * r.height) / 360,
+      ) > 16
+    )
+      errors.push(`Unreachable point ${r.id}/${p.id}`);
+    if (p.kind === "npc" && !Object.hasOwn(dialogues, p.ref))
+      errors.push("Unknown NPC " + p.ref);
+    if (p.kind === "clue" && !Object.hasOwn(clues, p.ref))
+      errors.push("Unknown clue " + p.ref);
+    if (
+      p.kind === "secret" &&
+      !Object.hasOwn(secrets, p.ref) &&
+      !Object.hasOwn(clues, p.ref)
+    )
+      errors.push("Unknown secret " + p.ref);
+    if (
+      p.kind === "easter-egg" &&
+      !easterEggs.some((e) => e.id === p.ref && e.room === r.id)
+    )
+      errors.push("Unknown easter egg " + p.ref);
+    if (p.kind === "item" && !items[String(p.ref)])
+      errors.push("Unknown item " + p.ref);
+  }
+}
+for (const h of heroes) {
+  const p = `public/assets/characters/${h.asset}/animations.json`;
+  if (!fs.existsSync(p)) errors.push("Missing hero " + h.id);
+}
+for (const [id, d] of Object.entries(dialogues))
+  if (!d.source || !d.text) errors.push("Incomplete dialogue " + id);
+if (quests.map((q) => q.word).join(" ") !== "STAI CHILL BALDI")
+  errors.push("Wrong phrase");
+if (challenges.quiz.length < 15) errors.push("Not enough quiz questions");
+for (const e of easterEggs) {
+  if (!e.proposal || !e.text || !rooms[e.room])
+    errors.push("Incomplete easter egg " + e.id);
+  if (e.image && !fs.existsSync(`public/assets/easter-eggs/${e.image}`))
+    errors.push("Missing easter egg image " + e.id);
+  if (
+    !rooms[e.room]?.points.some(
+      (p) => p.kind === "easter-egg" && p.ref === e.id,
+    )
+  )
+    errors.push("Unreachable easter egg " + e.id);
+}
+if (new Set(easterEggs.map((e) => e.id)).size !== easterEggs.length)
+  errors.push("Duplicate easter egg");
+if (errors.length) {
+  console.error(errors.join("\n"));
+  process.exit(1);
+}
+const outputs: Record<string, string> = {};
+for (const [id, d] of Object.entries(dialogues))
+  outputs[`narrative/scripts/it/${id}.txt`] =
+    `${d.speaker}\n${d.proposal ? "[PROPOSTA]" : "[BASE]"} ${d.source}\n\n${d.text}\n`;
+outputs["narrative/scripts/it/easter-eggs.txt"] = easterEggs
+  .map((e) => `[PROPOSTA] ${e.title} — ${e.room}\n${e.text}\n`)
+  .join("\n");
+outputs["docs/COVERAGE.md"] =
+  "# Copertura generata dai contenuti\n\nNon modificare a mano.\n\n| Stanza | Dimensioni | Uscite | Interazioni |\n|---|---|---|---|\n" +
+  Object.values(rooms)
+    .map(
+      (r) =>
+        `| ${r.name} | ${r.width} × ${r.height} | ${r.doors.map((d) => rooms[d.to].name).join(", ")} | ${r.points.length} |`,
+    )
+    .join("\n") +
+  "\n\n| Arco | Parola | Fonte |\n|---|---|---|\n" +
+  quests.map((q) => `| ${q.title} | ${q.word} | ${q.source} |`).join("\n") +
+  "\n";
+outputs["docs/COVERAGE.md"] +=
+  "\n## Easter egg facoltativi [PROPOSTA]\n\n" +
+  easterEggs.map((e) => `- ${e.title}: ${rooms[e.room].name}`).join("\n") +
+  "\n";
+if (mode === "export")
+  for (const [p, t] of Object.entries(outputs)) {
+    fs.mkdirSync(p.slice(0, p.lastIndexOf("/")), { recursive: true });
+    fs.writeFileSync(p, t);
+  }
+if (mode === "check")
+  for (const [p, t] of Object.entries(outputs))
+    if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== t) {
+      console.error("Stale export " + p);
+      process.exitCode = 1;
+    }
+console.log(
+  `Contenuti verificati: ${Object.keys(rooms).length} stanze, ${Object.keys(dialogues).length} dialoghi, 3 archi, 4 protagonisti.`,
+);

@@ -1,38 +1,47 @@
-# Decisioni provvisorie e questioni aperte
+# Fonte, assunzioni e adattamenti
 
-Tutte le scelte di questa tabella sono reversibili [PROPOSTA], salvo gli elementi attribuiti espressamente alla fonte.
+## Precedenza e conservazione
 
-| Problema | Soluzione v0.1 | Motivazione | Impatto / conferma |
-| --- | --- | --- | --- |
-| Nome Murder Mistery, nessun omicidio | Conservare il repository e raccontare il mistero del Piano KJB | Rispetta la trama esistente | Non aggiungere vittime arbitrariamente |
-| «Rubino per Nintendo DS» | Pixel art top-down di ispirazione epoca GBA, tutta originale | Corregge il riferimento tecnico senza copiarne gli asset | Non riprodurre sprite o UI Nintendo |
-| Roxcrux / HorcRox | HorcRox visualizzato; ID `ladle`, `remote`, `cup` | Cambiare il nome non rompe i salvataggi | Nome ancora da confermare |
-| Repo sostanzialmente vuoto | TypeScript 5.9.3, Vite 8.3.8, Phaser 3.90.0; lockfile | Combinazione verificata con build e browser; Phaser 3 è il ramo usato dal template ufficiale consultato | Non è dichiarato “Phaser più recente”: il registry offre anche il ramo 4 |
-| Abilità dei protagonisti | Solo l’album di Matteo; movimento e Ricorda comuni | Fonte incompleta per gli altri | Voci di Orfeo/Giovanni proposte, poteri da definire |
-| Giovanni e JB | ID e personaggi separati | Ambiguità della fonte | Confermare se correlati o identici prima di un’eventuale migrazione |
-| Fotografie del DOCX | Associazioni lette dalle righe XML, sprite stilizzati originali | Riferimento documentale chiaro, nessuna deduzione dal volto | Futuri ritratti personalizzati da approvare |
-| Nessuna pianta definitiva | Grafo compatto; tre stanze renderizzate | Percorso breve e verificabile | Rivedere dimensioni e collegamenti con una pianta reale |
-| Batterie scariche | Quasi scariche ma sufficienti a JB | Evita una nuova quest obbligatoria | Etichetta modificabile senza cambiare ID |
-| Polaroid e Ricorda per tutti | Tavolino comune, memoria permanente; album di Matteo come vantaggio | Nessun protagonista bloccato | La foto scambiata non cancella il ricordo |
-| Fonte del Biscotto | Barattolo libero; anche Tommy lo offre, sempre lo stesso ID | Tutorial comprensibile, nessun circolo | Non viene consumato nella dimostrazione |
-| Fonte del Ventaglio | Menù piegato nel cassetto libero della cucina | Preparazione del boss senza prerequisiti circolari | Il Ventaglio non ha ancora un uso giocabile |
-| Orologio e 18:00 | 17:10 iniziali; 5 s attivi/minuto, attesa istantanea di 10 minuti | Tempo leggibile e testabile, nessuna attesa lunga | Scena Rebecca futura, flag già implementato; vedi GAME_DESIGN |
-| Pazienza/Fiducia | 6/0 iniziali, soglia Fiducia 3, retry a Pazienza 0 | Regole esplicite senza fallimento permanente | Parametri da bilanciare; conseguenze dichiarate per scelta |
-| Fuga dei medi non descritta | Uscita +2 minuti | Regola semplice e non bloccante | Solo scritta; verificare preferenza autoriale |
-| Fuga dei difficili | Reazione d’ansia, poi restare o interrompere | Conserva il tono della fonte e consente una pausa | Non viene implementata una trappola permanente |
-| Inventario pieno | Cinque slot e deposito, cintura reliquie separata | Nessun premio perso, nessun oggetto essenziale distrutto | Confermare l’interfaccia del deposito |
-| Duplicazione/scambi | `acquired`, memorie/reliquie uniche, scambi atomici | Ripetere un’interazione non moltiplica le ricompense | Test di dominio e UI con tasche piene |
-| Gobbi mente e UI chiara | Bugie nella voce; interpretazioni esplicite nelle scelte | L’enigma rimane risolvibile | L’easter egg della verità è successivo e facoltativo |
-| Barra della Tazza non definita | Concentrazione, separata dal caos | «Ripristina» non deve riempire la barra di sconfitta | Solo specifica futura; numeri da bilanciare |
-| Finale KJB | Cena infinita, tutti un po’ complici eccetto Rebecca | Mantiene il finale affettuoso proposto | Da confermare prima di integrare il boss |
-| Musica nominata, file assente | Conservare il titolo nel catalogo, motivo sintetizzato originale | Avvio autonomo senza recuperi o licenze inventate | Eventuale sostituzione con file autorizzato |
-| Contenuti in JSON | Zod e grafo dichiarativo, export TXT | Fonte unica leggibile dal gioco e dagli autori | Niente YAML parser, Ink o editor complesso al momento |
-| Salvataggio incompatibile | Protezione, spiegazione, copia prima del nuovo avvio | Non sovrascrivere dati illeggibili | Nessuna migrazione finché non esiste un formato precedente reale |
-| Pubblicazione | Lavoro nel repository; commit principali e push finale richiesti dall’utente | La richiesta successiva aggiorna il “non push” del prompt | Nessuna pubblicazione su Sites o hosting |
+La richiesta corrente autorizza una ricostruzione completa; supera il vecchio limite «demo fino a Ori» di AGENTS.md. Il DOCX `KJB_Oikia_Documento_Illustrato (1).docx` prevale sul vecchio README e sulle vecchie proposte. La storia non introduce un omicidio. JB non è Nanni/Giovanni; Samuele non viene assegnato a Baldi o Goat.
 
-## Riferimenti tecnici consultati
+Prima di scrivere codice è stata copiata l’intera directory, `.git`, README e ZIP inclusi, in `../KJB_backup_20261118_153403/`. La copia contiene `working-tree.patch` e `status.txt`, comprese le cancellazioni non committate della precedente richiesta. La cronologia Git originale è rimasta intatta. Le vecchie fonti in `docs/source/` sono state recuperate da HEAD senza ripristinare la vecchia implementazione.
 
-- [Template ufficiale Phaser + TypeScript + Vite](https://github.com/phaserjs/template-vite-ts/blob/main/package.json).
-- [Configurazione del gioco Phaser](https://docs.phaser.io/phaser/concepts/game).
-- [Guida Vite e requisiti Node](https://vite.dev/guide/).
-- Versioni disponibili verificate anche con `npm view`; dipendenze effettive riproducibili in `package-lock.json`. Node 24.21.0 soddisfa i requisiti; non si dichiara di aver collaudato ogni versione di Node ammessa.
+Il nuovo DOCX è stato letto integralmente: paragrafi, tutte le tabelle, piantina e 19 ulteriori immagini. Intestazione e piè di pagina riportano titolo e data della revisione, senza regole aggiuntive. La trascrizione mantiene gli indici XML e i riferimenti alle immagini, verificabili tramite `oikia-relazioni.xml`. Il manifest dello ZIP conta 1.746 file verificati SHA-256; `__MACOSX` è stato ignorato.
+
+## Decisioni di gioco [PROPOSTA]
+
+| Argomento | Implementazione e motivazione |
+|---|---|
+| Continuità | Arrivo lunedì 16:00, tre archi indipendenti, STAI CHILL BALDI, rivelazione e finale; eliminato il blocco demo. |
+| Mappa | Le 14 stanze e tutti i collegamenti del DOCX sono conservati, compreso Bagno 2 da Camera 2. Le dimensioni delle mappe seguono §116. |
+| Fondali | I concept del DOCX diventano fondali della versione giocabile. Collisioni rettangolari e punti di interazione sono dati separati, verificati per raggiungibilità. Le targhette indicano i passaggi effettivi, anche quando le porte dipinte nel concept differiscono. Non sono presentati come rilievi architettonici. |
+| Rendering | Viewport logica 640×360, origine sprite 24/42, scala fissa del protagonista, nearest-neighbor. Su schermi non multipli si usa la massima area 16:9 disponibile; ingrandimento non sempre intero. |
+| Navigazione accessibile | Esplora e Mappa avviano camminate lungo passaggi liberi; la mappa non teletrasporta. Solo il ritorno giornaliero sbloccato di Orfy è una scorciatoia. |
+| Prove | Schivate a tre corsie e slalom a griglia sono l’adattamento interattivo delle prove descritte; memoria e abbinamenti usano testi [PROPOSTA] coerenti con la fonte. Le alternative assistite mantengono ricompense e storia. |
+| Ricetta | Base e Cima sono combinazioni nominate, con anteprima e consumo atomico. La UI non permette di costruire una ricetta arbitraria sbagliata: non serve quindi applicare la penalità di espulsione o 20 minuti. Gli ingredienti mancanti sono elencati. |
+| Tommaso | Tre secondi iniziali di masticazione, scelta conservata; poi ascolto senza nuove interruzioni per la conversazione corrente. Evita cicli di interruzione durante l’uso da tastiera. |
+| Duello | Sei scelte in due round, quattro successi; errori −15 Aura. Si può ripetere il duello con indizi annotati senza perdere oggetti. Il retry riparte dal duello, non da una scelta parzialmente salvata. |
+| Orari | Doccia 13–16, Rebecca 18–23, breve cena 20:00–20:09 con menu degli scambi in Salotto. Le visite delle 10 tornano ogni giorno. Le attese sono salti di tempo confermati. |
+| Difficoltà | Relax/Standard/Caos cambiano la finestra ritmica; i round del boss hanno soglie comuni. La modalità assistita copre tutte le prove necessarie, compresa la ricerca del quadro. Non viene simulata una difficoltà diversa dove non è stata bilanciata. |
+| Malus visivi | Avviso nell’HUD, intervalli basati sul movimento, finestra sicura di tre secondi all’ingresso. Tremolio, inversione e campo ridotto sono disattivati inizialmente. L’ombra della Foscarinda è visiva e si dissolve camminando; non chiude passaggi. I testi essenziali non sono mai corrotti. |
+| Segreti | Dodici segreti raccoglibili: dieci osservazioni, visita degli ospiti e missione di Rebecca. Computer, verdure e letto storto restano osservazioni nel diario senza aumentare il conteggio. Nessuna identità personale nuova. |
+| Sponsor | Fino a tre aiutanti. Ori recupera un urto; Tommaso aggiunge uno stop; Spirito fornisce Svelto nella pulizia; Goat e Baldi danno indizi nelle microprove; Creams anticipa un attacco. Il kit base rende il finale completabile senza sponsor. |
+| Salvataggi | Nuovo namespace `kjb-oikia-v1-*`, validazione di stato/contenuti/asset, backup prima della sostituzione. Nessuna conversione automatica dal Mestolo della demo. I checkpoint transienti dei minigiochi non vengono salvati: si riprende dal round corrente. |
+| Dialoghi | Fonte editabile `content/dialogues/it/story.json`; basi e adattamenti hanno fonte e flag `proposal`. I quesiti di Baldi e il dissing sono nuovi testi [PROPOSTA], basati su oggetti e regole della casa. Nessun segreto personale inventato. |
+
+## Grafica e audio ancora da produrre
+
+Baldi, Rebecca e Goat usano sagome in pixel distinte, esplicitamente provvisorie. Leati è il ficus nel fondale; non esiste ancora un set animato dedicato. Il dodicesimo atlante, Samuele, è conservato nel runtime/catalogo ma non assegnato alla trama. Non sono stati riutilizzati altri volti per questi ruoli.
+
+Sono usati gli atlanti preparati e le loro durate JSON, non i fogli irregolari. Il verso del quadro, le iniziali del Libro e il fondo numerato della Pentola sono schermate DOM leggibili; non nuove illustrazioni raster. Mancano un tileset modulare, mobilio su strati di occlusione indipendenti e animazioni dedicate di ogni porta. Le immagini originali e i master restano conservati.
+
+Gli otto brani e i 18 effetti vengono riprodotti con Web Audio, limiti di loop dal manifest e fallback WAV. Il ballo usa i cue JSON e il tempo audio, con pausa sincronizzata. Non sono inclusi doppiaggio, ambienze lunghe o registrazioni reali. La transizione fra temi è diretta; il ducking dei dialoghi è implementato, la dissolvenza fra temi di 0,8 secondi resta una rifinitura.
+
+Costumi sbloccabili, controller/rimappatura e il futuro testo personalizzato del tema di Pera non sono inclusi. I quattro protagonisti sono comunque disponibili da subito. La durata ipotizzata di 90–150 minuti non è stata confermata: i test automatici percorrono soluzioni già note e non misurano una prima esperienza umana.
+
+
+## Revisione del 19 novembre 2026 [PROPOSTA]
+
+Tre easter egg richiesti dall’utente, distinti dai segreti canonici: vaso in ferie, aggiornamento al 99%, piatto leggendario. Usano flag additive e non richiedono una migrazione dei salvataggi v1. I nuovi prossimi passi nel diario aiutano l’orientamento senza rivelare le parole da decifrare. Le etichette dei punti raccolti e il bersaglio unico di E migliorano la corrispondenza fra feedback e azione.
+
+Il backup preventivo della revisione è `../KJB_review_backup_20261119_064118/`, con `workspace.tar.gz`, patch binaria delle modifiche tracciate e stato Git. Include il lavoro non committato; Git e ZIP originali non sono stati modificati. I nuovi percorsi sono descritti nel README. Fonti, identificatori dei contenuti e namespace dei salvataggi restano stabili.

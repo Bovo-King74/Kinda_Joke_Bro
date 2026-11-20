@@ -1,0 +1,184 @@
+[
+  {
+    "name": "music/01_due_minuti.ogg",
+    "duration": 40,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/02_oikia_in_giro.ogg",
+    "duration": 43.636371882086166,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/03_cornice_in_fuga.ogg",
+    "duration": 53.333333333333336,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/04_aura_di_jb.ogg",
+    "duration": 35.55555555555556,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/05_borlotti_a_tempo.ogg",
+    "duration": 30,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/06_ancora_un_pushup.ogg",
+    "duration": 34.285714285714285,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/07_pulizie_finali.ogg",
+    "duration": 32,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/08_bro_apparecchia.ogg",
+    "duration": 40,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/aura_hit.ogg",
+    "duration": 0.23709750566893423,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/brush_sweep.ogg",
+    "duration": 0.3570975056689342,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/camera_shutter.ogg",
+    "duration": 0.15709750566893424,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/clock_tick.ogg",
+    "duration": 0.05709750566893424,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/clue_found.ogg",
+    "duration": 0.6470975056689342,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/door_open.ogg",
+    "duration": 0.49709750566893424,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/footstep_cotto.ogg",
+    "duration": 0.11709750566893425,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/footstep_legno.ogg",
+    "duration": 0.14709750566893423,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/horcrox_found.ogg",
+    "duration": 1.6,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/item_pickup.ogg",
+    "duration": 0.37709750566893424,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/page_turn.ogg",
+    "duration": 0.338140589569161,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/quest_complete.ogg",
+    "duration": 1.2,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/retry.ogg",
+    "duration": 0.49709750566893424,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/rhythm_cue.ogg",
+    "duration": 0.1581859410430839,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/ui_back.ogg",
+    "duration": 0.19709750566893425,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/ui_confirm.ogg",
+    "duration": 0.22709750566893425,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/ui_move.ogg",
+    "duration": 0.09709750566893424,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/ventilation_start.ogg",
+    "duration": 0.9970975056689343,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  }
+]

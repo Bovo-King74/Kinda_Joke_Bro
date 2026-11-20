@@ -1,0 +1,548 @@
+[0] Kinda Joking Bro
+[1] Storia e atlante illustrato della Oikia
+[2] Versione di lavoro per trasformare la bozza in un videogame esplorabile, coerente e pieno di dettagli. La sezione INFO è stata riscritta; la storia, gli enigmi e le 14 stanze hanno ora regole collegate fra loro.
+[3]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId11'}]
+[4] Due minuti e poi esci
+[5] Ti convocano in Oikia per «una cosa veloce». Il portone si chiude, il Ficus sembra sapere troppo e qualcuno ha trasformato una pentola di fagioli in un reperto leggendario. Per uscire devi capire chi comanda davvero il KJB. E, ovviamente, pulire tutto quello che ha sporcato.
+[6] Come leggere questa revisione
+[7] BASE indica le idee presenti nel documento allegato. PROPOSTA indica i dettagli aggiunti o le contraddizioni risolte in questa revisione: sono già giocabili sulla carta, ma rimangono modificabili. DA PERSONALIZZARE raccoglie battute, segreti e identità che solo il gruppo può confermare.
+[8] Le immagini sono concept di ambientazione in estetica pixel art 32 bit, non mappe di collisione né asset già importati nel gioco. Le schede stabiliscono uscite e interazioni; gli arredi nelle illustrazioni sono indicativi. La piantina non riporta misure: le dimensioni successive sono di gameplay, non metri reali.
+[9] Percorso del documento
+[10] INFO → storia e orologio → protagonisti e NPC → missioni e finale → regole degli ambienti → atlante di 14 stanze → produzione e decisioni aperte. Seguono le integrazioni dal README, i tre HorcRox, il pacchetto sprite e il piano audio con i file consegnati.
+[12] INFO
+[13] BASE — Avventura comica 2D vista dall’alto, ambientata nella Oikia della parrocchia di San Giuseppe a Bovolone. Esplorazione, enigmi, duelli di dialogo e minigiochi: si vince osservando e collegando dettagli, con il caos del gruppo sempre in mezzo.
+
+[TABELLA 14]
+Voce | Definizione operativa
+Titolo | Kinda Joking Bro. KJB Murder Mistery resta il nome di progetto; il mistero attuale riguarda la società segreta, senza un omicidio stabilito.
+Obiettivo | Recuperare Ritratto, Libro e Pentola; decifrare STAI CHILL BALDI; smascherare il KJB e superare Fosca per uscire.
+Protagonista | Uno fra Mef, Nanni, Sbanghe e Orfy per salvataggio. Gli altri tre compaiono come cameo.
+Struttura | Tre archi completabili in qualsiasi ordine; un finale comune con aiuti diversi in base alle missioni secondarie.
+Grafica | Pixel art dettagliata in estetica 32 bit; ambienti top-down, sprite personalizzati e illuminazione leggibile. Il richiamo a Pokémon Rubino è estetico, non alla piattaforma DS.
+Schermo | Viewport 16:9 a schermo pieno. Ogni ambiente occupa tutta la vista; le zone grandi scorrono senza cambiare scala dei personaggi.
+Durata proposta | Prima run circa 90–150 minuti reali, da misurare nei test. Settimana di gioco da lunedì 16:00 a domenica 20:00.
+Inventario | 5 slot; HorcRox nella cintura separata in alto a sinistra. Chiavi, diario e valuta non occupano slot.
+Progressione | Conoscenza, fiducia degli NPC, segreti, monete e tre HorcRox. Nessun acquisto con denaro reale.
+Tono | Meme, esagerazione e battute del gruppo. Le caricature sono finzione; la satira colpisce le pretese dei personaggi.
+[16] Il giro di gioco
+[17] Entri → osservi un dettaglio → parli o raccogli → provi un collegamento → ottieni un indizio → aggiorni il diario → scegli la prossima stanza. Ogni ritorno deve avere un motivo: un NPC si è spostato, una frase cambia o un oggetto ha una nuova funzione.
+[19] INFO interfaccia e qualità
+[20] Comandi e informazioni sempre chiare
+[21] INTEGRAZIONE README — WASD o frecce per muoversi; E o Spazio per interagire; I per inventario; R per ricordi e diario, con J come alias della nuova versione; M per mappa; Esc per pausa o chiusura del pannello. Tab e Invio navigano e confermano; frecce e numeri 1–4 selezionano solo le scelte visibili. Nei dialoghi, Spazio completa il testo e non attiva un oggetto alle spalle del pannello. Vicino agli elementi interattivi compare un verbo preciso: Parla, Apri, Esamina, Raccogli. Controller e rimappatura restano obiettivi di sviluppo.
+[22] In alto a sinistra: i tre HorcRox, la parola decifrata e l’icona del malus. In alto a destra: giorno e ora. In basso: Aura, stamina quando serve e oggetto selezionato. I dialoghi possono coprire parte della scena, ma mettono in pausa i timer che potrebbero penalizzare il giocatore.
+[23] Inventario e diario
+[24] Cinque slot visibili, combinazione guidata e messaggi concreti: «Ti manca il Pesce per completare la Cima». Gli ingredienti sono consumati solo alla conferma. Il diario separa Obiettivo, Indizi verificati, Ipotesi e Segreti. Tutti hanno le informazioni necessarie; Mef conserva anche la trascrizione fotografica completa dei dialoghi.
+[25] Salvataggi e recupero
+[26] INTEGRAZIONE README — Tre slot manuali più un autosalvataggio per run. Salvare dopo azioni concluse, cambi stanza, HorcRox e sblocchi, prima del boss e ogni 15 secondi di esplorazione attiva. Il salvataggio in chiusura è aggiuntivo: non deve essere l’unica protezione. Conservare una copia locale prima di una nuova partita; validare versione e contenuto prima di caricare o migrare. Un file corrotto o incompatibile resta recuperabile. Ripristinare stanza, ora, inventario, deposito, Ritratto e NPC; nessun tempo avanza a gioco chiuso.
+[27] Difficoltà e accessibilità
+[28] PROPOSTA E INTEGRAZIONE README — Relax, Standard e Caos modificano finestre dei minigiochi, suggerimenti e frequenza degli ostacoli, mantenendo la stessa storia. Conservare musica ed effetti separati, mute persistente, testo grande, contrasto e movimento ridotto. La voce avrà un canale dedicato quando esisteranno asset vocali. Modalità assistita per ritmo e sequenze; scuotimento, distorsione e campo visivo disattivabili singolarmente. Sotto gli 800 px, controlli touch e pannelli leggibili senza coprire le uscite; l’area di gioco mantiene il rapporto 16:9. Nessun indizio è soltanto sonoro.
+[29] Cosa va realizzato
+[30] Schermo intero, favicon, impostazioni curate, mappa corretta, personaggi e oggetti coerenti, più salvataggi, autosave, suggerimenti contestuali, feedback con consenso e crediti finali. Tutti e quattro i protagonisti sono disponibili all’inizio; le monete sbloccano costumi e cameo, così i loro bonus si possono provare subito. Proposta che sostituisce lo sblocco obbligatorio dei protagonisti.
+[32] La storia e la Verità del KJB
+[33] Atto I La casa
+[34] PROPOSTA — Lunedì alle 16:00 il protagonista arriva per un incontro velocissimo. Fosca chiude il portone: il gruppo ha organizzato una prova che durerà al massimo fino a domenica. Leati, il Ficus all’Ingresso, lascia cadere tre foglie con un quadro, un libro e una pentola. Gli NPC trattano quegli oggetti come reliquie, ma qualcuno ha nascosto nei loro dettagli la frase d’uscita.
+[35] JB si presenta come capo. Goat difende le idee del club. Creams vende informazioni e Fosca fa rispettare le regole: nessuno racconta la stessa versione. Il giocatore può partire dalla cucina, dal quadro scomparso o dal corridoio riservato. Le missioni secondarie rendono più facile il viaggio e preparano i tributi del finale.
+[36] Atto II Il portone
+[37] Riunendo STAI, CHILL e BALDI si apre il verbale segreto: il KJB voleva diventare una società potentissima, ma tutti i suoi piani sono finiti in una contabilità di snack, rotonde di cartone e turni di pulizie evitati. JB è il portavoce; Fosca controlla davvero il gruppo perché custodisce il registro dei debiti e l’unica chiave del portone. Questa è la Verità del KJB proposta, da sostituire se esiste un segreto più vostro.
+[38] Il ritratto contiene la firma che conferma il registro; il libro conserva il verbale; sul fondo della pentola è incisa la parola finale. Le tre prove smontano la messinscena. Fosca accetta una sola via d’uscita: la Gara di Pulizie della Domenica, organizzata anche se il protagonista risolve tutto prima.
+[39] Atto III Fuori
+[40] Vinci, il portone si apre e il personaggio esce convinto di avere chiuso per sempre con il KJB. Dal salotto arriva Ori: «Bro, apparecchia». La cena ricomincia, ma stavolta puoi scegliere se rientrare. Titoli di coda, foto del gruppo autorizzate, riepilogo dei segreti e una versione strumentale del tema di Pera. Il testo del remix resta da personalizzare.
+[41] Il mistero senza cambiare genere a metà
+[42] Il file non stabilisce una vittima o un omicidio. Questa revisione non ne inventa uno: il mistero è l’identità del vero leader e il motivo della trappola. Se Murder Mistery deve diventare letterale, occorrerà un arco dedicato con evento, sospetti, prove e rivelazione; è una decisione di trama separata.
+[44] Orologio ed eventi
+[45] PROPOSTA — 1 secondo reale attivo vale 1 minuto di gioco. Da lunedì 16:00 a domenica 20:00 passano 148 minuti reali senza pause o salti. Menu, dialoghi, enigmi a schermata e cutscene fermano l’orologio; gli intervalli dei malus contano solo il movimento attivo. Il tempo non corre durante caricamenti o assenza del giocatore.
+
+[TABELLA 46]
+Ora | Evento e conseguenza
+08:00 | Si accendono le zone comuni. Al Salotto ricompaiono pane e una porzione di pasta se l’arco di Ori non è concluso.
+10:00 | Passano gli ospiti della parrocchia: foto di gruppo opzionale, un segreto e 2 monete. Se persa, ritorna il giorno dopo.
+12:00 | Pera accetta qualunque snack previsto; un incoraggiamento gratuito resta sempre valido.
+13:00 | JB entra nel Bagno 4. Fosca controlla l’Ingresso: il portone era già chiuso, non si richiude una seconda volta.
+16:00 | JB esce e raggiunge la Stanza del Piacere. Il Bagno 4 torna disponibile al Ritratto dopo essere stato aerato.
+18:00 | Rebecca entra con il pass dello staff e inizia il giro Ingresso → Salotto → corridoi. Non apre un’uscita al giocatore.
+20:00 | Cena: NPC convocati al Salotto per una breve scena. Gli scambi restano disponibili tramite lo stesso menu.
+23:00 | Rebecca esce. La sua missione resta completabile alla visita successiva.
+00:00 | Notte. Con torcia si esplora; senza torcia si propone riposo fino alle 08:00, mai un salto automatico non confermato.
+[48] La torcia gratuita è nell’Ingresso; una riserva ricaricabile è sulle Scale. Letti e panchina permettono di attendere un orario con anteprima del tempo che passerà. Nessun evento di trama scompare se viene perso.
+[49] Domenica e valutazione
+[50] Alle 20:00 di domenica, se non hai finito, parte il «fuori orario»: puoi completare la partita, con grado Bronzo. Niente cancellazione del salvataggio. Proposta punteggio: Oro entro venerdì 20:00 con almeno 8 segreti su 12; Argento entro domenica 20:00 oppure con almeno 6 segreti; Bronzo negli altri casi. Le assistenze sono indicate nel riepilogo senza togliere contenuti.
+[52] Protagonisti
+[53] BASE — Un personaggio per partita; avviso di 5 secondi prima di ogni malus. PROPOSTA — Il timer si ferma nei dialoghi, nei menu e nei minigiochi. Dopo una transizione resta una finestra sicura di 3 secondi; due malus visivi non si sovrappongono.
+
+[TABELLA 54]
+Personaggio | Bonus | Malus e abilità nascosta proposti
+Mef Matteo Massagrandi | Album con foto e testo delle conversazioni; confronto fra versioni degli NPC. | Ogni 5 minuti attivi, 30 secondi di comandi invertiti. La causa narrativa è il flash difettoso del KJB, non una condizione personale. Coca-Cola: precisione migliorata per 60 secondi, una volta al giorno.
+Nanni Giovanni Elia Boniotto | Rivela un bagliore sugli oggetti nascosti entro 3 tile. | Ogni 3 minuti, 20 secondi di tremolio lieve. Hidden: esaminando tre dettagli della stessa stanza ottiene una rivelazione gratuita, una volta per stanza.
+Sbanghe Andrea Vignato | Opzioni di dialogo extra con piccoli bonus e scorciatoie sociali. | Ogni 3 minuti, power nap: velocità −30% per 60 secondi. Hidden: dopo due incoraggiamenti riusciti, recupera Aura e concede un retry gratuito nel ritmo.
+Orfy Orfeo Pozzani | Scatto attivabile: velocità +60%, stamina di 3 secondi, ricarica di 8. | Ogni 4 minuti, campo visivo ridotto per 30 secondi; uscita e HUD restano leggibili. Hidden: dopo aver visitato 8 ambienti sblocca un ritorno all’Ingresso per giorno, fuori dalle sfide.
+[56] Cameo e identità
+[57] I tre non scelti compaiono senza duplicare il protagonista: Mef fotografa il murale; Nanni osserva il pianerottolo; Sbanghe commenta l’allenamento; Orfy controlla la bacheca. Le relative battute vengono attivate soltanto se quel personaggio non è quello giocabile.
+[58] Nanni e JB sono distinti. Il file associa Nanni a Giovanni Elia Boniotto e propone Jacopo Bologna come nome segreto di JB: non assegnare lo stesso sprite ai due. Il nome di JB è da confermare; fino ad allora i dialoghi usano soltanto JB.
+[60] NPC e missioni secondarie
+
+[TABELLA 61]
+NPC e posizione | Funzione e ricompensa
+JB · Bagno 4 / Stanza del Piacere | Aura battle e dissing. Prima sfida dalla porta del bagno: maschera. Vittoria principale: Libro. Il pesce si ottiene dall’astuccio con uno scambio gratuito dopo il tutorial.
+Ori · Cucina | Chiede il panino impossibile e il ballo. Consegna la Pentola; dopo la quest offre una cura al finale.
+Spirito di Berlusconi · Magazzino | Caricatura fantastica nel vecchio televisore. Deposito da 3 slot; indizio in cambio di riordinare tre scatole. Aiuto al boss: restituisce un consumabile.
+Baldi · Salotto alto a destra | Quiz di 5 domande con 3 opzioni. A 3 risposte corrette: 3 monete, pass del silenzio o indizio. Retry gratuito; ricompensa monetaria una volta al giorno.
+Rebecca · Ingresso e corridoi | Arriva alle 18:00. Dialoghi di 8 secondi, evitabili con maschera o «ci vediamo dopo». Portarle il programma della serata sblocca il pass amico e un segreto.
+Tommaso · Salotto alto a sinistra | Mangia per 3 secondi, poi ascolta per almeno 7. La frase resta selezionata quando interrompe. Pasta, argomento Minecraft o parentela lo convincono a parlare con Goat.
+Goat · Corridoio del Piacere | Conosce tre mosse, una è falsa. Dibattito di tre scelte; insegna comunque il set al secondo tentativo. Si fa da parte dopo l’intervento di Tommaso.
+Creams · Camera 1 | Vende informazioni verificate: 2, poi 3, poi massimo 4 monete; accetta un segreto nuovo o un pass del silenzio. Indizi del quadro scaduti si aggiornano gratuitamente.
+Pera · Camera 2 | Workout e messaggi musicali. Snack o due incoraggiamenti fra opzioni sempre disponibili: cavo AUX e indizio ritmico. Testo libero opzionale, mai necessario.
+Fosca · Ingresso | Boss e guardiano del portone. Gli attacchi sono teatrali; niente violenza realistica. Il sigaro genera soltanto il fumo della sfida finale.
+Leati · Ingresso | Ficus Game Master. Tre livelli di aiuto per arco: vago, direzione, soluzione. Costo 1/2/3 monete oppure 10/20/30 minuti di gioco, anche senza denaro.
+[63] Tutti gli NPC descritti sono personaggi di finzione ispirati al materiale del gruppo. Opinioni, segreti e comportamenti della storia non sono affermazioni sulle persone reali.
+[65] Missione A il Ritratto
+[66] Seguire una cornice che non sta ferma
+[67] BASE — Il Ritratto della Foscarinda viene trafficato fra i quattro bagni. PROPOSTA — L’esame del chiodo vuoto sulle Scale apre la missione con una sola interazione. Nanni nota subito anche la direzione delle impronte; gli altri possono leggerla con un secondo esame, senza tre clic identici.
+[68] Il giro è Bagno 1 → Bagno 2 → Bagno 3 → Bagno 4 → Bagno 1, ogni 180 secondi di esplorazione attiva. Il Bagno 4 viene saltato mentre JB è dentro o il vapore è attivo. Entrando nel bagno corretto, la posizione si blocca fino alla fine del tentativo: il quadro non sparisce durante la ricerca. Tre nascondigli e 10 secondi per trovare il segno della cornice; retry illimitato, 20 secondi di gioco di penalità.
+[69] Creams indica il bagno attuale. Alternativa gratuita: seguire il piccolo filo dorato sulle soglie; dopo ogni spostamento il bagno precedente conserva una freccia di polvere verso il successivo. Anche senza pagare o completare altri archi, tutti possono trovare il quadro.
+[70] Enigma concreto
+[71] Sul retro: «Tu ___ qui». Sotto, tessere S T A I e due distrattori O R. Una sagoma ferma accanto a una sagoma in corsa chiarisce che si cerca il verbo stare al presente. La soluzione STAI viene registrata nella cintura; tre errori attivano un suggerimento, mai la perdita del quadro.
+[72] Malus e soluzione pratica
+[73] Dopo 8 secondi immobili in esplorazione appare l’ombra della Foscarinda. Avviso visivo di 2 secondi; occupa una casella laterale per 3 secondi, mai l’unica uscita, un punto di arrivo o una strettoia. Si dissolve camminando. Dialoghi, pause ed enigmi sono esclusi. Aspetto definito dal riferimento fornito: parodia della Gioconda con volto sorridente e barba, racchiusa in una cornice dorata.
+[74] Una piccola scena
+[75] Creams: «Io so dov’è. Ma sapere che io lo so non significa che te lo dica gratis».Giocatore: «E se ti porto un po’ di tranquillità?»Creams: «Allora stiamo già parlando la stessa lingua».
+[77] Missione B il Libro
+[78] La porta si apre con le persone giuste
+[79] Goat presidia il Corridoio del Piacere. Il giocatore può parlargli da subito e ottenere le tre mosse: Ascolta, Ribalta la battuta e Urla più forte. L’ultima è falsa: un cartello vicino dice «Chi urla perde il filo». Tommaso conferma gratuitamente il dettaglio; Creams offre una conferma alternativa.
+[80] Per far intervenire Tommaso bastano una delle tre vie: una porzione da 0,5 kg di pasta disponibile al Salotto alle 08:00; discutere del cartello del server Minecraft letto accanto al suo posto; oppure citare la parentela con Goat scoperta dal diario o da Creams. Nessuna via richiede un HorcRox. Tommaso parla con Goat e la porta resta aperta per tutta la run.
+[81] Il duello con JB
+[82] JB è nella stanza dalle 16:00 alle 13:00 del giorno successivo, con pausa cena. Se è in doccia, si può attendere o chiamarlo dalla porta dopo aver sbloccato Goat: finisce in 10 minuti di gioco. La maschera è una ricompensa secondaria, non una condizione d’accesso.
+[83] PROPOSTA — Aura iniziale 100; due round, tre scelte ciascuno. Ogni scelta ha un indizio nella battuta avversaria: ascoltare una contraddizione, ribaltarla, chiudere con un ricordo. Risposta coerente: +1 punto; insulto casuale o mossa falsa: −15 Aura. Servono 4 punti su 6; a 0 Aura si riparte dal round con le risposte già scoperte annotate. Dissing comico, senza attacchi a caratteristiche personali.
+[84] Enigma concreto
+[85] Nel Libro cinque righe iniziano con C, H, I, L, L. Un segnalibro recita «I capi parlano per primi». Leggendo le iniziali dall’alto si ottiene CHILL. I progetti del club — più rotonde, tornei improbabili, snack — forniscono il testo del verbale.
+[86] Malus leggibile
+[87] Una lettera ogni 100 nei soli dialoghi decorativi viene sostituita. Mai alterare codici, nomi degli oggetti, risposte di un quiz o indizi indispensabili. Il diario mantiene il testo esatto; nelle opzioni si può disattivare l’effetto. Esempio: Goat può sbagliare «autorevole», non la parola CHILL.
+[89] Missione C la Pentola
+[90] BASE — Ori vuole Pane, Nutella, Mortadella, Formaggio, Pesce e Ketchup, in quest’ordine. Niente verdure e nessun’altra salsa. PROPOSTA — La ricetta viene annotata al primo ascolto; non dipende da memoria sonora o lettere corrotte.
+
+[TABELLA 91]
+Ingrediente | Fonte principale | Alternativa sempre recuperabile
+Pane | Cesto della Cucina | Avanzi sul tavolo del Salotto
+Nutella | Armadio della Camera 2 | Cassetto di Creams: favore o 1 moneta
+Mortadella | Frigo della Cucina | Piatto di Tommaso durante la pausa
+Formaggio | Comodino della Camera 1 | Spirito: riordino gratuito di una scatola
+Pesce | Freezer del Magazzino | Astuccio di JB dopo il tutorial
+Ketchup | Credenza della Cucina | Tavolo del Salotto
+[93] Sei ingredienti dentro cinque slot
+[94] Al banco crei Base = Pane + Nutella + Mortadella e Cima = Formaggio + Pesce + Ketchup. Ogni parte usa 1 slot. Unisci Base e Cima al banco per ottenere il panino da 1 slot. Tre cassetti fissi della Cucina sono gratuiti: non cambiano posizione mentre contengono ingredienti. Il deposito dello Spirito è una comodità, non la soluzione obbligatoria.
+[95] Errore nella ricetta: Ori commenta, gli ingredienti tornano sul banco e la porta resta aperta. La punizione dei due minuti di espulsione viene sostituita da 20 minuti di gioco e un nuovo tentativo immediato: la run continua senza tempi morti.
+[96] Il ballo
+[97] Pera presta l’AUX dopo uno snack o due incoraggiamenti. In alternativa la radio della Cucina offre la stessa traccia base. Minigioco di 30 secondi, 12 battiti e 8 successi richiesti; dopo tre errori consecutivi compare il ritmo rallentato. Modalità assistita: sequenza di quattro pulsanti senza timer. Il panino non va ricostruito quando perdi.
+[98] Enigma e malus
+[99] Sul fondo della Pentola cinque fagioli numerati 2–1–12–4–9; il bordo mostra A=1 e Z=26. Soluzione BALDI, non BRO. La Pentola non usa slot; ogni slot inventario occupato riduce del 3% la velocità base, fino al 15%. Oggetti chiave e cintura esclusi; una parte di panino conta come un oggetto. Lo scatto applica il bonus dopo questo calcolo.
+[101] Il finale contro Fosca
+[102] La serratura e lo smascheramento
+[103] Le tre sedi riportano i simboli Quadro, Libro, Pentola, nello stesso ordine del poster all’Ingresso. Si inseriscono STAI, CHILL, BALDI. Le lettere K J B sono il marchio, non le iniziali della soluzione. Errore: suggerimento e blocco di 10 secondi attivi, senza danni. Soluzione: cutscene della Verità, malus degli HorcRox rimossi e autosave prima dell’arena.
+[104] Quattro round con regole verificabili
+
+[TABELLA 105]
+Round | Obiettivo e fallimento
+1 Tributi | Scegli fino a tre sponsor già aiutati. Se non ne hai, Leati fornisce un kit base equivalente. Nessun aiuto secondario è obbligatorio.
+2 Schivate | 45 secondi, letti di cartone telegrafati sul pavimento 1,5 secondi prima. Tre urti fanno ripetere soltanto questo round.
+3 Gare stupide | Tre microprove: memoria di 4 pose, slalom con Pentola e abbinamento di 3 battute agli NPC. Bastano 2 vittorie; alternativa assistita senza rapidità.
+4 Pulizie | 90 secondi. Porta lo sporco a 0 mantenendo il fumo sotto 100. Spugna e Ventaglio disponibili dall’inizio; retry dal round senza perdere progressi precedenti.
+[107] Proposta numerica del round 4: sporco iniziale 60; spugna −12 ogni 2 secondi; Fosca aggiunge 8 sporco ogni 6 secondi. Fumo +1 al secondo; Ventaglio −20 con ricarica di 8 secondi e azione di 1 secondo. Le zone da pulire sono evidenziate; colpi di fumo annunciati prima di apparire. Valori da bilanciare giocando, non presentati come già testati.
+[108] I tre HorcRox diventano poteri
+[109] Pentola → Mestolo: dimezza lo sporco corrente, ricarica 25 secondi. Libro → Telecomando: interrompe Fosca per 5 secondi, ricarica 20. Ritratto → Riflesso pulito: riduce il fumo di 35, ricarica 25. Svelto è un consumabile facoltativo del kit, non un quarto HorcRox; la Tazza resta una gag decorativa.
+[110] Sponsor: JB +20 Aura; Ori recupero da un urto; Pera finestra ritmica più larga; Tommaso blocco extra di 10 secondi; Baldi una risposta; Creams anticipazione di un attacco; Goat una scelta corretta; Spirito un consumabile. Una sola attivazione per sponsor.
+[112] Spazi e camera di gioco
+[113] PROPOSTA — La piantina stabilisce la posizione relativa delle zone; gli interni vengono ampliati per giocare. Un bagno piccolo occupa comunque un’intera schermata. Salotto, Camera 2 e corridoi sono mappe più grandi della vista: il giocatore ne scopre le parti camminando, senza rimpicciolire tutto per farle entrare.
+[114] Una scala unica
+[115] Viewport logica 640 × 360 px, griglia di 16 px, personaggi alti circa 32 px. Rendering con ingrandimento intero quando possibile e filtro nearest-neighbor. Su monitor di altro rapporto, bande laterali o superiori: niente allungamenti. 32 bit descrive qui lo stile visivo; non impone una profondità colore o un motore specifico.
+[116] Stanze fisse: 640 × 360 px. Salotto e Camera 2: 1280 × 720. Corridoio notte: 1280 × 360. Corridoio del Piacere: 640 × 720. Scale: 640 × 540. La camera segue il personaggio con zona morta centrale, si ferma ai bordi ed evita oscillazioni. Transizione porta di 0,25 secondi, punto d’arrivo libero e uscita subito riutilizzabile.
+[117] Leggibilità prima del disordine
+[118] Passaggi principali larghi almeno 3 tile, almeno 2 fra mobili. Dietro oggetti alti il personaggio resta visibile con sagoma o trasparenza. Ogni scena ha tre strati: pavimento, arredi interattivi, decorazioni. Suoni coerenti con cotto, legno, ceramica e metallo; niente oggetti raccolti che scompaiono senza un feedback.
+[119] Atmosfere limitate alle stanze insidiose
+[120] Solo Bagno 3, Bagno 4 e Magazzino hanno pericoli ambientali. Entrata sempre sicura, avviso visivo e rimedio locale gratuito. L’indicatore Esposizione va da 0 a 100; a 100 si torna sulla soglia con 10 minuti di gioco persi, senza perdere oggetti. Si azzera uscendo. Durante ricerca del quadro, dialoghi e menu si ferma. Il fumo dell’Ingresso esiste soltanto nell’arena finale.
+[121] Le illustrazioni mostrano ambienti vuoti per rendere leggibili gli arredi; gli incontri e i punti di comparsa sono descritti nelle schede. Gli sprite allegati restano il riferimento dei personaggi, senza dedurre identità nuove dalle fotografie.
+[123] Collegamenti della Oikia
+[124] Lettura della piantina: ala notte a ovest; Scale al centro; Ingresso e ala del Piacere a est; Salotto e Cucina a sud. Le aperture poco leggibili vengono risolte qui come proposta, non come rilievo architettonico.
+
+[TABELLA 125]
+Ambiente | Accessi di gioco e stato
+Ingresso | Esterno a sud, Scale a nord, Salotto a ovest, Cucina a est, Corridoio del Piacere a nord-est. Solo l’esterno è bloccato dalla trama.
+Scale | Ingresso e Corridoio notte. La scalinata superiore è scenografica; nessun piano non documentato.
+Salotto / sala da pranzo | Ingresso e passaggio di servizio verso Cucina, proposto per rendere pratici i trasporti.
+Cucina | Ingresso e Salotto. Nessuna porta diretta nel Magazzino: si passa dal Corridoio del Piacere.
+Corridoio del Piacere | Ingresso a sud; a est Bagno 3, Bagno 4 e Magazzino in quest’ordine dal basso; stanza omonima a nord.
+Stanza del Piacere | Una sola porta a sud, presidiata da Goat prima dell’intervento di Tommaso.
+Corridoio notte | Scale a est; Camera 1, Camera 2 e Bagno 1 sul lato sud. Camera 1 più vicina alle Scale.
+Camera 1 | Corridoio notte. Nessun passaggio obbligatorio nella Camera 2.
+Camera 2 | Corridoio notte; Bagno 2 a ovest, coerente con la porta disegnata in basso a sinistra.
+Bagno 1 / Bagno 2 | Bagno 1 dal Corridoio notte. Bagno 2 dalla Camera 2: proposta per l’apertura ambigua, sempre accessibile.
+Bagno 3 / Bagno 4 / Magazzino | Tre accessi separati dal Corridoio del Piacere; nessuno richiede il Libro per entrare.
+[127] La scala degli interni non cambia questa rete. Gli oggetti non aprono scorciatoie attraverso muri che nella piantina separano due stanze. Eventuali porte visibili solo nei concept non creano collegamenti aggiuntivi.
+[129] Ingresso
+[130] 640 × 360 · camera fissa · hub sicuro
+[131]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId12'}]
+[132] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[133] Spazio — Il portone e il ficus orientano subito il giocatore. Bacheca a lato, appendiabiti e scarpiera ai bordi; centro libero per il tutorial. Il set dell’arena compare solo quando si avvia il finale.
+[134] Incontri e oggetti — Leati presso il vaso; Fosca davanti al portone; Rebecca alle 18:00. Torcia gratuita sulla scarpiera, mappa sulla bacheca, 2 monete una tantum nel cassetto. Spugna e Ventaglio consegnati prima del boss.
+[135] Materiali e asset — Cotto arancio, intonaco avorio, legno scuro, ottone della serratura, terracotta del vaso, tessuto blu. Asset: portone in 3 stati, ficus animato, bacheca, appendiabiti, scarpiera, tappeto, serratura e kit pulizie.
+[136] Interazioni — Esaminare il poster Quadro → Libro → Pentola anticipa la serratura. Le foglie di Leati compongono indizi nel diario. La pianta perde una foglia quando il giocatore dice «due minuti».
+[137] Atmosfera — Nessuna insidia durante l’esplorazione; luce calda e ticchettio. Il fumo del boss non invade altre stanze.
+[139] Scale
+[140] 640 × 540 · scorrimento verticale · sicuro
+[141]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId13'}]
+[142] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[143] Spazio — Pianerottolo esteso con corrimano e ripostiglio pulizie. La parte alta suggerisce il resto dell’edificio, ma la scala oltre il pianerottolo è chiusa da un cordone dichiaratamente scenografico.
+[144] Incontri e oggetti — Nanni cameo se non selezionato. Chiodo vuoto della Foscarinda, torcia di riserva e una moneta sotto la panca. Uscite verso Ingresso e Corridoio notte sempre libere.
+[145] Materiali e asset — Pietra chiara dei gradini, ferro scuro, corrimano in legno miele, cotto, intonaco. Asset: gradini modulari, ringhiera, panca, porta armadietto, rettangolo di polvere e lampade.
+[146] Interazioni — Il chiodo apre l’arco del Ritratto. Le impronte sono un aiuto gratuito. Un cartellino sul letto pieghevole annuncia «Non usare come proiettile»: anticipa il boss.
+[147] Atmosfera — Nessuna insidia. Scricchiolii morbidi e luce costante; mai cadute o danni dalle scale.
+[149] Salotto e sala da pranzo
+[150] 1280 × 720 · scorrimento su due assi · sicuro
+[151]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId14'}]
+[152] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[153] Spazio — Zona ovest con divano rosso e murale incorniciato da mattoni; zona est con tavolo lungo e sedie blu. Una corsia centrale collega i due settori. La vista iniziale non mostra il fondo della sala.
+[154] Incontri e oggetti — Tommaso a nord-ovest, Baldi a nord-est; ospiti alle 10:00, gruppo a cena. Pane, Ketchup e pasta sul tavolo; programma per Rebecca sulla credenza. Foto opzionale del murale: un segreto.
+[155] Materiali e asset — Gres color cotto, legno miele, tessuto rosso, sedie verniciate blu, radiatori smaltati, mattoni a vista. Asset: divano, murale, tavoli modulari, 8 sedie, laptop, cuffie, piatto di pasta, chitarra e giochi.
+[156] Interazioni — Quiz di Baldi e tre vie per convincere Tommaso. Una lavagnetta riporta l’argomento Minecraft. Il computer visualizza un caricamento fermo al 99% anche dopo il finale.
+[157] Atmosfera — Nessun pericolo atmosferico. Rumore di stoviglie e chitarra lontana; caldo cromatico, non un malus termico.
+[159] Cucina
+[160] 640 × 360 · camera fissa · sicura
+[161]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId15'}]
+[162] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[163] Spazio — Riprende cappa inox, pensili blu e legno, paraschizzi chiaro e lavello doppio delle foto. Banco di montaggio al centro-destra; frigorifero e credenza raggiungibili senza passare attraverso Ori.
+[164] Incontri e oggetti — Ori presso i fornelli. Pane, Ketchup e Mortadella nelle rispettive fonti; radio sul ripiano, tre cassetti deposito, Pentola sul fuoco finché la quest non è conclusa.
+[165] Materiali e asset — Acciaio spazzolato, laminato blu cobalto, legno arancio, piastrelle beige, vetro e ceramica. Asset: cappa, fornelli, lavello, moka, frigo, credenza, banco, radio, piatti e 6 ingredienti separati.
+[166] Interazioni — Ricetta annotabile, combinazioni Base e Cima, ballo di Ori. Le verdure sono un oggetto esaminabile che scatena una battuta, senza occupare automaticamente lo zaino.
+[167] Atmosfera — Sicura anche con i fornelli accesi. Vapore soltanto decorativo sopra la pentola; non riduce la visibilità né richiede protezione.
+[169] Corridoio del Piacere
+[170] 640 × 720 · scorrimento verticale · sicuro
+[171]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId16'}]
+[172] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[173] Spazio — Percorso lungo da sud a nord. Le tre porte orientali conducono dal basso a Bagno 3, Bagno 4 e Magazzino; in fondo la porta del club. Sgabello di Goat accanto alla soglia, non al centro del passaggio.
+[174] Incontri e oggetti — Goat presso la stanza finale; Rebecca in pattuglia serale. Cartello sulle mosse d’Aura, bacheca con orari e campanello per richiamare JB. Nessuna chiave consumabile.
+[175] Materiali e asset — Cotto, intonaco crema, legno scuro e piccoli accenti viola, ottone. Asset: 4 porte riconoscibili, sgabello, bacheca, campanello, mensola trofei, luci e cartello.
+[176] Interazioni — Dibattito con Goat e controllo delle tre mosse. Il lasciapassare di Tommaso apre solo il club, non i bagni o il Magazzino. Un trofeo celebra «Miglior rifiuto senza motivo».
+[177] Atmosfera — Nessun malus: il colore viola suggerisce riservatezza, non tossicità. Il sibilo del Bagno 4 si sente prima di entrarci.
+[179] Stanza del Piacere
+[180] 640 × 360 · camera fissa · sicura
+[181]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId17'}]
+[182] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[183] Spazio — Circolo segreto del KJB: leggìo al centro, due posti per il duello e una parete di verbali. Il nome resta quello della mappa; l’ambiente è una sala riservata di riunioni e meme.
+[184] Incontri e oggetti — JB dopo le 16:00; Goat resta fuori. Libro sul leggìo dopo la vittoria; verbale, foto del club, televisore e diagramma Aura esaminabili. Una maschera di ricambio nel cassetto dopo il tutorial.
+[185] Materiali e asset — Legno lucido, velluto viola, carta ingiallita, ottone, tappeto circolare. Asset: leggìo, Libro chiuso/aperto, sedie, televisore, libreria, drappi, diagramma, plastico di rotonde.
+[186] Interazioni — Duello in due round, acrostico CHILL e prima prova del ruolo di JB come portavoce. Un verbale interrompe ogni frase con «approvato all’unanimità», anche quando qualcuno ha scritto NO.
+[187] Atmosfera — Nessuna esposizione. Luce dorata sul Libro e rumore della carta; il malus inizia solo dopo averlo raccolto.
+[189] Bagno 1 lo Specchio
+[190] 640 × 360 · camera fissa · sicuro
+[191]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId18'}]
+[192] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[193] Spazio — Il piccolo vano della piantina diventa un bagno leggibile a schermo intero. Lavabo e specchio a ovest, sanitario e cassetta a est; percorso centrale ampio. Porta sul Corridoio notte.
+[194] Incontri e oggetti — Nessun NPC fisso. Ritratto dietro lo specchio quando è il suo turno; panno sul portasciugamani, 1 moneta una tantum nel mobile. Il panno è facoltativo.
+[195] Materiali e asset — Ceramica bianca e verde petrolio, vetro, metallo cromato, cotto e cotone blu. Asset: specchio apribile, lavabo, cassetta, sanitario, mensola, panno, tappetino e finestra opaca.
+[196] Interazioni — Tre punti di ricerca: specchio, mobile, cassetta. Solo il bordo dorato indica il nascondiglio corretto. Sul vetro compare «Sei tu il sospettato», ma è solo una scritta appannata decorativa.
+[197] Atmosfera — Nessun pericolo. Gocce del rubinetto e luce chiara; nessuna foschia invasiva.
+[199] Bagno 2 il Retroletto
+[200] 640 × 360 · camera fissa · sicuro
+[201]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId19'}]
+[202] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[203] Spazio — Accesso proposto dalla Camera 2, coerente con l’apertura a ovest nella pianta. Lavabo lungo, tenda laterale e nicchia dietro la cassetta; gli oggetti occupano i bordi, non il cammino.
+[204] Incontri e oggetti — Pera può bussare dalla camera, ma non blocca l’ingresso. Ritratto nella nicchia durante la rotazione. Asciugamano raccoglibile e foglio che anticipa A=1 per l’enigma dei Borlotti.
+[205] Materiali e asset — Ceramica panna e ocra, legno chiaro, acciaio, cotone blu. Asset: mobile lavabo, tenda, radiatore, cassetta apribile, nicchia, cestino, secchio e asciugamano.
+[206] Interazioni — Ricerca del quadro e indizio alfabetico opzionale. L’asciugamano è un attrezzo di comfort; non sostituisce il comando locale per ventilare il Bagno 4.
+[207] Atmosfera — Nessuna insidia. Rumore ovattato di musica dalla Camera 2, luce domestica.
+[209] Bagno 3 la Foschia
+[210] 640 × 360 · camera fissa · insidioso
+[211]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId20'}]
+[212] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[213] Spazio — Piastrelle verde menta e pavimento scuro lo distinguono dagli altri bagni. La foschia resta nella metà posteriore, vicino allo specchio; ingresso e comando della ventola sono sempre visibili.
+[214] Incontri e oggetti — Nessun NPC fisso. Ritratto dietro lo specchio quando previsto; indizio nella crepa e un gettone nell’armadietto, ottenibile anche dopo aver aerato.
+[215] Materiali e asset — Ceramica verde, ardesia, vetro incrinato, ottone della manopola, gomma del tappeto. Asset: ventola, manopola, specchio, armadietto, lavabo, nicchia doccia e particelle basse.
+[216] Interazioni — Insidia proposta: foschia scenica prodotta da un vecchio effetto del KJB. Esposizione +5 al secondo nella zona velata. Girare la manopola all’entrata elimina l’effetto per la visita; nessun oggetto richiesto.
+[217] Atmosfera — Riparo: tappeto presso la porta, Esposizione −10 al secondo. Il panno riduce soltanto la distorsione grafica; non viene trattato come protezione respiratoria. Segnale: ventola ferma e icona foschia.
+[219] Bagno 4 la Doccia infinita
+[220] 640 × 360 · camera fissa · insidioso
+[221]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId21'}]
+[222] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[223] Spazio — Box doccia opaco, panca, ganci e tubi identificabili. Dal corridoio si capisce se JB è dentro. Si parla dalla porta senza vedere la persona in doccia; non si entra durante l’occupazione.
+[224] Incontri e oggetti — JB fra le 13:00 e le 16:00; dopo, stanza vuota. Astuccio pesce ottenibile attraverso il dialogo, maschera come premio tutorial. Ritratto nel vano asciutto soltanto quando il bagno è libero e aerato.
+[225] Materiali e asset — Ceramica crema e blu, acciaio, vetro opaco, gomma, legno della panca. Asset: box, valvola rossa, aspiratore, finestra, panca, ganci, astuccio e nuvole di vapore.
+[226] Interazioni — Calore e vapore residui: Esposizione +8 al secondo vicino al box. L’interruttore presso la porta avvia l’aspiratore; dopo 5 secondi attivi la stanza torna sicura. Si può aspettare sulla soglia.
+[227] Atmosfera — Nessuna protezione consumabile obbligatoria. Segnale: termometro illustrato e sibilo. Il Ritratto non si sposta qui finché il vapore resta attivo; nessun conto alla rovescia durante i dialoghi.
+[229] Magazzino e Ripostiglio
+[230] 640 × 360 · camera fissa · insidioso
+[231]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId22'}]
+[232] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[233] Spazio — Un solo ambiente con due nomi, non due stanze diverse. Scaffali ai bordi, due corsie chiare, freezer e televisore sul fondo; nicchia di ingresso libera per riordinare lo zaino.
+[234] Incontri e oggetti — Spirito di Berlusconi nel televisore. Pesce nel freezer, Formaggio da favore, Svelto facoltativo e deposito di 3 slot. Indizio del registro dei debiti in una scatola.
+[235] Materiali e asset — Legno grezzo, cartone, acciaio smaltato, vetro CRT, plastica e polvere. Asset: scaffali, 6 scatole, freezer, TV in 3 stati, cassa deposito, ventilatore, interruttore e piumino.
+[236] Interazioni — Polvere magica del deposito: Esposizione +4 al secondo nella corsia posteriore. Ventola attivabile gratuitamente all’ingresso: dopo 4 secondi rende sicuro il percorso. Riordinare tre scatole sblocca il favore dello Spirito.
+[237] Atmosfera — Deposito: 1 moneta o favore per aprirlo; ritiro sempre gratuito e permanente fino a fine run. «Affitto temporaneo» riguarda il servizio, non la proprietà degli oggetti: niente sparizioni.
+[239] Corridoio zona notte
+[240] 1280 × 360 · scorrimento orizzontale · sicuro
+[241]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId23'}]
+[242] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[243] Spazio — Asse est-ovest con Scale a est. Sul lato sud: Camera 1, Camera 2, Bagno 1 procedendo verso ovest. Porte diverse per numero, tappetino e colore: non serve ricordare solo la posizione.
+[244] Incontri e oggetti — Rebecca passa la sera, cameo dei protagonisti secondo scelta. Bacheca dei turni, carrello biancheria e programma della serata come copia di riserva.
+[245] Materiali e asset — Cotto, legno miele, intonaco crema, cotone, metallo del carrello. Asset: corridoio modulare, 3 porte, targhette, appliques, carrello, bacheca, tappeti e decorazioni luna-stelle.
+[246] Interazioni — Le tracce del quadro guidano verso l’ala ovest. Rebecca non può interrompere a meno di 3 tile da una porta; dopo una conversazione lascia 60 secondi attivi di tregua.
+[247] Atmosfera — Sicuro. Di notte illuminazione più bassa e torcia, ma sagoma delle porte sempre leggibile; nessuna nebbia.
+[249] Camera da letto 1
+[250] 640 × 360 · camera fissa · sicura
+[251]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId24'}]
+[252] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[253] Spazio — Dormitorio più piccolo, ampliato per ospitare scrivania di Creams e letti senza strozzature. Legno miele, un letto blu e coperte scure richiamano le fotografie; pareti con stelle e luna.
+[254] Incontri e oggetti — Creams alla scrivania; Mef cameo se non selezionato. Formaggio nel comodino, Nutella alternativa nel cassetto del broker, taccuino con orari e letto per attendere.
+[255] Materiali e asset — Pino verniciato, ferro blu, lenzuola di cotone, carta, plastica del laptop. Asset: 2 letti, scrivania, sedia, comodino, armadio, bacheca, borse, ciabatte e laptop.
+[256] Interazioni — Scambio di soldi, segreti o tranquillità. Il cassetto di Creams si apre dopo il favore, non tramite furto obbligatorio. Sul monitor: una mappa troppo aggiornata per essere rassicurante.
+[257] Atmosfera — Sicura e tranquilla: ticchettio della tastiera, luce da scrivania. Nessun malus atmosferico o sonno imposto dalla stanza.
+[259] Camera da letto 2
+[260] 1280 × 720 · scorrimento su due assi · sicura
+[261]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId25'}]
+[262] Concept 16:9 · disposizione artistica indicativa · specifiche di gioco qui sotto
+[263] Spazio — Dormitorio grande in tre zone: letti, armadi e spazio workout. Una porzione resta fuori campo; i letti non creano un labirinto senza uscita. Porta del Bagno 2 a ovest, accesso al corridoio a nord.
+[264] Incontri e oggetti — Pera sul tappetino con sprite push-up alternato a quello in piedi. Sbanghe cameo se non selezionato. AUX, Nutella nell’armadio, snack opzionale e letto per attendere.
+[265] Materiali e asset — Pino miele, ferro blu, tessuto blu e bordeaux, gomma del tappetino, plastica del lettore. Asset: 6 letti, castello blu, armadio, manubri, tappetino, cassa audio, zaini e poster.
+[266] Interazioni — Offerta di cibo oppure motivazione; la musica comunica indizi accompagnati da simboli e sottotitoli. Una targhetta sul letto storto dice «Fosca è passato di qui».
+[267] Atmosfera — Nessun pericolo. La musica si attenua durante i dialoghi; il workout non produce calore dannoso.
+[269] Personaggi e riferimenti visivi
+[270] L’archivio originale contiene dieci personaggi distinti e una posa aggiuntiva di Pera. L’aggiornamento del 18 novembre aggiunge 64 pose per ciascuno dei dieci personaggi, più 64 per Samuele e 64 per JB: 768 pose complessive. I nomi dei file stabiliscono le associazioni; il nuovo riferimento di JB è quello indicato dall’utente. Samuele resta un asset extra con ruolo da assegnare, senza identificarlo automaticamente con JB, Baldi o Goat.
+
+[TABELLA 271]
+File allegato | Utilizzo
+matteo_massagrandi.png | Mef, protagonista / cameo
+giovanni_elia_boniotto.png | Nanni, protagonista / cameo; non JB
+andrea_vignato.png | Sbanghe, protagonista / cameo
+orfeo_pozzani.png | Orfy, protagonista / cameo
+ori_leonardo_andres.png | Ori, Cucina
+davide_crema.png | Creams, Camera 1
+federico_perazzani.png | Pera in piedi
+federico_perazzani_pu.png | Pera durante i push-up, Camera 2
+tommaso_bianchini.png | Tommaso, Salotto
+giulio_foscarin.png | Fosca, Ingresso e boss
+berlusconi.png | Spirito, Magazzino
+[273] Asset ancora da definire
+[274] Restano da definire Baldi, Rebecca, Goat e Leati come ficus. JB dispone ora del riferimento di lettura fornito dall’utente, di una scena illustrata e di un foglio di animazione. La Foscarinda ha un ritratto dedicato. I ritratti dialogo con espressioni separate, i gesti aggiuntivi e i costumi alternativi non sono inclusi nel set base descritto nell’appendice.
+[275] Dalle foto alle stanze
+[276] Cucina: acciaio, pensili blu/legno e moka. Salotto: divano rosso, murale con cornice di mattoni, sedie blu e cotto. Camere: letti in pino, castello blu, biancheria scura e bordo luna-stelle. Bagni, corridoi, Magazzino e stanza riservata non hanno documentazione fotografica sufficiente: l’allestimento illustrato è una proposta creativa.
+[278] Produzione e prove da eseguire
+[279] Prima una versione piccola ma completa
+[280] Priorità 1: Ingresso, Salotto e Cucina, movimento 16:9, interazioni, inventario e salvataggio. Realizzare l’arco della Pentola dall’inizio alla ricompensa usando art provvisoria. Priorità 2: resto della mappa, Ritratto, Libro, orari e diario. Priorità 3: boss, accessibilità e bilanciamento. Priorità 4: asset finali, suoni, cameo, costumi, feedback e crediti.
+[281] Organizzazione proposta
+[282] Separare dati e logica: rooms per accessi e oggetti; characters per identità e routine; quests per prerequisiti e ricompense; dialogues per battute; items per inventario; audio e art per risorse. Conservare un file di piano con attività, responsabile, stato e criteri di completamento, più un file di contenuti personali mancanti. Questa è una proposta organizzativa, non una revisione del repository, che non è stato ispezionato in questo incarico.
+[283] Verifiche necessarie prima di chiamarlo giocabile
+[284] Completare i sei ordini possibili dei tre HorcRox con ciascuno dei quattro protagonisti: 24 percorsi logici.
+[285] Provare ogni porta in entrambe le direzioni; Bagno 2 deve restare accessibile dalla Camera 2 e nessuna decorazione deve bloccare uno spawn.
+[286] Raccogliere un oggetto con 5 slot pieni, combinare i semi-panini, uscire con ingredienti nel deposito e ricaricare il salvataggio: quantità invariate.
+[287] Verificare i passaggi 13:00, 16:00, 18:00, 23:00 e mezzanotte durante un dialogo: gli NPC non devono sparire né duplicarsi.
+[288] Entrare nel bagno corretto a un secondo dallo spostamento del quadro: il nascondiglio deve restare fermo fino alla fine del tentativo.
+[289] Finire tutte le quest senza monete e senza missioni secondarie; provare il boss con il solo kit di Leati.
+[290] Giocare senza audio, senza scuotimenti e con distorsioni disattivate: nessun indizio deve andare perso.
+[291] Controllare camera, hitbox e HUD a 1280×720, 1920×1080 e su schermo ultrawide con bande; niente sprite stirati.
+[292] Fallire ogni minigioco, superare domenica e riprendere la run: deve restare una strada verso il finale.
+[293] Queste sono prove di accettazione per lo sviluppo. La consegna comprende documento, immagini, sprite e audio; il videogioco non è stato modificato o collaudato in questo incarico. Il README riferisce lo stato della demo precedente: i suoi esiti QA non certificano la nuova versione. Le verifiche eseguite sul pacchetto sono riportate nell’appendice.
+[295] Decisioni risolte e punti personali
+
+[TABELLA 296]
+Punto della bozza | Soluzione proposta
+Domenica iniziale / settimana | Inizio lunedì 16:00; scadenza morbida domenica 20:00. Il nome della gara finale rimane una gag.
+JB alle 16:00 o alle 17:00 | Fine doccia alle 16:00 per tutti i sistemi.
+Frammento BRO / BALDI | Pentola = BALDI. Frase unica STAI CHILL BALDI.
+K J B come indizio di ordine | Sostituito con simboli Quadro, Libro, Pentola; KJB resta il marchio.
+Mestolo, Telecomando, Tazza, Svelto | Tre poteri derivati dai veri HorcRox; consumabili separati.
+Boost permanente di 1 minuto | Effetto temporaneo di 60 secondi, una volta per giorno di gioco.
+Deposito temporaneo e cassetti mobili | Recupero garantito; cassetti fissi con contenuto persistente.
+Gerardo non presentato | Il suo ruolo di suggeritore viene assegnato a Leati; nessun nuovo NPC senza introduzione.
+Stanze piccole e mappa reale | Topologia conservata con passaggi dichiarati; scala interna ampliata per il gameplay.
+Murder Mistery senza delitto | Mistero della società segreta; eventuale omicidio ancora da decidere.
+[298] Da personalizzare senza fermare lo sviluppo
+[299] Confermare il nome segreto di JB; sostituire la Verità del KJB se avete un finale più vostro; preparare almeno 15 domande per Baldi, 12 segreti e le battute dei cameo; scegliere i testi del tema di Pera; fornire i riferimenti di Baldi, Rebecca, Goat e Leati. L’aspetto della Foscarinda segue ora l’immagine allegata. Il ruolo di Samuele rimane aperto senza bloccare la run.
+[300] Gli spunti politici, i doppi sensi e le canzoni della bozza restano materiale da riscrivere con il gruppo, non prove del mistero. Il «fight di piselli» diventa un duello facoltativo di legumi sul tavolo di Baldi; la doccia lunga è una gag sull’attesa. Le mosse e i malus non attribuiscono inferiorità a disabilità o gruppi reali. Il tono può essere irriverente senza rendere quei riferimenti necessari per progredire.
+[301] Fonti e stato
+[302] Fonti della revisione iniziale: KJB_Murder_Mistery (2).docx, Piantina_oikia.jpeg, Img_oikia.zip e fotografie allegate. Fonti aggiunte il 18 novembre 2026: README.md della vecchia demo, i riferimenti di Foscarinda, Borlotti e JB che legge e samuele_gobbi.png. Le immagini sono generate per il progetto. Dimensioni, tempi e bilanciamento restano proposte; la distinzione fra progetto e software implementato è conservata.
+[304] Asset e continuità con la demo
+[305] Aggiornamento del 18 novembre 2026. Questo capitolo collega la storia della Oikia ai materiali grafici e sonori consegnati. Manteniamo la struttura del nuovo gioco: quattro protagonisti, tre HorcRox indipendenti, frase STAI CHILL BALDI e finale di pulizie contro Fosca.
+[306] Scelta visiva consigliata
+[307] Usare pixel art 2D in estetica 32 bit, con PNG trasparenti per personaggi e oggetti, camera dall’alto e scala logica 640 × 360. I personaggi restano alti circa 32 px nel mondo; le illustrazioni grandi servono per esame degli oggetti, diario e scene narrative. Una figura più dettagliata non richiede di ingrandire la stanza o modificare le collisioni.
+[308] Il termine 32 bit indica l’estetica. I PNG esportati contengono anche il canale alpha per la trasparenza; l’audio usa WAV PCM a 16 bit e OGG. La profondità dei file audio non determina lo stile grafico.
+
+[TABELLA 309]
+Contenuto consegnato | Quantità e uso
+Personaggi | 12 cartelle, 64 pose ciascuna, 768 pose complessive. Dieci dallo ZIP, più Samuele e JB.
+Animazioni | 17 sequenze per personaggio. Frame singoli, atlanti, descrizione JSON e anteprime GIF.
+HorcRox | Foscarinda, Pentola di Borlotti e Libro del Piacere; scena aggiuntiva di JB che legge.
+Audio | 8 loop strumentali e 18 effetti. WAV e OGG; MIDI modificabili per gli 8 brani.
+Consultazione | Anteprima.html permette di sfogliare personaggi, pose, oggetti e ascoltare i suoni in locale.
+[311] Il pacchetto è una base di produzione: gli asset sono stati generati e preparati, ma non sono stati importati nel repository. I cicli vanno provati insieme alla velocità del personaggio, alla camera e ai fondali reali.
+[313] Integrazioni utili dal README
+[314] Le voci seguenti sono descritte nel README della demo precedente. La colonna finale indica come entrano nella specifica attuale; non afferma che siano già implementate nel nuovo gioco.
+
+[TABELLA 315]
+Elemento della demo | Decisione per questa versione
+Parla Offri Ricorda Scappa | Conservare come struttura dei dialoghi. Scappa chiude senza consumare un oggetto o cancellare un indizio.
+Pazienza e Fiducia | Usarle per feedback e risposte secondarie. Retry sempre disponibile; nessuna soglia nascosta deve impedire un HorcRox.
+Comandi contestuali | Riprendere E o Spazio, numeri delle risposte, Tab, Invio ed Esc. R apre il diario; J resta alias compatibile.
+Salvataggi versionati | Conservare copia di recupero e validazione. Autosave ogni 15 secondi attivi e dopo transazioni concluse.
+Accessibilità | Conservare mute persistente, volumi separati, testo grande, contrasto, movimento ridotto e controlli touch.
+Intro saltabile e Riprendi | Aggiungere al menu della nuova versione. Saltare l’intro registra comunque obiettivo, blocco del portone e diario iniziale.
+Lavaggio dei piatti | Tutorial facoltativo per Insapona, Strofina, Risciacqua. Ricompensa: Spugna o battuta; non un HorcRox e non un requisito del panino.
+Polaroid e Biscotto | Oggetti secondari disponibili a tutti. La Polaroid conserva un’immagine; il bonus di Mef rimane l’album con trascrizioni complete.
+Fine della demo | Dopo la prima quest, salvare e permettere di esplorare ancora. Mostrare chiaramente il limite della demo senza simulare contenuti mancanti.
+[318] Scelte narrative conservate
+
+[TABELLA 319]
+Differenza trovata | Scelta e motivo
+Mestolo del Destino come prima reliquia | Non importare come quarto HorcRox. Il Mestolo è il potere della Pentola nel finale.
+Tre protagonisti nella demo | Il progetto attuale mantiene Mef, Nanni, Sbanghe e Orfy disponibili subito. Sbanghe è un’aggiunta da implementare rispetto alla demo.
+Ultima mezz’ora e soglia delle 18 | Mantenere il ciclo da lunedì 16:00 a domenica 20:00 con scadenza morbida. Nessun limite rigido di mezz’ora.
+Risveglio sul divano | L’intro corrente mantiene l’arrivo per un incontro veloce. Il risveglio può restare soltanto una variante futura esplicitamente scelta.
+Polaroid Spirito Batterie JB | Non inserirla come catena obbligatoria: imporrebbe un ordine alle quest. Eventuali foto o batterie sono favori opzionali con alternativa gratuita.
+Giovanni JB Gobbi Baldi | Nanni resta Giovanni Elia Boniotto. JB ha il nuovo riferimento. Samuele non viene identificato con Baldi o Goat senza un’indicazione del gruppo.
+Giulio e Tommy | Alias dei personaggi Fosca e Tommaso già presenti. Evitare due NPC o due identificatori di salvataggio per la stessa funzione.
+Stato della trama nel README | Solo il percorso iniziale fino a Ori è descritto come giocabile. Dialoghi scritti e validati non equivalgono a minigiochi o stanze implementati.
+[321] La cucina resta un punto di partenza consigliato, non obbligatorio. Spugna e Ventaglio devono essere disponibili anche nel kit base del finale, per chi salta i tutorial opzionali.
+[323] Contenuti e migrazione dei salvataggi
+[324] Riprendere la separazione del README fra contenuti, logica, scene e interfaccia. I dialoghi JSON sono la fonte modificabile; i copioni TXT vengono esportati e non si correggono a mano. La forma dei file del pacchetto va adattata al caricatore effettivo dopo aver ispezionato il codice.
+
+[TABELLA 325]
+Percorso | Responsabilità
+content/dialogues/it/ | Dialoghi canonici, scelte e riferimenti verificabili.
+content/ | Cataloghi di stanze, personaggi, oggetti e quest. ID persistenti.
+src/domain/ | Inventario, regole, stato e migrazioni; nessuna dipendenza dai nomi dei PNG.
+src/game/ | Mappe, collisioni, caricamento immagini e animazioni.
+src/ui/ | Menu, pannelli, accessibilità e mixer audio.
+public/assets/ | Copia selezionata di characters, horcrox e audio del pacchetto.
+narrative/scripts/it/ | Copioni generati; testo leggibile da condividere con il gruppo.
+docs/ e tests/ | Decisioni, roadmap, inventario asset, verifiche di contenuto e percorso browser.
+[327] Una migrazione esplicita
+[328] Versionare separatamente salvataggio, contenuti e catalogo asset. Prima della conversione conservare una copia; validare quantità e quest completate dopo la conversione. Non trasformare automaticamente un vecchio Mestolo nella Pentola: la quest richiesta è diversa. Se manca una corrispondenza valida, proporre una nuova run e lasciare intatto il salvataggio precedente.
+[329] Controlli già nominati nel README
+[330] content:export, content:validate e content:check gestiscono copioni e riferimenti; typecheck, test, test:e2e, check e build verificano il software. Questi comandi sono riportati dalla fonte, non sono stati eseguiti qui sul repository. Non copiare le vecchie versioni degli strumenti come requisito nuovo senza controllare package.json e lockfile.
+[332] HorcRox Foscarinda
+[333]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId26'}]
+[334] Il ritratto riprende la Gioconda, il sorriso e la barba del riferimento, con cornice dorata. Il dettaglio principale resta leggibile nell’illustrazione di esame; nel mondo compare una versione più piccola.
+[335] Uso: quadro nascosto nei bagni, icona della cintura e pagina del diario. Frammento STAI; nel finale abilita Riflesso pulito. Il verso con l’enigma è una schermata distinta da realizzare: non è presente nell’illustrazione frontale.
+[336] File: horcrox/foscarinda/master.png e icon_32, icon_64, icon_128, icon_256. La trasparenza permette di appoggiarlo ai fondali senza un rettangolo fotografico. Materiali visivi: legno dorato, tela, toni bruni e paesaggio verde azzurro.
+[338] HorcRox Pentola di Borlotti
+[339]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId27'}]
+[340] Una sola pentola larga, in acciaio e con due manici, riprende i borlotti al sugo della foto. I piccoli sbuffi di vapore sono decorativi: la Cucina rimane sicura. La ricompensa arriva dopo panino e ballo, come nella missione C.
+
+[TABELLA 341]
+Uso | Regola
+Nel mondo | Oggetto sul piano della Cucina. Interagire apre la descrizione; la versione piccola non deve nascondere il comando.
+Nella cintura | Icona separata dai cinque slot. Il malus di peso resta calcolato sugli slot inventario occupati.
+Enigma | Cinque fagioli 2 1 12 4 9 sul fondo con A=1. La schermata del fondo va prodotta separatamente.
+Nel finale | La Pentola abilita il Mestolo. Nessuna reliquia aggiuntiva e nessuna riscrittura della parola BALDI.
+[343] File: horcrox/borlotti/master.png e quattro dimensioni di icona. Materiali visivi: acciaio, manici scuri, fagioli beige e salsa rossa.
+[345] JB e il Libro del Piacere
+[346]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId28'}]
+[347] La scena riprende JB in felpa nera, jeans chiari, calze bianche e ciabatte, seduto sul divano bordeaux. Il libro è quello inventato per il gioco: copertina viola e oro, titolo Libro del Piacere. Il titolo presente nella fotografia non viene trasferito nella lore.
+[348] Uso consigliato: illustrazione del diario o scena narrativa nella Stanza del Piacere, allestita con una seduta bordeaux. Il Salotto conserva il suo divano e gli orari di JB non cambiano. Nel gameplay usare lo sprite animato di JB e un arredo separato; evitare di sovrapporre un secondo JB alla vignetta.
+[349]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId29'}]
+[350] L’HorcRox raccoglibile è il Libro, non la persona o il divano. Frammento CHILL e potere Telecomando restano invariati. Sono forniti sia il libro isolato sia la scena; pagine dell’acrostico e stati aperto o decifrato sono ancora da disegnare.
+[352] Specifiche delle animazioni
+[353] Ogni personaggio ha 64 pose e 17 sequenze. Sono incluse tutte le direzioni cardinali; le diagonali usano la direzione dominante del movimento. Le interazioni generiche sono frontali e ruotano il personaggio verso la camera prima del gesto.
+
+[TABELLA 354]
+Sequenza | Frame | Riproduzione proposta
+Idle nelle quattro direzioni | 2 per direzione = 8 | 650 e 180 ms, in ciclo.
+Camminata nelle quattro direzioni | 8 per direzione = 32 | 100 ms per frame, in ciclo. Sincronizzare con la velocità.
+Interagisci Parla Raccogli Reagisci | 2 per azione = 8 | 180 e 240 ms. Parla in ciclo, gli altri una volta.
+Corsa nelle quattro direzioni | 2 per direzione = 8 | 100 ms per frame, in ciclo. Ciclo breve e stilizzato.
+Azione personale | 8 | Tempi distinti nel JSON; ciclo o singola esecuzione secondo l’azione.
+Totale | 64 per personaggio | 768 pose per 12 personaggi.
+[356] Dimensioni e ancoraggio
+[357] I frame di gioco sono 48 × 48 px trasparenti; la figura in piedi è alta circa 32 px. Ancora del suolo a x=24, y=42; atlante 384 × 384 con 8 colonne e 8 righe. I master separati sono 160 × 160, con figura circa 112 px e atlante 1280 × 1280. La sorgente generata è conservata in source_sheet.png.
+[358] Usare filtro nearest-neighbor e coordinate intere. La collisione iniziale proposta è un rettangolo 12 × 6 vicino ai piedi: deve essere collaudata sulla mappa. Piegamenti, lettura e scatti non cambiano automaticamente hitbox o posizione. Le varianti master sono esportazioni delle stesse pose, non nuove animazioni da contare una seconda volta.
+[360] Personaggi e azioni personali
+[361]  [{'{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed': 'rId30'}]
+
+[TABELLA 362]
+Personaggio | Azione disponibile | Impiego
+Mef | photo | Scatta una Polaroid.
+Nanni | discover | Esamina con la lente e intuisce un indizio.
+Sbanghe | power_nap | Sbadiglio e breve riposo; gesto cosmetico.
+Orfy | dash | Partenza, scatto e recupero.
+Ori | cook | Mescola una piccola pentola.
+Creams | guitar | Suona la chitarra del riferimento.
+Pera | pushup | Piegamento completo in otto fasi.
+Tommaso | eat | Mangia e torna ad ascoltare.
+Fosca | sweep | Spazza con gesti teatrali.
+Spirito | speech | Gesticola per lo schermo del televisore.
+Samuele | cheer | Esultanza disponibile, ruolo aperto.
+JB | read | Legge e cambia pagina.
+[365] Uso del pacchetto nel gioco
+[366] Estrarre lo ZIP e aprire Anteprima.html. Selezionare personaggio, animazione e velocità; mettere in pausa per osservare un frame. La cartella di ogni personaggio contiene frame singoli, master, due atlanti e metadati. Le GIF sono anteprime; nel gioco usare i PNG.
+
+[TABELLA 367]
+File o cartella | Contenuto
+characters/id/frames/azione/00.png | Frame a 48 px, con nomi ordinati numericamente.
+characters/id/frames_master/ | Stesse pose a 160 px per interventi e viste grandi.
+characters/id/atlas.png | Tutte le pose, in un’unica immagine a griglia.
+characters/id/animations.json | Indici, durate, ciclo, ancoraggio e azione personale.
+characters/id/atlas.json | Rettangoli nominati per un caricatore di atlanti.
+source_sheet.png e generation_prompt.txt | Sorgente generata e richiesta usata per produrla.
+catalog.json e source_manifest.json | Inventario del pacchetto e provenienza delle schede.
+[369] Priorità degli stati
+[370] Una scena o un’interazione attiva controlla l’animazione fino al termine; altrimenti lo stato dipende da input e velocità: corsa, camminata, riposo. Conservare la direzione quando si smette di muoversi. Cambiare stanza annulla l’azione cosmetica e ripristina una posa valida, senza duplicare il personaggio.
+[371] Gli NPC non devono correre solo perché esiste il ciclo run. La routine sceglie le azioni ammesse. Per lo Spirito, ritagliare o inquadrare lo sprite all’interno del televisore della stanza. Creams conserva la chitarra del riferimento: una variante da scrivania con mani libere resta da produrre.
+[372] Le sequenze sono state ispezionate come risorse. Fluidità, scivolamento dei piedi, contatto con gli arredi e leggibilità a 32 px richiedono un controllo nel motore; la presenza del JSON non sostituisce questo passaggio.
+[374] Colonna sonora originale
+[375] Otto brani strumentali sintetici condividono motivi brevi, timbri da gioco retrò, basso e percussioni leggere. Sono proposte musicali originali per questa versione, senza campioni di canzoni o voci reali. Ogni brano include WAV, OGG e un MIDI per rielaborarlo in una workstation musicale.
+
+[TABELLA 376]
+Brano | BPM | Loop | Uso
+Due minuti | 96 | 40.00 s | Tema del menu e scelta personaggio
+Oikia in giro | 88 | 43.64 s | Esplorazione delle stanze principali
+Cornice in fuga | 72 | 53.33 s | Ricerca della Foscarinda e stanze insidiose
+Aura di JB | 108 | 35.56 s | Duello verbale e aura battle
+Borlotti a tempo | 96 | 30.00 s | Ballo della cucina di 30 secondi
+Ancora un pushup | 112 | 34.29 s | Allenamento di Pera
+Pulizie finali | 120 | 32.00 s | Finale contro Fosca
+Bro apparecchia | 96 | 40.00 s | Uscita e titoli di coda
+[378] Riproduzione
+[379] Un solo tema principale alla volta. Con una porta fra ambienti dello stesso tema, continuare la traccia; con un cambio di stato, dissolvenza proposta di 0,8 secondi. Nei dialoghi attenuare la musica di 8 dB in 150 ms e ripristinarla in 300 ms. I valori sono punti di partenza da bilanciare.
+[380] Nel minigioco ritmico sospendere il normale sottofondo e avviare Borlotti a tempo da zero. La traccia non deve ricominciare quando si chiude un messaggio. Se il gioco viene messo in pausa, musica e tempo della sfida si fermano insieme e riprendono dallo stesso istante.
+[381] WAV PCM stereo a 44,1 kHz e 16 bit; OGG per la distribuzione dopo verifica dei browser previsti. loop_end_sample è esclusivo. I file incorporano le code sonore nel ciclo; evitare pause aggiunte dal lettore. I MIDI descrivono le note, ma il timbro cambia in base agli strumenti usati per aprirli.
+[383] Effetti e sincronizzazione del ritmo
+
+[TABELLA 384]
+Famiglia | Effetti consegnati
+Interfaccia | ui_move, ui_confirm, ui_back
+Raccolta e progressione | item_pickup, clue_found, horcrox_found, quest_complete
+Sfide | retry, aura_hit, rhythm_cue
+Ambienti e movimenti | clock_tick, footstep_cotto, footstep_legno, door_open
+Azioni | camera_shutter, page_turn, brush_sweep, ventilation_start
+[386] Gli effetti sono sintetici e riconoscibili; non sono registrazioni realistiche delle stanze. Passi e gesti vanno emessi nei frame di contatto, con una breve distanza minima fra ripetizioni. Una raccolta riuscita produce un solo suono e un solo messaggio, anche se si preme due volte.
+[387] Dodici cue in trenta secondi
+[388] Borlotti a tempo dura esattamente 30 secondi a 96 BPM. Le 12 richieste al giocatore cadono a 1,25 secondi, poi ogni 2,5 secondi fino a 28,75. Questi sono i cue della sfida; i battiti musicali sono più frequenti. Servono 8 successi, come previsto nella missione. audio/rhythm_cues.json contiene tutti gli istanti.
+[389] Finestre iniziali proposte: ±300 ms in Relax, ±180 ms in Standard, ±120 ms in Caos. Usare il tempo del motore audio come riferimento e compensare la latenza misurata, senza affidarsi al numero dei frame video. Un’opzione di calibrazione e i simboli visivi rendono la prova fruibile anche con audio basso o disattivato.
+[390] Suoni ancora da produrre
+[391] Ambienze lunghe di vento, acqua, frigorifero e folla; varianti dei passi su ceramica e metallo; voci e battute; segnali specifici delle microprove del boss. Il pacchetto consegnato copre i suoni elencati nella tabella, senza presentare questi elementi futuri come già disponibili.
+[393] Copertura e lavoro successivo
+
+[TABELLA 394]
+Area | Coperto ora | Da completare
+Cast con riferimenti | 12 schede e 768 pose | Baldi, Rebecca, Goat e Leati; ruolo di Samuele.
+Azioni | Movimento, interazioni frontali e una specialità per personaggio | Gesti in tutte le direzioni, varianti sedute o da scrivania, costumi, pose specifiche dei minigiochi.
+HorcRox | Tre oggetti e scena di lettura di JB | Retro del quadro, fondo della pentola, pagine del libro, stati dell’enigma.
+Ambienti | I 14 concept restano nel documento | Tileset, arredi separati, collisioni, porte animate e strati di occlusione.
+Audio | 8 loop, 18 effetti e MIDI | Ambienze, voci, mix per stanza e regolazione nel motore.
+Gioco | Specifiche e materiali di produzione | Importazione, collegamento agli eventi, test dei 24 percorsi e playtest.
+[396] La copertura delle animazioni è definita dal set di 64 pose: non promette ogni movimento futuro di una trama ancora modificabile. Nuove azioni entrano nel catalogo soltanto dopo averne definito evento, direzione, durata e ritorno allo stato precedente.
+[397] Ordine di integrazione
+[398] Prima importare un protagonista in Ingresso, Salotto e Cucina; verificare scala, input e salvataggi. Poi integrare la Pentola e il ballo con i cue audio. Estendere agli altri protagonisti e alle routine NPC, quindi al Ritratto, al Libro e al finale. Ogni passaggio deve lasciare una versione giocabile e recuperabile.
+[399] Criteri di accettazione
+[400] Nessun frame vuoto o piede tagliato; faccia e abiti stabili; cambio direzione senza saltare posizione; ombre separate dalla collisione; pause coerenti con il ritmo; nessun indizio perso in mute. Verificare i piedi al rallentatore sul pavimento di gioco e rifinire i frame che oscillano o scivolano prima di una pubblicazione.
+[402] Consegna e verifiche
+[403] La cartella ZIP è organizzata per personaggio e include anche HorcRox, audio, documentazione e anteprima. Il documento aggiornato rimane il riferimento narrativo. La precedente demo è stata letta attraverso il README fornito; il repository non è stato cambiato.
+
+[TABELLA 404]
+Controllo eseguito | Esito
+Estrazione dei personaggi | Rilevate 64 sagome complete per ciascuna delle 12 schede.
+Frame a risoluzione di gioco | 768 PNG non vuoti; 64 immagini distinte per personaggio dopo l’esportazione.
+Griglia e margini | Estrazione adattata ai contorni, senza taglio uniforme della griglia generata. Atlanti a celle regolari.
+Identificatori | Cartelle e sequenze descritte nei JSON; Nanni, JB e Samuele rimangono separati.
+Audio | 8 loop e 18 effetti in due formati; MIDI per gli 8 brani. Durate e campioni dichiarati nel catalogo.
+Verifiche non eseguite | Importazione nel motore, fluidità nel gameplay, compatibilità dei salvataggi della vecchia demo e completamento delle missioni.
+[406] Uso pratico
+[407] 1. Estrarre KJB_Asset_Pack.zip. 2. Aprire Anteprima.html per scegliere le risorse. 3. Leggere LEGGIMI.md e le specifiche di importazione. 4. Copiare nel progetto solo i file runtime necessari, conservando i master fuori dalla build. 5. Validare il percorso fino al primo HorcRox prima di estendere la mappa.
+[408] Provenienza delle nuove immagini: generazione tramite image_gen con i riferimenti forniti, seguita da estrazione, ridimensionamento nearest-neighbor e confezionamento. Le pose non sono traslazioni automatiche del ritratto iniziale. Provenienza audio: composizione procedurale originale inclusa in tools/compose_audio.py; nessuna traccia commerciale scaricata.
+[409] I prompt sono conservati vicino ai fogli sorgente. Le variazioni residue di forma e dettaglio tipiche di una serie generata devono essere valutate sul gioco reale; i master consentono un successivo ritocco mirato. Le proposte di animazione e musica non modificano da sole la lore.

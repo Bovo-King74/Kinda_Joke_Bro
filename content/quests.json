@@ -1,0 +1,38 @@
+[
+  {
+    "id": "portrait",
+    "title": "La cornice in fuga",
+    "word": "STAI",
+    "asset": "foscarinda",
+    "source": "§65–73",
+    "hint": [
+      "Una cornice ha lasciato un vuoto sulle Scale.",
+      "Esamina il chiodo; segui il filo dorato nei bagni.",
+      "Trova il bordo dorato. Sul retro: «Tu ___ qui», tessere S T A I."
+    ]
+  },
+  {
+    "id": "book",
+    "title": "Il portavoce del club",
+    "word": "CHILL",
+    "asset": "libro_del_piacere",
+    "source": "§77–87",
+    "hint": [
+      "Le porte si aprono con le persone giuste.",
+      "Leggi la lavagnetta Minecraft accanto a Tommaso. Lui può convincere Goat.",
+      "JB premia Ascolta, Ribalta, Ricorda, due volte. Le iniziali del libro formano CHILL."
+    ]
+  },
+  {
+    "id": "pot",
+    "title": "Il panino impossibile",
+    "word": "BALDI",
+    "asset": "borlotti",
+    "source": "§89–99",
+    "hint": [
+      "Ori vuole un panino senza verdure.",
+      "Prepara prima Base, poi Cima al banco. Pane e mortadella in Cucina, Nutella in Camera 2, formaggio in Camera 1, pesce nel Magazzino.",
+      "Unisci Base e Cima. Consegna il panino a Ori, balla e leggi 2–1–12–4–9 con A=1: BALDI."
+    ]
+  }
+]

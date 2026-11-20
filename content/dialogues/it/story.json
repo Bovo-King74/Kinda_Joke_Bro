@@ -1,0 +1,86 @@
+{
+  "intro": {
+    "speaker": "Fosca",
+    "text": "Due minuti e poi esci. O almeno così ti hanno detto. Il portone si chiude. Leati lascia cadere tre foglie: un quadro, un libro, una pentola. Recupera i tre HorcRox e scopri chi comanda davvero il KJB.",
+    "source": "DOCX §34",
+    "proposal": true
+  },
+  "fosca": {
+    "speaker": "Fosca",
+    "text": "Il portone resta chiuso. Quadro, Libro, Pentola: porta le tre prove e poi ne riparliamo.",
+    "source": "DOCX §34–38",
+    "proposal": true
+  },
+  "ori": {
+    "speaker": "Ori",
+    "text": "Pane, Nutella, Mortadella, Formaggio, Pesce, Ketchup. In quest’ordine. Niente verdure, nessun’altra salsa. Poi balliamo.",
+    "source": "DOCX §89–97",
+    "proposal": false
+  },
+  "tommaso": {
+    "speaker": "Tommaso",
+    "text": "Un attimo, finisco di mangiare. Per Goat posso mettere una buona parola. Hai visto il cartello del server Minecraft?",
+    "source": "DOCX §61,80",
+    "proposal": true
+  },
+  "goat": {
+    "speaker": "Goat",
+    "text": "Tre mosse: Ascolta, Ribalta la battuta, Urla più forte. Una è falsa. Chi urla perde il filo. Per entrare, parla con Tommaso.",
+    "source": "DOCX §79",
+    "proposal": true
+  },
+  "jb": {
+    "speaker": "JB",
+    "text": "Tutti dicono che sono il capo. Eppure ogni decisione deve passare dal registro di Fosca. Vediamo se sai ascoltare.",
+    "source": "DOCX §37,83",
+    "proposal": true
+  },
+  "creams": {
+    "speaker": "Creams",
+    "text": "Io so dov’è. Ma sapere che io lo so non significa che te lo dica gratis. Un segreto nuovo o un po’ di tranquillità valgono quanto le monete.",
+    "source": "DOCX §74–75",
+    "proposal": true
+  },
+  "pera": {
+    "speaker": "Pera",
+    "text": "Ancora un push-up. Uno snack o due incoraggiamenti e ti presto l’AUX. La radio di Ori funziona anche senza di me.",
+    "source": "DOCX §61,97",
+    "proposal": true
+  },
+  "spirito": {
+    "speaker": "Spirito",
+    "text": "Tre scatole al loro posto e il deposito è tuo. Quello che lasci qui resta tuo, fino all’ultimo oggetto.",
+    "source": "DOCX §234–237",
+    "proposal": true
+  },
+  "baldi": {
+    "speaker": "Baldi",
+    "text": "Cinque domande, tre risposte giuste. Scegli un indizio, un pass del silenzio o tre monete. Se va male si riprova.",
+    "source": "DOCX §61",
+    "proposal": true
+  },
+  "rebecca": {
+    "speaker": "Rebecca",
+    "text": "Hai il programma della serata? Ti lascio subito andare, promesso.",
+    "source": "DOCX §61,244",
+    "proposal": true
+  },
+  "leati": {
+    "speaker": "Leati",
+    "text": "Un quadro. Un libro. Una pentola. Puoi cominciare da dove vuoi. Se ti fermi, una foglia può indicarti la strada.",
+    "source": "DOCX §34,61",
+    "proposal": true
+  },
+  "revelation": {
+    "speaker": "La Verità del KJB",
+    "text": "Il verbale racconta una società potentissima, finita fra snack, rotonde di cartone e pulizie evitate. JB è il portavoce. Fosca controlla il registro dei debiti e l’unica chiave. Il ritratto porta la firma, il libro il verbale e la pentola l’ultima parola. Fosca accetta la Gara di Pulizie della Domenica. Anche se oggi non è domenica.",
+    "source": "DOCX §37–38",
+    "proposal": true
+  },
+  "ending": {
+    "speaker": "Ori",
+    "text": "Il portone si apre. Sei fuori, finalmente. Dal salotto arriva una voce: «Bro, apparecchia». Stavolta puoi scegliere se rientrare.",
+    "source": "DOCX §40",
+    "proposal": true
+  }
+}
