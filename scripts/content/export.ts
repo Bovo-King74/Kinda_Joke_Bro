@@ -95,6 +95,8 @@ if (errors.length) {
   process.exit(1);
 }
 const outputs: Record<string, string> = {};
+for(const [source,target] of [["manifest","audio_manifest"],["rhythm","rhythm_cues"]])
+ outputs[`public/assets/audio/${target}.json`] = fs.readFileSync(`content/audio/${source}.json`,"utf8");
 for (const [id, d] of Object.entries(dialogues))
   outputs[`narrative/scripts/it/${id}.txt`] =
     `${d.speaker}\n${d.proposal ? "[PROPOSTA]" : "[BASE]"} ${d.source}\n\n${d.text}\n`;

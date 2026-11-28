@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "gaming",
+ "category": "avventura escape room",
+ "primary": "Nuova partita",
+ "rounds": 3,
+ "start": "2026-11-28T17:17:27.283Z",
+ "by": "gate.mjs --start"
+}

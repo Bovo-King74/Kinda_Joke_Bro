@@ -1,81 +1,76 @@
-import { has, type State } from "../domain/engine";
-import { elevations } from "../domain/elevation";
+import { has, type State } from '../domain/engine';
 import Phaser from 'phaser';
 import type { Room } from '../domain/content';
-
-/** Art and physics are independent: each authored obstacle supplies a furniture footprint. */
 export interface WorldArt { objects: Phaser.GameObjects.GameObject[]; animated: Phaser.GameObjects.Image[]; occluders: Phaser.GameObjects.Image[] }
 const themes:Record<string,[number,number,number]>={
- bagno1:[0x527a72,0x68988d,0xb8c4ac],bagno2:[0x987d55,0xb69c71,0xead8a5],
- bagno3:[0x2f5553,0x416b64,0x8ba58c],bagno4:[0x536f88,0x67869e,0xb6c3bf],
- magazzino:[0x6e6651,0x857b61,0xa29672],piacere:[0x654335,0x805742,0xc8a871],
- camera1:[0x8a603f,0xa2754c,0xd9be87],camera2:[0x8a603f,0xa2754c,0xd9be87],
+ ingresso:[0x8c6b49,0xccb58b,0x6b775a],cucina:[0xa49a74,0xd6d3ad,0x637e70],
+ bagno1:[0x7c9e91,0xc5d5be,0x587b70],bagno2:[0xb3a17e,0xe0d4ae,0x8e825f],
+ bagno3:[0x587b72,0x9bb5a2,0x3e625b],bagno4:[0x809995,0xc1cebe,0x536d70],
+ magazzino:[0x82745c,0xb4aa8a,0x716349],piacere:[0x745349,0xb49471,0x9a7345],
+ camera1:[0x9a7b58,0xd8c7a1,0x58766b],camera2:[0x92734e,0xcbbb97,0x7e6247],
 };
 export function buildModularWorld(scene:Phaser.Scene,r:Room,s:State):WorldArt {
- const objects:Phaser.GameObjects.GameObject[]=[], animated:Phaser.GameObjects.Image[]=[],occluders:Phaser.GameObjects.Image[]=[];
- const [base,,wall]=themes[r.id]??[0x9b5538,0xb56a43,0xd6aa70];
- const floorTop=r.height*75/360;
- const ground=scene.add.graphics().setDepth(-1000);objects.push(ground);
- const backing=scene.add.rectangle(0,0,r.width,r.height,base).setOrigin(0).setDepth(-1001);objects.push(backing);
- const floorFrame=({bagno1:1,bagno2:2,bagno3:3,bagno4:4,magazzino:5,piacere:6,camera1:7,camera2:7} as Record<string,number>)[r.id]??0;
- const tiles=scene.add.tileSprite(0,floorTop,r.width,r.height-floorTop,'terrain',floorFrame).setOrigin(0).setDepth(-999);
- objects.push(tiles);
- ground.setDepth(-998);
- for(let x=0;x<r.width;x+=16) {
-  ground.fillStyle(0x31506a,.7).fillRect(x,r.height*.81,14,5);
-  ground.fillStyle(0xe2bf76,.8).fillRect(x+5,r.height*.81+1,4,3);
+ const objects:Phaser.GameObjects.GameObject[]=[],animated:Phaser.GameObjects.Image[]=[],occluders:Phaser.GameObjects.Image[]=[];
+ const [floor,wall,accent]=themes[r.id]??[0x958366,0xc7b897,0x6c795f];
+ const top=r.height*75/360;
+ const g=scene.add.graphics().setDepth(-1000);objects.push(g);
+ g.fillStyle(floor).fillRect(0,0,r.width,r.height);
+ // Quiet material grain, rather than a competing diamond pattern.
+ if(r.id.startsWith('bagno')||r.id==='cucina'){
+  g.lineStyle(1,0x354f45,.12);
+  for(let x=0;x<r.width;x+=64)g.lineBetween(x,top,x,r.height);
+  for(let y=top;y<r.height;y+=64)g.lineBetween(0,y,r.width,y);
+ }else{
+  for(let y=top;y<r.height;y+=32){g.fillStyle(0xe6c998,.05).fillRect(0,y,r.width,1);for(let x=(y%64?0:64);x<r.width;x+=128)g.fillRect(x,y,1,32);}
  }
- if(r.id==='scale') for(const e of elevations) {
-  const x=e.x*r.width/640,y=e.y*r.height/360,w=e.width*r.width/640,h=e.height*r.height/360;
-  for(let i=0;i<8;i++) {ground.fillStyle(i%2?0xc9b99a:0x9b8c75).fillRect(x+i*5,y+i*5,w-i*10,h-i*10);}
+ g.fillStyle(wall).fillRect(0,0,r.width,top);
+ g.fillStyle(accent).fillRect(0,top-32,r.width,24);
+ g.fillStyle(0x4a4233).fillRect(0,top-8,r.width,8);
+ g.fillStyle(0xe6d2a3).fillRect(0,top-10,r.width,2);
+ // Visible side walls and bottom sill lie outside the walkable footprint.
+ g.fillStyle(0x4a4233).fillRect(0,top,12,r.height-top).fillRect(r.width-12,top,12,r.height-top).fillRect(0,r.height-12,r.width,12);
+ g.fillStyle(wall).fillRect(0,top,7,r.height-top).fillRect(r.width-7,top,7,r.height-top);
+ for(let x=90;x<r.width-90;x+=260){
+  g.fillStyle(0x635841).fillRect(x,top-106,70,78);g.fillStyle(0xa7c3b4).fillRect(x+5,top-101,60,66);
+  g.fillStyle(0xe7d9b1).fillRect(x+32,top-101,4,66).fillRect(x+5,top-70,60,4);
  }
- const walls=scene.add.graphics().setDepth(-900);objects.push(walls);
- walls.fillStyle(wall).fillRect(0,0,r.width,floorTop-6);
- for(let x=0;x<r.width;x+=6) for(let y=0;y<floorTop-10;y+=6)
-  if((x*17+y*13)%19<5) walls.fillStyle(0x57371e,.12).fillRect(x,y,2,3);
- walls.fillStyle(0x523627).fillRect(0,floorTop-10,r.width,10);
- walls.fillStyle(0xd49a56).fillRect(0,floorTop-11,r.width,2);
- walls.fillStyle(0x2f241e).fillRect(0,0,r.width,16);
- for(let x=20;x<r.width;x+=180){walls.fillStyle(0x4f3020).fillRect(x,0,15,floorTop-8);walls.fillStyle(0x95623c).fillRect(x+2,0,3,floorTop-8);}
- const prop=(key:string,x:number,y:number,w=64,h=64,depth=y)=>{
-  const p=scene.add.image(Math.round(x),Math.round(y),'world-props',key).setOrigin(.5,1).setDisplaySize(w,h).setDepth(depth);
-  objects.push(p);return p;
+ const prop=(key:string,x:number,y:number,w:number,h:number,depth=y)=>{
+  const p=scene.add.image(Math.round(x),Math.round(y),'scenic-'+key).setOrigin(.5,1).setDisplaySize(w,h).setDepth(depth);objects.push(p);return p;
  };
- for(let x=110;x<r.width;x+=360){
-  const win=prop('window',x,floorTop-12,74,90,-850);animated.push(win);if(r.id==='bagno1' && has(s,'exp-done-aria'))win.setTint(0xd2f6e4).setScale(win.scaleX*1.12,win.scaleY);
-  prop('lamp',x+130,floorTop+3,34,58,-840);
-  const glow=scene.add.ellipse(x+130,floorTop-28,90,90,0xffdc7e,.08).setDepth(-830);objects.push(glow);
+ // Rugs organize a social or resting zone, never every furniture footprint.
+ if(['ingresso','salotto','piacere','camera1','camera2'].includes(r.id)){
+  const rug=scene.add.graphics().setDepth(-990);objects.push(rug);
+  const x=r.width*.28,y=r.height*.48,w=r.width*.4,h=r.height*.24;
+  rug.fillStyle(accent,.55).fillRect(x,y,w,h);rug.lineStyle(3,0xd0b681,.55).strokeRect(x+8,y+8,w-16,h-16);
  }
- // One authored object per footprint: never tile a huge legacy collider with furniture.
- for(const [i,[a,b,w,h]] of r.obstacles.entries()) {
-  const x=a*r.width/640,y=b*r.height/360,ww=w*r.width/640,hh=h*r.height/360;
-  const k=r.furnitureKinds?.[i] ?? 'table';
-  const shadow=scene.add.ellipse(x+ww/2,y+hh,ww+8,18,0x211a16,.28).setDepth(y-2);objects.push(shadow);
-  const base=scene.add.graphics().setDepth(y-1);objects.push(base);
-  // Footprint is the visible base; transparent upper art can occlude the actor.
-  base.fillStyle(k==='shower'?0x819d93:0x64442c).fillRoundedRect(x,y,ww,hh,3);
-  base.lineStyle(1,0xc49a61,.65).strokeRoundedRect(x,y,ww,hh,3);
-  if(k==='sofa'||k==='table'||k==='bed') prop('rug',x+ww/2,y+hh+15,ww+38,hh+36,-800);
-  const artH=k==='bed'?84:k==='stairs'?110:k==='ficus'?64:66;
-  const p=prop(k,x+ww/2,y+hh,Math.max(k==='ficus'?45:54,ww+12),artH,y+hh);
-  occluders.push(p);
-  if(k==='stove'||k==='ficus')animated.push(p);
+ for(const [i,[a,b,w,h]] of r.obstacles.entries()){
+  const x=a*r.width/640,y=b*r.height/360,ww=w*r.width/640,hh=h*r.height/360,k=r.furnitureKinds?.[i]??'table';
+  const shadow=scene.add.ellipse(x+ww/2+4,y+hh,ww,12,0x29291e,.2).setDepth(y-1);objects.push(shadow);
+  const height=k==='bed'?Math.max(hh+24,85):k==='stairs'?hh+30:k==='shelf'?76:k==='shower'?100:58;
+  const art=prop(k,x+ww/2,y+hh,ww+8,height,y+hh);occluders.push(art);
  }
- for(const d of r.doors){const x=d.x*r.width/640,y=d.y*r.height/360;prop('rug',x,y+12,58,28,-800);prop('door',x,y-3,55,68,y-1);}
- // Rugs mark destination islands without adding invisible walls.
- for(const p of r.points.filter(p=>p.kind==='npc')){
-  const x=p.x*r.width/640,y=p.y*r.height/360;
-  prop('rug',x,y+10,94,48,-800);
-  if(p.ref==='leati'){const plant=prop('ficus',x,y,66,78,y);animated.push(plant);occluders.push(plant);}
+ for(const d of r.doors){
+  const x=d.x*r.width/640,y=d.y*r.height/360;
+  const side=d.x<=24||d.x>=616;
+  const frame=scene.add.graphics().setDepth(y-3);objects.push(frame);
+  frame.fillStyle(0x3c3429).fillRect(x-32,y-65,64,68);
+  frame.fillStyle(0xb59564).fillRect(x-28,y-61,56,58);
+  frame.fillStyle(0x574d39).fillRect(x-22,y-55,44,52);
+  frame.fillStyle(0xe3be76).fillRect(x+12,y-28,4,4);
+  frame.fillStyle(0xc9b487).fillRect(x-32,y,64,5);
+  // A side doorway has its own return wall; the opening meets the perimeter.
+  if(side){frame.fillStyle(wall).fillRect(d.x<320?0:x+30,y-70,d.x<320?Math.max(1,x-30):r.width-x-30,76);}
  }
- for (const p of r.points.filter(p => p.kind === 'vent')) {
-   const fan=prop('fan',p.x*r.width/640,p.y*r.height/360-4,36,36,p.y*r.height/360);
-   fan.setData('fan',true);animated.push(fan);
+ if(r.id==='ingresso'){
+  const x=320*r.width/640,y=105*r.height/360;
+  const gate=scene.add.graphics().setDepth(y-2);objects.push(gate);
+  gate.fillStyle(0x483d2d).fillRect(x-72,y-118,144,120);gate.fillStyle(0x765237).fillRect(x-64,y-110,128,108);
+  gate.lineStyle(3,0xbb9860).strokeRect(x-58,y-104,116,96).lineBetween(x,y-104,x,y);
+  for(let i=0;i<3;i++){gate.fillStyle(s.relics.length>i?0xe7c879:0x2f352e).fillCircle(x-36+i*36,y-60,10);}
  }
- if(r.id==='salotto' && has(s,'exp-done-tovaglia')) prop('rug',r.width*.5,r.height*.72,150,60,-800).setTint(0xc5eac3);
- if(r.id==='camera2' && has(s,'exp-done-antenna')) prop('lamp',r.width*.5,r.height*.68,28,45,-800).setTint(0x9fe4f5);
- if(has(s,'exp-done-museo') && r.id==='salotto')prop('shelf',r.width*.6,r.height*.7,38,44,-800).setTint(0xe6c272);
- // Decorative plants occupy the wall strip, never a walking cell.
- for(let x=42;x<r.width;x+=250){const p=prop('ficus',x,floorTop-1,48,62,floorTop-1);animated.push(p);}
+ for(const p of r.points.filter(p=>p.ref==='leati'))prop('ficus',p.x*r.width/640,p.y*r.height/360,52,72);
+ for(const p of r.points.filter(p=>p.kind==='vent')){const fan=prop('fan',p.x*r.width/640,p.y*r.height/360-8,30,30);fan.setData('fan',true);animated.push(fan);}
+ if(r.id==='salotto'&&has(s,'exp-done-tovaglia'))prop('table',r.width*.5,r.height*.72,90,55).setTint(0xc5eac3);
+ if(r.id==='camera2'&&has(s,'exp-done-antenna'))prop('radio',r.width*.5,r.height*.68,32,32).setTint(0xc5eac3);
  return {objects,animated,occluders};
 }

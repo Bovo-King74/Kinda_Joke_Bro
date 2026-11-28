@@ -237,7 +237,7 @@ describe("orari, sicurezza e movimento", () => {
   });
 });
 describe("asset consegnati", () => {
-  it("12 atlanti, 64 pose e durate individuali per ogni personaggio", () => {
+  it("15 atlanti, 64 pose e durate individuali per ogni personaggio", () => {
     const root = "public/assets/characters";
     for (const dir of fs.readdirSync(root)) {
       const json = JSON.parse(
@@ -254,7 +254,7 @@ describe("asset consegnati", () => {
         expect(a.durations_ms.every((d) => d > 0)).toBe(true);
       }
     }
-    expect(fs.readdirSync(root)).toHaveLength(12);
+    expect(fs.readdirSync(root)).toHaveLength(15);
   });
   it("loop e cue ritmo hanno i file runtime", () => {
     expect(

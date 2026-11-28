@@ -8,256 +8,34 @@
     "description": "Il portone è chiuso. Un ficus, tre simboli e una cosa velocissima da sbrigare.",
     "obstacles": [
       [
-        74.333,
-        123.5,
-        23.333,
-        11.0
+        130,
+        100,
+        65,
+        20
       ],
       [
-        527.0,
-        250.0,
-        26.0,
-        15.0
+        140,
+        228,
+        45,
+        20
       ],
       [
-        189.0,
-        122.5,
-        22.0,
-        14.0
+        198,
+        146,
+        18,
+        16
       ],
       [
-        242.333,
-        124.0,
-        22.0,
-        11.0
+        300,
+        82,
+        40,
+        10
       ],
       [
-        352.667,
-        122.5,
-        14.667,
-        14.0
-      ],
-      [
-        408.667,
-        124.5,
-        9.333,
-        10.0
-      ],
-      [
-        509.667,
-        122.5,
-        20.667,
-        14.0
-      ],
-      [
-        562.333,
-        122.5,
-        22.0,
-        14.0
-      ],
-      [
-        82.333,
-        184.0,
-        22.0,
-        11.0
-      ],
-      [
-        246.0,
-        182.5,
-        14.667,
-        14.0
-      ],
-      [
-        302.0,
-        184.5,
-        9.333,
-        10.0
-      ],
-      [
-        403.0,
-        182.5,
-        20.667,
-        14.0
-      ],
-      [
-        455.667,
-        182.5,
-        22.0,
-        14.0
-      ],
-      [
-        562.333,
-        184.0,
-        22.0,
-        11.0
-      ],
-      [
-        32.667,
-        242.5,
-        14.667,
-        14.0
-      ],
-      [
-        88.667,
-        244.5,
-        9.333,
-        10.0
-      ],
-      [
-        189.667,
-        242.5,
-        20.667,
-        14.0
-      ],
-      [
-        242.333,
-        242.5,
-        22.0,
-        14.0
-      ],
-      [
-        349.0,
-        244.0,
-        22.0,
-        11.0
-      ],
-      [
-        14.0,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        67.667,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        129.0,
-        97.5,
-        18.0,
-        15.0
-      ],
-      [
-        230.667,
-        98.5,
-        13.333,
-        13.0
-      ],
-      [
-        272.333,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        387.333,
-        97.5,
-        18.0,
-        15.0
-      ],
-      [
-        424.333,
-        98.0,
-        23.333,
-        14.0
-      ],
-      [
-        530.667,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        584.333,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        19.0,
-        157.0,
-        23.333,
-        14.0
-      ],
-      [
-        63.667,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        277.333,
-        157.0,
-        23.333,
-        14.0
-      ],
-      [
-        322.0,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        383.667,
-        159.0,
-        9.333,
-        10.0
-      ],
-      [
-        580.333,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        73.333,
-        215.5,
-        18.0,
-        15.0
-      ],
-      [
-        110.333,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        236.667,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        270.333,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        368.667,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        433.333,
-        216.5,
-        13.333,
-        13.0
-      ],
-      [
-        495.0,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        528.667,
-        217.5,
-        21.333,
-        11.0
+        500,
+        110,
+        70,
+        20
       ]
     ],
     "points": [
@@ -283,7 +61,11 @@
         "kind": "clue",
         "x": 466,
         "y": 156,
-        "ref": "poster"
+        "ref": "poster",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "torcia",
@@ -291,7 +73,11 @@
         "kind": "key",
         "x": 540,
         "y": 163,
-        "ref": "torcia"
+        "ref": "torcia",
+        "visual": {
+          "asset": "torch",
+          "support": "shelf"
+        }
       },
       {
         "id": "monete-ingresso",
@@ -299,7 +85,11 @@
         "kind": "coins",
         "x": 145,
         "y": 165,
-        "ref": 2
+        "ref": 2,
+        "visual": {
+          "asset": "drawers",
+          "support": "shelf"
+        }
       },
       {
         "id": "serratura",
@@ -307,7 +97,11 @@
         "kind": "lock",
         "x": 320,
         "y": 105,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "lock",
+          "support": "none"
+        }
       },
       {
         "id": "panca",
@@ -315,7 +109,11 @@
         "kind": "wait",
         "x": 160,
         "y": 260,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "sofa",
+          "support": "none"
+        }
       },
       {
         "id": "segreto-ingresso",
@@ -323,7 +121,11 @@
         "kind": "secret",
         "x": 440,
         "y": 280,
-        "ref": "registro"
+        "ref": "registro",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "egg-vaso-in-ferie",
@@ -331,7 +133,11 @@
         "kind": "easter-egg",
         "x": 180,
         "y": 205,
-        "ref": "vaso-in-ferie"
+        "ref": "vaso-in-ferie",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "fuori-programma",
@@ -339,32 +145,36 @@
         "label": "Esamina i fuori programma",
         "ref": "ingresso",
         "x": 320,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
       {
         "to": "scale",
         "x": 180,
-        "y": 190
+        "y": 86
       },
       {
         "to": "salotto",
-        "x": 32,
+        "x": 24,
         "y": 205
       },
       {
         "to": "cucina",
-        "x": 605,
+        "x": 616,
         "y": 205
       },
       {
         "to": "corridoio",
         "x": 470,
-        "y": 90
+        "y": 86
       }
     ],
-    "furnitureStart": 2,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         36,
@@ -380,47 +190,10 @@
       ]
     ],
     "furnitureKinds": [
-      "shelf",
-      "sofa",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "ficus",
-      "shelf",
-      "table",
-      "crate",
-      "ficus",
-      "table",
+      "stairs",
       "sofa",
       "ficus",
-      "shelf",
-      "sofa",
-      "crate",
-      "sofa",
-      "crate",
-      "ficus",
-      "crate",
-      "table",
-      "sofa",
-      "ficus",
-      "shelf",
-      "sofa",
-      "crate",
-      "ficus",
+      "counter",
       "shelf"
     ]
   },
@@ -433,256 +206,22 @@
     "description": "Il rettangolo di polvere ha la forma esatta di una cornice.",
     "obstacles": [
       [
-        308.333,
-        106.25,
-        33.333,
-        42.5
+        300,
+        96,
+        48,
+        65
       ],
       [
-        103.333,
-        107.0,
-        23.333,
-        11.0
+        410,
+        175,
+        60,
+        20
       ],
       [
-        497.167,
-        109.5,
-        20.667,
-        17.0
-      ],
-      [
-        29.0,
-        124.0,
-        22.0,
-        11.0
-      ],
-      [
-        192.667,
-        122.5,
-        14.667,
-        14.0
-      ],
-      [
-        88.667,
-        184.5,
-        9.333,
-        10.0
-      ],
-      [
-        136.333,
-        182.5,
-        20.667,
-        14.0
-      ],
-      [
-        509.0,
-        182.5,
-        22.0,
-        14.0
-      ],
-      [
-        562.333,
-        184.0,
-        22.0,
-        11.0
-      ],
-      [
-        86.0,
-        242.5,
-        14.667,
-        14.0
-      ],
-      [
-        142.0,
-        244.5,
-        9.333,
-        10.0
-      ],
-      [
-        189.667,
-        242.5,
-        20.667,
-        14.0
-      ],
-      [
-        242.333,
-        242.5,
-        22.0,
-        14.0
-      ],
-      [
-        349.0,
-        244.0,
-        22.0,
-        11.0
-      ],
-      [
-        406.0,
-        242.5,
-        14.667,
-        14.0
-      ],
-      [
-        515.333,
-        244.5,
-        9.333,
-        10.0
-      ],
-      [
-        563.0,
-        242.5,
-        20.667,
-        14.0
-      ],
-      [
-        14.0,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        67.667,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        230.667,
-        98.5,
-        13.333,
-        13.0
-      ],
-      [
-        272.333,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        387.333,
-        97.5,
-        18.0,
-        15.0
-      ],
-      [
-        424.333,
-        98.0,
-        23.333,
-        14.0
-      ],
-      [
-        530.667,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        584.333,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        19.0,
-        157.0,
-        23.333,
-        14.0
-      ],
-      [
-        63.667,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        125.333,
-        159.0,
-        9.333,
-        10.0
-      ],
-      [
-        383.667,
-        159.0,
-        9.333,
-        10.0
-      ],
-      [
-        437.333,
-        158.5,
-        21.333,
-        11.0
-      ],
-      [
-        478.667,
-        156.5,
-        18.0,
-        15.0
-      ],
-      [
-        580.333,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        73.333,
-        215.5,
-        18.0,
-        15.0
-      ],
-      [
-        110.333,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        175.0,
-        216.5,
-        13.333,
-        13.0
-      ],
-      [
-        236.667,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        270.333,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        331.667,
-        215.5,
-        18.0,
-        15.0
-      ],
-      [
-        368.667,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        495.0,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        528.667,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        590.0,
-        215.5,
-        18.0,
-        15.0
+        140,
+        110,
+        42,
+        16
       ]
     ],
     "points": [
@@ -692,7 +231,11 @@
         "kind": "clue",
         "x": 230,
         "y": 185,
-        "ref": "chiodo"
+        "ref": "chiodo",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "panca-scale",
@@ -700,7 +243,11 @@
         "kind": "wait",
         "x": 442,
         "y": 205,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "sofa",
+          "support": "none"
+        }
       },
       {
         "id": "riserva",
@@ -708,7 +255,11 @@
         "kind": "key",
         "x": 174,
         "y": 162,
-        "ref": "torcia"
+        "ref": "torcia",
+        "visual": {
+          "asset": "torch",
+          "support": "shelf"
+        }
       },
       {
         "id": "segreto-scale",
@@ -716,7 +267,11 @@
         "kind": "secret",
         "x": 466,
         "y": 270,
-        "ref": "letto"
+        "ref": "letto",
+        "visual": {
+          "asset": "bed",
+          "support": "none"
+        }
       },
       {
         "id": "fuori-programma",
@@ -724,22 +279,26 @@
         "label": "Esamina i fuori programma",
         "ref": "scale",
         "x": 320,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
       {
         "to": "ingresso",
         "x": 320,
-        "y": 322
+        "y": 326
       },
       {
         "to": "notte",
-        "x": 40,
+        "x": 24,
         "y": 220
       }
     ],
-    "furnitureStart": 3,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         250,
@@ -762,47 +321,8 @@
     ],
     "furnitureKinds": [
       "stairs",
-      "shelf",
-      "table",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
       "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "ficus",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "ficus",
-      "shelf",
-      "sofa",
-      "crate",
-      "ficus",
-      "ficus",
-      "shelf",
-      "table",
-      "crate",
-      "table",
-      "sofa",
-      "crate",
-      "ficus",
-      "shelf",
-      "table",
-      "sofa",
-      "ficus",
-      "shelf",
-      "table"
+      "shelf"
     ]
   },
   "salotto": {
@@ -814,172 +334,28 @@
     "description": "Divano rosso a ovest, tavolata a est. Tommaso sta finendo di mangiare.",
     "obstacles": [
       [
-        57.0,
-        203.5,
-        26.0,
-        15.0
+        76,
+        190,
+        80,
+        24
       ],
       [
-        170.667,
-        216.5,
-        20.667,
-        17.0
+        190,
+        200,
+        50,
+        24
       ],
       [
-        470.333,
-        226.5,
-        23.333,
-        11.0
+        260,
+        190,
+        80,
+        24
       ],
       [
-        242.0,
-        115.0,
-        26.0,
-        15.0
-      ],
-      [
-        406.0,
-        122.5,
-        14.667,
-        14.0
-      ],
-      [
-        462.0,
-        124.5,
-        9.333,
-        10.0
-      ],
-      [
-        509.667,
-        122.5,
-        20.667,
-        14.0
-      ],
-      [
-        242.333,
-        182.5,
-        22.0,
-        14.0
-      ],
-      [
-        349.0,
-        184.0,
-        22.0,
-        11.0
-      ],
-      [
-        299.333,
-        242.5,
-        14.667,
-        14.0
-      ],
-      [
-        14.0,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        67.667,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        129.0,
-        97.5,
-        18.0,
-        15.0
-      ],
-      [
-        166.0,
-        98.0,
-        23.333,
-        14.0
-      ],
-      [
-        326.0,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        530.667,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        584.333,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        19.0,
-        157.0,
-        23.333,
-        14.0
-      ],
-      [
-        63.667,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        437.333,
-        158.5,
-        21.333,
-        11.0
-      ],
-      [
-        478.667,
-        156.5,
-        18.0,
-        15.0
-      ],
-      [
-        12.0,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        110.333,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        236.667,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        270.333,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        331.667,
-        215.5,
-        18.0,
-        15.0
-      ],
-      [
-        368.667,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        433.333,
-        216.5,
-        13.333,
-        13.0
+        480,
+        95,
+        80,
+        20
       ]
     ],
     "points": [
@@ -1005,7 +381,11 @@
         "kind": "clue",
         "x": 170,
         "y": 140,
-        "ref": "minecraft"
+        "ref": "minecraft",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "pane-sala",
@@ -1013,7 +393,11 @@
         "kind": "item",
         "x": 408,
         "y": 190,
-        "ref": "pane"
+        "ref": "pane",
+        "visual": {
+          "asset": "bread",
+          "support": "shelf"
+        }
       },
       {
         "id": "ketchup-sala",
@@ -1021,7 +405,11 @@
         "kind": "item",
         "x": 554,
         "y": 230,
-        "ref": "ketchup"
+        "ref": "ketchup",
+        "visual": {
+          "asset": "bottle",
+          "support": "shelf"
+        }
       },
       {
         "id": "pasta",
@@ -1029,7 +417,11 @@
         "kind": "item",
         "x": 408,
         "y": 270,
-        "ref": "pasta"
+        "ref": "pasta",
+        "visual": {
+          "asset": "pasta",
+          "support": "shelf"
+        }
       },
       {
         "id": "programma",
@@ -1037,7 +429,11 @@
         "kind": "key",
         "x": 347,
         "y": 140,
-        "ref": "programma"
+        "ref": "programma",
+        "visual": {
+          "asset": "drawers",
+          "support": "shelf"
+        }
       },
       {
         "id": "murale",
@@ -1045,7 +441,11 @@
         "kind": "secret",
         "x": 310,
         "y": 170,
-        "ref": "murale"
+        "ref": "murale",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "polaroid",
@@ -1053,7 +453,11 @@
         "kind": "key",
         "x": 230,
         "y": 270,
-        "ref": "polaroid"
+        "ref": "polaroid",
+        "visual": {
+          "asset": "drawers",
+          "support": "shelf"
+        }
       },
       {
         "id": "biscotto",
@@ -1061,7 +465,11 @@
         "kind": "item",
         "x": 350,
         "y": 265,
-        "ref": "biscotto"
+        "ref": "biscotto",
+        "visual": {
+          "asset": "jar",
+          "support": "shelf"
+        }
       },
       {
         "id": "segreto-pc",
@@ -1069,7 +477,11 @@
         "kind": "clue",
         "x": 570,
         "y": 185,
-        "ref": "pc"
+        "ref": "pc",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "cola",
@@ -1077,7 +489,11 @@
         "kind": "item",
         "x": 360,
         "y": 270,
-        "ref": "cola"
+        "ref": "cola",
+        "visual": {
+          "asset": "jar",
+          "support": "shelf"
+        }
       },
       {
         "id": "egg-aggiornamento-eterno",
@@ -1085,7 +501,11 @@
         "kind": "easter-egg",
         "x": 570,
         "y": 200,
-        "ref": "aggiornamento-eterno"
+        "ref": "aggiornamento-eterno",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "fuori-programma",
@@ -1093,22 +513,26 @@
         "label": "Esamina i fuori programma",
         "ref": "salotto",
         "x": 320,
-        "y": 290
+        "y": 290,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
       {
         "to": "ingresso",
         "x": 600,
-        "y": 320
+        "y": 326
       },
       {
         "to": "cucina",
-        "x": 602,
+        "x": 616,
         "y": 245
       }
     ],
-    "furnitureStart": 4,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         40,
@@ -1138,32 +562,8 @@
     "furnitureKinds": [
       "sofa",
       "table",
-      "shelf",
       "sofa",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "shelf",
-      "table",
-      "sofa",
-      "shelf",
-      "ficus",
-      "shelf",
-      "sofa",
-      "crate",
-      "shelf",
-      "table",
-      "shelf",
-      "sofa",
-      "ficus",
-      "shelf",
-      "table",
-      "sofa",
-      "crate"
+      "shelf"
     ]
   },
   "cucina": {
@@ -1175,46 +575,46 @@
     "description": "Pane, Nutella, Mortadella. Poi Formaggio, Pesce e Ketchup. Ori non ammette verdure.",
     "obstacles": [
       [
-        289.0,
-        111.667,
-        52.0,
-        18.667
+        80,
+        130,
+        110,
+        20
       ],
       [
-        459.833,
-        180.167,
-        33.333,
-        18.667
+        190,
+        130,
+        135,
+        20
       ],
       [
-        219.333,
-        252.667,
-        41.333,
-        22.667
+        325,
+        130,
+        40,
+        20
       ],
       [
-        28.0,
-        108.0,
-        18.667,
-        13.333
+        365,
+        130,
+        85,
+        20
       ],
       [
-        135.333,
-        107.333,
-        42.667,
-        14.667
+        450,
+        130,
+        45,
+        20
       ],
       [
-        461.333,
-        106.0,
-        26.667,
-        17.333
+        495,
+        130,
+        95,
+        20
       ],
       [
-        544.667,
-        108.0,
-        18.667,
-        13.333
+        430,
+        270,
+        110,
+        20
       ]
     ],
     "points": [
@@ -1223,32 +623,59 @@
         "label": "Parla con Ori",
         "kind": "npc",
         "x": 345,
-        "y": 192,
+        "y": 208,
         "ref": "ori"
       },
       {
         "id": "pane",
         "label": "Raccogli il pane",
         "kind": "item",
-        "x": 390,
-        "y": 226,
-        "ref": "pane"
+        "x": 395,
+        "y": 170,
+        "ref": "pane",
+        "visual": {
+          "asset": "bread",
+          "support": "worktop",
+          "furniture": 3,
+          "offset": [
+            30,
+            40
+          ]
+        }
       },
       {
         "id": "mortadella",
         "label": "Prendi la mortadella",
         "kind": "item",
-        "x": 581,
-        "y": 185,
-        "ref": "mortadella"
+        "x": 540,
+        "y": 170,
+        "ref": "mortadella",
+        "visual": {
+          "asset": "meat",
+          "support": "worktop",
+          "furniture": 5,
+          "offset": [
+            45,
+            40
+          ]
+        }
       },
       {
         "id": "ketchup",
         "label": "Prendi il ketchup",
         "kind": "item",
-        "x": 102,
-        "y": 184,
-        "ref": "ketchup"
+        "x": 110,
+        "y": 170,
+        "ref": "ketchup",
+        "visual": {
+          "asset": "bottle",
+          "support": "worktop",
+          "furniture": 0,
+          "offset": [
+            30,
+            40
+          ]
+        }
       },
       {
         "id": "banco",
@@ -1256,7 +683,11 @@
         "kind": "craft",
         "x": 478,
         "y": 235,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "counter",
+          "support": "none"
+        }
       },
       {
         "id": "cassetti",
@@ -1264,39 +695,79 @@
         "kind": "storage",
         "x": 555,
         "y": 245,
-        "ref": "kitchen"
+        "ref": "kitchen",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "radio",
         "label": "Accendi la radio",
         "kind": "dance",
-        "x": 230,
-        "y": 190,
-        "ref": ""
+        "x": 210,
+        "y": 170,
+        "ref": "",
+        "visual": {
+          "asset": "radio",
+          "support": "worktop",
+          "furniture": 1,
+          "offset": [
+            20,
+            40
+          ]
+        }
       },
       {
         "id": "pentola",
         "label": "Esamina la Pentola",
         "kind": "relic",
-        "x": 303,
-        "y": 183,
-        "ref": "pot"
+        "x": 470,
+        "y": 170,
+        "ref": "pot",
+        "visual": {
+          "asset": "pot",
+          "support": "worktop",
+          "furniture": 4,
+          "offset": [
+            20,
+            40
+          ]
+        }
       },
       {
         "id": "piatti",
         "label": "Lava i piatti",
         "kind": "dishes",
-        "x": 390,
-        "y": 185,
-        "ref": ""
+        "x": 350,
+        "y": 170,
+        "ref": "",
+        "visual": {
+          "asset": "plates",
+          "support": "worktop",
+          "furniture": 2,
+          "offset": [
+            25,
+            40
+          ]
+        }
       },
       {
         "id": "verdure",
         "label": "Esamina le verdure",
         "kind": "clue",
-        "x": 560,
-        "y": 225,
-        "ref": "verdure"
+        "x": 580,
+        "y": 170,
+        "ref": "verdure",
+        "visual": {
+          "asset": "vegetables",
+          "support": "worktop",
+          "furniture": 5,
+          "offset": [
+            85,
+            40
+          ]
+        }
       },
       {
         "id": "egg-tesoro-del-lavello",
@@ -1304,7 +775,16 @@
         "kind": "easter-egg",
         "x": 370,
         "y": 220,
-        "ref": "tesoro-del-lavello"
+        "ref": "tesoro-del-lavello",
+        "visual": {
+          "asset": "sink",
+          "support": "worktop",
+          "furniture": 3,
+          "offset": [
+            5,
+            90
+          ]
+        }
       },
       {
         "id": "fuori-programma",
@@ -1312,22 +792,31 @@
         "label": "Esamina i fuori programma",
         "ref": "cucina",
         "x": 400,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "worktop",
+          "furniture": 3,
+          "offset": [
+            35,
+            130
+          ]
+        }
       }
     ],
     "doors": [
       {
         "to": "ingresso",
         "x": 595,
-        "y": 317
+        "y": 326
       },
       {
         "to": "salotto",
         "x": 50,
-        "y": 310
+        "y": 326
       }
     ],
-    "furnitureStart": 3,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         30,
@@ -1350,12 +839,12 @@
     ],
     "furnitureKinds": [
       "counter",
+      "counter",
+      "counter",
+      "sink",
       "stove",
-      "table",
-      "ficus",
-      "shelf",
-      "crate",
-      "ficus"
+      "counter",
+      "table"
     ]
   },
   "corridoio": {
@@ -1367,286 +856,16 @@
     "description": "Tre porte a est. Goat presidia soltanto la sala in fondo.",
     "obstacles": [
       [
-        111.333,
-        194.0,
-        23.333,
-        11.0
+        160,
+        100,
+        55,
+        20
       ],
       [
-        229.5,
-        112.5,
-        26.0,
-        15.0
-      ],
-      [
-        29.0,
-        122.5,
-        22.0,
-        14.0
-      ],
-      [
-        82.333,
-        124.0,
-        22.0,
-        11.0
-      ],
-      [
-        139.333,
-        122.5,
-        14.667,
-        14.0
-      ],
-      [
-        302.0,
-        124.5,
-        9.333,
-        10.0
-      ],
-      [
-        403.0,
-        122.5,
-        20.667,
-        14.0
-      ],
-      [
-        455.667,
-        122.5,
-        22.0,
-        14.0
-      ],
-      [
-        509.0,
-        124.0,
-        22.0,
-        11.0
-      ],
-      [
-        32.667,
-        182.5,
-        14.667,
-        14.0
-      ],
-      [
-        195.333,
-        184.5,
-        9.333,
-        10.0
-      ],
-      [
-        243.0,
-        182.5,
-        20.667,
-        14.0
-      ],
-      [
-        295.667,
-        182.5,
-        22.0,
-        14.0
-      ],
-      [
-        349.0,
-        184.0,
-        22.0,
-        11.0
-      ],
-      [
-        459.333,
-        182.5,
-        14.667,
-        14.0
-      ],
-      [
-        515.333,
-        184.5,
-        9.333,
-        10.0
-      ],
-      [
-        29.667,
-        242.5,
-        20.667,
-        14.0
-      ],
-      [
-        189.0,
-        242.5,
-        22.0,
-        14.0
-      ],
-      [
-        242.333,
-        244.0,
-        22.0,
-        11.0
-      ],
-      [
-        352.667,
-        242.5,
-        14.667,
-        14.0
-      ],
-      [
-        408.667,
-        244.5,
-        9.333,
-        10.0
-      ],
-      [
-        456.333,
-        242.5,
-        20.667,
-        14.0
-      ],
-      [
-        509.0,
-        242.5,
-        22.0,
-        14.0
-      ],
-      [
-        562.333,
-        244.0,
-        22.0,
-        11.0
-      ],
-      [
-        14.0,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        67.667,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        272.333,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        489.0,
-        98.5,
-        13.333,
-        13.0
-      ],
-      [
-        530.667,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        63.667,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        125.333,
-        159.0,
-        9.333,
-        10.0
-      ],
-      [
-        179.0,
-        158.5,
-        21.333,
-        11.0
-      ],
-      [
-        322.0,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        437.333,
-        158.5,
-        21.333,
-        11.0
-      ],
-      [
-        535.667,
-        157.0,
-        23.333,
-        14.0
-      ],
-      [
-        580.333,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        12.0,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        73.333,
-        215.5,
-        18.0,
-        15.0
-      ],
-      [
-        175.0,
-        216.5,
-        13.333,
-        13.0
-      ],
-      [
-        236.667,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        270.333,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        331.667,
-        215.5,
-        18.0,
-        15.0
-      ],
-      [
-        368.667,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        433.333,
-        216.5,
-        13.333,
-        13.0
-      ],
-      [
-        495.0,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        528.667,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        590.0,
-        215.5,
-        18.0,
-        15.0
+        90,
+        260,
+        45,
+        18
       ]
     ],
     "points": [
@@ -1664,7 +883,11 @@
         "kind": "clue",
         "x": 380,
         "y": 150,
-        "ref": "mosse"
+        "ref": "mosse",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "campanello",
@@ -1672,7 +895,11 @@
         "kind": "call",
         "x": 405,
         "y": 165,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "bread",
+          "support": "none"
+        }
       },
       {
         "id": "trofeo",
@@ -1680,7 +907,11 @@
         "kind": "secret",
         "x": 185,
         "y": 132,
-        "ref": "trofeo"
+        "ref": "trofeo",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "fuori-programma",
@@ -1688,37 +919,41 @@
         "label": "Esamina i fuori programma",
         "ref": "corridoio",
         "x": 320,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
       {
         "to": "ingresso",
         "x": 322,
-        "y": 330
+        "y": 326
       },
       {
         "to": "bagno3",
-        "x": 574,
+        "x": 616,
         "y": 282
       },
       {
         "to": "bagno4",
-        "x": 574,
+        "x": 616,
         "y": 202
       },
       {
         "to": "magazzino",
         "x": 574,
-        "y": 122
+        "y": 86
       },
       {
         "to": "piacere",
         "x": 320,
-        "y": 78
+        "y": 86
       }
     ],
-    "furnitureStart": 2,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         73,
@@ -1735,52 +970,7 @@
     ],
     "furnitureKinds": [
       "shelf",
-      "sofa",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "ficus",
-      "shelf",
-      "ficus",
-      "crate",
-      "ficus",
-      "crate",
-      "ficus",
-      "shelf",
-      "crate",
-      "shelf",
-      "sofa",
-      "crate",
-      "shelf",
-      "table",
-      "crate",
-      "ficus",
-      "shelf",
-      "table",
-      "sofa",
-      "crate",
-      "ficus",
-      "shelf",
-      "table"
+      "sofa"
     ]
   },
   "piacere": {
@@ -1792,70 +982,28 @@
     "description": "Una stanza riservata ai verbali, ai meme e a un duello di Aura.",
     "obstacles": [
       [
-        74.0,
-        105.0,
-        52.0,
-        20.0
+        75,
+        105,
+        90,
+        24
       ],
       [
-        474.0,
-        105.0,
-        52.0,
-        20.0
+        470,
+        105,
+        90,
+        24
       ],
       [
-        303.333,
-        174.667,
-        41.333,
-        22.667
+        285,
+        150,
+        60,
+        25
       ],
       [
-        378.0,
-        122.0,
-        44.0,
-        14.667
-      ],
-      [
-        65.333,
-        200.0,
-        29.333,
-        18.667
-      ],
-      [
-        28.0,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        258.0,
-        104.667,
-        36.0,
-        20.0
-      ],
-      [
-        544.667,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        127.333,
-        184.667,
-        26.667,
-        17.333
-      ],
-      [
-        250.667,
-        186.667,
-        18.667,
-        13.333
-      ],
-      [
-        554.667,
-        184.0,
-        46.667,
-        18.667
+        530,
+        245,
+        50,
+        18
       ]
     ],
     "points": [
@@ -1873,7 +1021,11 @@
         "kind": "relic",
         "x": 324,
         "y": 239,
-        "ref": "book"
+        "ref": "book",
+        "visual": {
+          "asset": "book",
+          "support": "none"
+        }
       },
       {
         "id": "verbale",
@@ -1881,7 +1033,11 @@
         "kind": "secret",
         "x": 475,
         "y": 185,
-        "ref": "verbale"
+        "ref": "verbale",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "rotonde",
@@ -1889,17 +1045,21 @@
         "kind": "secret",
         "x": 190,
         "y": 210,
-        "ref": "rotonde"
+        "ref": "rotonde",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
       {
         "to": "corridoio",
         "x": 320,
-        "y": 324
+        "y": 326
       }
     ],
-    "furnitureStart": 3,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         40,
@@ -1924,14 +1084,7 @@
       "sofa",
       "sofa",
       "table",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "ficus",
-      "crate",
-      "ficus",
-      "sofa"
+      "shelf"
     ]
   },
   "bagno1": {
@@ -1943,70 +1096,22 @@
     "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
     "obstacles": [
       [
-        84.0,
-        164.5,
-        32.0,
-        28.0
+        70,
+        95,
+        70,
+        55
       ],
       [
-        216.0,
-        152.0,
-        32.0,
-        16.0
+        245,
+        110,
+        80,
+        20
       ],
       [
-        534.0,
-        170.667,
-        52.0,
-        18.667
-      ],
-      [
-        378.0,
-        122.0,
-        44.0,
-        14.667
-      ],
-      [
-        385.333,
-        200.0,
-        29.333,
-        18.667
-      ],
-      [
-        28.0,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        135.333,
-        106.667,
-        42.667,
-        16.0
-      ],
-      [
-        261.333,
-        106.667,
-        29.333,
-        16.0
-      ],
-      [
-        453.333,
-        106.667,
-        42.667,
-        16.0
-      ],
-      [
-        539.333,
-        106.667,
-        29.333,
-        16.0
-      ],
-      [
-        437.333,
-        185.333,
-        42.667,
-        16.0
+        480,
+        110,
+        65,
+        20
       ]
     ],
     "points": [
@@ -2016,7 +1121,11 @@
         "kind": "search",
         "x": 320,
         "y": 280,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "bagno1-specchio",
@@ -2024,7 +1133,11 @@
         "kind": "inspect",
         "x": 170,
         "y": 245,
-        "ref": "specchio"
+        "ref": "specchio",
+        "visual": {
+          "asset": "mirror",
+          "support": "none"
+        }
       },
       {
         "id": "bagno1-mobile",
@@ -2032,7 +1145,11 @@
         "kind": "inspect",
         "x": 225,
         "y": 228,
-        "ref": "mobile"
+        "ref": "mobile",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "bagno1-cassetta",
@@ -2040,7 +1157,11 @@
         "kind": "inspect",
         "x": 515,
         "y": 244,
-        "ref": "cassetta"
+        "ref": "cassetta",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "panno",
@@ -2048,7 +1169,11 @@
         "kind": "item",
         "x": 180,
         "y": 280,
-        "ref": "panno"
+        "ref": "panno",
+        "visual": {
+          "asset": "jar",
+          "support": "shelf"
+        }
       },
       {
         "id": "fuori-programma",
@@ -2056,7 +1181,11 @@
         "label": "Esamina i fuori programma",
         "ref": "bagno1",
         "x": 400,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
@@ -2066,7 +1195,7 @@
         "y": 326
       }
     ],
-    "furnitureStart": 3,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         42,
@@ -2090,14 +1219,6 @@
     "furnitureKinds": [
       "shower",
       "sink",
-      "counter",
-      "shelf",
-      "crate",
-      "ficus",
-      "counter",
-      "sink",
-      "counter",
-      "sink",
       "counter"
     ]
   },
@@ -2110,70 +1231,22 @@
     "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
     "obstacles": [
       [
-        179.0,
-        154.667,
-        52.0,
-        18.667
+        490,
+        95,
+        70,
+        55
       ],
       [
-        493.5,
-        142.0,
-        32.0,
-        28.0
+        245,
+        110,
+        80,
+        20
       ],
       [
-        582.5,
-        251.0,
-        32.0,
-        16.0
-      ],
-      [
-        378.0,
-        122.0,
-        44.0,
-        14.667
-      ],
-      [
-        28.0,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        135.333,
-        106.667,
-        42.667,
-        16.0
-      ],
-      [
-        261.333,
-        106.667,
-        29.333,
-        16.0
-      ],
-      [
-        453.333,
-        106.667,
-        42.667,
-        16.0
-      ],
-      [
-        539.333,
-        106.667,
-        29.333,
-        16.0
-      ],
-      [
-        52.0,
-        186.667,
-        18.667,
-        13.333
-      ],
-      [
-        563.333,
-        185.333,
-        29.333,
-        16.0
+        75,
+        110,
+        65,
+        20
       ]
     ],
     "points": [
@@ -2183,7 +1256,11 @@
         "kind": "search",
         "x": 320,
         "y": 280,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "bagno2-specchio",
@@ -2191,7 +1268,11 @@
         "kind": "inspect",
         "x": 180,
         "y": 215,
-        "ref": "specchio"
+        "ref": "specchio",
+        "visual": {
+          "asset": "mirror",
+          "support": "none"
+        }
       },
       {
         "id": "bagno2-nicchia",
@@ -2199,7 +1280,11 @@
         "kind": "inspect",
         "x": 388,
         "y": 229,
-        "ref": "nicchia"
+        "ref": "nicchia",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "bagno2-cassetta",
@@ -2207,7 +1292,11 @@
         "kind": "inspect",
         "x": 462,
         "y": 235,
-        "ref": "cassetta"
+        "ref": "cassetta",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "alfabeto",
@@ -2215,7 +1304,11 @@
         "kind": "clue",
         "x": 120,
         "y": 250,
-        "ref": "alfabeto"
+        "ref": "alfabeto",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "fuori-programma",
@@ -2223,7 +1316,11 @@
         "label": "Esamina i fuori programma",
         "ref": "bagno2",
         "x": 240,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
@@ -2233,7 +1330,7 @@
         "y": 326
       }
     ],
-    "furnitureStart": 3,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         80,
@@ -2255,17 +1352,9 @@
       ]
     ],
     "furnitureKinds": [
-      "counter",
       "shower",
       "sink",
-      "shelf",
-      "ficus",
-      "counter",
-      "sink",
-      "counter",
-      "sink",
-      "ficus",
-      "sink"
+      "counter"
     ]
   },
   "bagno3": {
@@ -2277,82 +1366,22 @@
     "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
     "obstacles": [
       [
-        262.0,
-        145.0,
-        32.0,
-        16.0
+        70,
+        95,
+        70,
+        55
       ],
       [
-        389.0,
-        125.0,
-        32.0,
-        28.0
+        245,
+        110,
+        80,
+        20
       ],
       [
-        509.0,
-        145.667,
-        52.0,
-        18.667
-      ],
-      [
-        58.0,
-        122.0,
-        44.0,
-        14.667
-      ],
-      [
-        65.333,
-        200.0,
-        29.333,
-        18.667
-      ],
-      [
-        135.333,
-        106.667,
-        42.667,
-        16.0
-      ],
-      [
-        261.333,
-        106.667,
-        29.333,
-        16.0
-      ],
-      [
-        346.0,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        453.333,
-        106.667,
-        42.667,
-        16.0
-      ],
-      [
-        539.333,
-        106.667,
-        29.333,
-        16.0
-      ],
-      [
-        119.333,
-        185.333,
-        42.667,
-        16.0
-      ],
-      [
-        437.333,
-        185.333,
-        42.667,
-        16.0
-      ],
-      [
-        563.333,
-        185.333,
-        29.333,
-        16.0
+        480,
+        110,
+        65,
+        20
       ]
     ],
     "points": [
@@ -2362,7 +1391,11 @@
         "kind": "search",
         "x": 320,
         "y": 280,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "bagno3-specchio",
@@ -2370,7 +1403,11 @@
         "kind": "inspect",
         "x": 275,
         "y": 210,
-        "ref": "specchio"
+        "ref": "specchio",
+        "visual": {
+          "asset": "mirror",
+          "support": "none"
+        }
       },
       {
         "id": "bagno3-mobile",
@@ -2378,7 +1415,11 @@
         "kind": "inspect",
         "x": 395,
         "y": 220,
-        "ref": "mobile"
+        "ref": "mobile",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "bagno3-cassetta",
@@ -2386,7 +1427,11 @@
         "kind": "inspect",
         "x": 475,
         "y": 238,
-        "ref": "cassetta"
+        "ref": "cassetta",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "bagno3-ventola",
@@ -2394,7 +1439,11 @@
         "kind": "vent",
         "x": 250,
         "y": 294,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "fan",
+          "support": "none"
+        }
       },
       {
         "id": "crepa",
@@ -2402,7 +1451,11 @@
         "kind": "secret",
         "x": 450,
         "y": 245,
-        "ref": "crepa"
+        "ref": "crepa",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
@@ -2412,7 +1465,7 @@
         "y": 326
       }
     ],
-    "furnitureStart": 3,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         218,
@@ -2434,19 +1487,9 @@
       ]
     ],
     "furnitureKinds": [
-      "sink",
       "shower",
-      "counter",
-      "shelf",
-      "crate",
-      "counter",
       "sink",
-      "ficus",
-      "counter",
-      "sink",
-      "counter",
-      "counter",
-      "sink"
+      "counter"
     ]
   },
   "bagno4": {
@@ -2458,76 +1501,22 @@
     "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
     "obstacles": [
       [
-        89.0,
-        174.0,
-        32.0,
-        16.0
+        490,
+        95,
+        70,
+        55
       ],
       [
-        445.5,
-        156.0,
-        32.0,
-        28.0
+        245,
+        110,
+        80,
+        20
       ],
       [
-        564.0,
-        227.667,
-        52.0,
-        18.667
-      ],
-      [
-        164.667,
-        122.0,
-        44.0,
-        14.667
-      ],
-      [
-        278.667,
-        120.0,
-        29.333,
-        18.667
-      ],
-      [
-        28.0,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        346.0,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        453.333,
-        106.667,
-        42.667,
-        16.0
-      ],
-      [
-        539.333,
-        106.667,
-        29.333,
-        16.0
-      ],
-      [
-        245.333,
-        185.333,
-        29.333,
-        16.0
-      ],
-      [
-        370.0,
-        186.667,
-        18.667,
-        13.333
-      ],
-      [
-        563.333,
-        185.333,
-        29.333,
-        16.0
+        75,
+        110,
+        65,
+        20
       ]
     ],
     "points": [
@@ -2537,7 +1526,11 @@
         "kind": "search",
         "x": 320,
         "y": 280,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "bagno4-specchio",
@@ -2545,7 +1538,11 @@
         "kind": "inspect",
         "x": 166,
         "y": 235,
-        "ref": "specchio"
+        "ref": "specchio",
+        "visual": {
+          "asset": "mirror",
+          "support": "none"
+        }
       },
       {
         "id": "bagno4-vano asciutto",
@@ -2553,7 +1550,11 @@
         "kind": "inspect",
         "x": 344,
         "y": 248,
-        "ref": "vano asciutto"
+        "ref": "vano asciutto",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "bagno4-panca",
@@ -2561,7 +1562,11 @@
         "kind": "inspect",
         "x": 552,
         "y": 295,
-        "ref": "panca"
+        "ref": "panca",
+        "visual": {
+          "asset": "sofa",
+          "support": "none"
+        }
       },
       {
         "id": "bagno4-ventola",
@@ -2569,7 +1574,11 @@
         "kind": "vent",
         "x": 250,
         "y": 294,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "fan",
+          "support": "none"
+        }
       }
     ],
     "doors": [
@@ -2579,7 +1588,7 @@
         "y": 326
       }
     ],
-    "furnitureStart": 3,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         60,
@@ -2601,18 +1610,9 @@
       ]
     ],
     "furnitureKinds": [
-      "sink",
       "shower",
-      "counter",
-      "shelf",
-      "crate",
-      "ficus",
-      "ficus",
-      "counter",
       "sink",
-      "sink",
-      "ficus",
-      "sink"
+      "counter"
     ]
   },
   "magazzino": {
@@ -2624,70 +1624,34 @@
     "description": "Il vecchio televisore ha qualcosa da dire. La ventola è accanto all’ingresso.",
     "obstacles": [
       [
-        101.667,
-        200.167,
-        46.667,
-        14.667
+        90,
+        100,
+        150,
+        22
       ],
       [
-        251.167,
-        169.167,
-        46.667,
-        14.667
+        290,
+        100,
+        160,
+        22
       ],
       [
-        385.833,
-        165.667,
-        29.333,
-        18.667
+        500,
+        100,
+        90,
+        22
       ],
       [
-        494.667,
-        203.667,
-        46.667,
-        14.667
+        100,
+        285,
+        65,
+        22
       ],
       [
-        77.833,
-        304.667,
-        29.333,
-        18.667
-      ],
-      [
-        28.0,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        135.333,
-        107.333,
-        42.667,
-        14.667
-      ],
-      [
-        258.0,
-        104.667,
-        36.0,
-        20.0
-      ],
-      [
-        332.0,
-        105.333,
-        46.667,
-        18.667
-      ],
-      [
-        461.333,
-        106.0,
-        26.667,
-        17.333
-      ],
-      [
-        544.667,
-        108.0,
-        18.667,
-        13.333
+        480,
+        190,
+        80,
+        24
       ]
     ],
     "points": [
@@ -2705,7 +1669,11 @@
         "kind": "item",
         "x": 66,
         "y": 240,
-        "ref": "pesce"
+        "ref": "pesce",
+        "visual": {
+          "asset": "fish",
+          "support": "shelf"
+        }
       },
       {
         "id": "ventola",
@@ -2713,7 +1681,11 @@
         "kind": "vent",
         "x": 573,
         "y": 294,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "fan",
+          "support": "none"
+        }
       },
       {
         "id": "scatole",
@@ -2721,7 +1693,11 @@
         "kind": "boxes",
         "x": 205,
         "y": 260,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "crate",
+          "support": "none"
+        }
       },
       {
         "id": "deposito",
@@ -2729,7 +1705,11 @@
         "kind": "storage",
         "x": 450,
         "y": 273,
-        "ref": "spirit"
+        "ref": "spirit",
+        "visual": {
+          "asset": "drawers",
+          "support": "none"
+        }
       },
       {
         "id": "registro-magazzino",
@@ -2737,7 +1717,11 @@
         "kind": "secret",
         "x": 335,
         "y": 260,
-        "ref": "debiti"
+        "ref": "debiti",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "fuori-programma",
@@ -2745,17 +1729,21 @@
         "label": "Esamina i fuori programma",
         "ref": "magazzino",
         "x": 400,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
       {
         "to": "corridoio",
         "x": 578,
-        "y": 316
+        "y": 326
       }
     ],
-    "furnitureStart": 5,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         95,
@@ -2791,15 +1779,9 @@
     "furnitureKinds": [
       "shelf",
       "shelf",
-      "crate",
       "shelf",
       "crate",
-      "ficus",
-      "shelf",
-      "table",
-      "sofa",
-      "crate",
-      "ficus"
+      "crate"
     ]
   },
   "notte": {
@@ -2811,292 +1793,16 @@
     "description": "Camera 1 vicino alle Scale, Camera 2 al centro e Bagno 1 verso ovest.",
     "obstacles": [
       [
-        100.333,
-        107.0,
-        23.333,
-        11.0
+        80,
+        100,
+        80,
+        18
       ],
       [
-        295.0,
-        121.5,
-        26.0,
-        15.0
-      ],
-      [
-        491.833,
-        123.0,
-        23.333,
-        11.0
-      ],
-      [
-        29.0,
-        124.0,
-        22.0,
-        11.0
-      ],
-      [
-        192.667,
-        122.5,
-        14.667,
-        14.0
-      ],
-      [
-        408.667,
-        124.5,
-        9.333,
-        10.0
-      ],
-      [
-        563.0,
-        122.5,
-        20.667,
-        14.0
-      ],
-      [
-        29.0,
-        182.5,
-        22.0,
-        14.0
-      ],
-      [
-        82.333,
-        184.0,
-        22.0,
-        11.0
-      ],
-      [
-        139.333,
-        182.5,
-        14.667,
-        14.0
-      ],
-      [
-        195.333,
-        184.5,
-        9.333,
-        10.0
-      ],
-      [
-        243.0,
-        182.5,
-        20.667,
-        14.0
-      ],
-      [
-        295.667,
-        182.5,
-        22.0,
-        14.0
-      ],
-      [
-        402.333,
-        184.0,
-        22.0,
-        11.0
-      ],
-      [
-        566.0,
-        182.5,
-        14.667,
-        14.0
-      ],
-      [
-        35.333,
-        244.5,
-        9.333,
-        10.0
-      ],
-      [
-        83.0,
-        242.5,
-        20.667,
-        14.0
-      ],
-      [
-        189.0,
-        242.5,
-        22.0,
-        14.0
-      ],
-      [
-        242.333,
-        244.0,
-        22.0,
-        11.0
-      ],
-      [
-        352.667,
-        242.5,
-        14.667,
-        14.0
-      ],
-      [
-        408.667,
-        244.5,
-        9.333,
-        10.0
-      ],
-      [
-        509.667,
-        242.5,
-        20.667,
-        14.0
-      ],
-      [
-        562.333,
-        242.5,
-        22.0,
-        14.0
-      ],
-      [
-        14.0,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        67.667,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        230.667,
-        98.5,
-        13.333,
-        13.0
-      ],
-      [
-        272.333,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        387.333,
-        97.5,
-        18.0,
-        15.0
-      ],
-      [
-        424.333,
-        98.0,
-        23.333,
-        14.0
-      ],
-      [
-        530.667,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        584.333,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        63.667,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        125.333,
-        159.0,
-        9.333,
-        10.0
-      ],
-      [
-        179.0,
-        158.5,
-        21.333,
-        11.0
-      ],
-      [
-        322.0,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        383.667,
-        159.0,
-        9.333,
-        10.0
-      ],
-      [
-        437.333,
-        158.5,
-        21.333,
-        11.0
-      ],
-      [
-        580.333,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        12.0,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        73.333,
-        215.5,
-        18.0,
-        15.0
-      ],
-      [
-        110.333,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        175.0,
-        216.5,
-        13.333,
-        13.0
-      ],
-      [
-        236.667,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        270.333,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        368.667,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        433.333,
-        216.5,
-        13.333,
-        13.0
-      ],
-      [
-        495.0,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        528.667,
-        217.5,
-        21.333,
-        11.0
+        420,
+        100,
+        80,
+        18
       ]
     ],
     "points": [
@@ -3106,7 +1812,11 @@
         "kind": "secret",
         "x": 350,
         "y": 200,
-        "ref": "turni"
+        "ref": "turni",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "programma-riserva",
@@ -3114,7 +1824,11 @@
         "kind": "key",
         "x": 495,
         "y": 190,
-        "ref": "programma"
+        "ref": "programma",
+        "visual": {
+          "asset": "drawers",
+          "support": "shelf"
+        }
       },
       {
         "id": "fuori-programma",
@@ -3122,32 +1836,36 @@
         "label": "Esamina i fuori programma",
         "ref": "notte",
         "x": 320,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
       {
         "to": "scale",
-        "x": 606,
+        "x": 616,
         "y": 210
       },
       {
         "to": "camera1",
         "x": 475,
-        "y": 270
+        "y": 326
       },
       {
         "to": "camera2",
         "x": 323,
-        "y": 270
+        "y": 326
       },
       {
         "to": "bagno1",
         "x": 131,
-        "y": 270
+        "y": 326
       }
     ],
-    "furnitureStart": 3,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         62,
@@ -3170,52 +1888,6 @@
     ],
     "furnitureKinds": [
       "shelf",
-      "sofa",
-      "shelf",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "ficus",
-      "shelf",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "ficus",
-      "shelf",
-      "crate",
-      "ficus",
-      "shelf",
-      "crate",
-      "ficus",
-      "shelf",
-      "crate",
-      "shelf",
-      "table",
-      "sofa",
-      "crate",
-      "ficus",
-      "shelf",
-      "sofa",
-      "crate",
-      "ficus",
       "shelf"
     ]
   },
@@ -3228,64 +1900,22 @@
     "description": "Creams conosce il bagno giusto. Ma anche le soglie raccontano qualcosa.",
     "obstacles": [
       [
-        52.5,
-        195.833,
-        44.0,
-        41.333
+        65,
+        95,
+        90,
+        70
       ],
       [
-        260.833,
-        132.167,
-        41.333,
-        22.667
+        240,
+        110,
+        85,
+        22
       ],
       [
-        536.667,
-        163.167,
-        46.667,
-        14.667
-      ],
-      [
-        164.667,
-        122.0,
-        44.0,
-        14.667
-      ],
-      [
-        385.333,
-        120.0,
-        29.333,
-        18.667
-      ],
-      [
-        28.0,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        461.333,
-        106.0,
-        26.667,
-        17.333
-      ],
-      [
-        544.667,
-        108.0,
-        18.667,
-        13.333
-      ],
-      [
-        127.333,
-        184.667,
-        26.667,
-        17.333
-      ],
-      [
-        250.667,
-        186.667,
-        18.667,
-        13.333
+        490,
+        95,
+        90,
+        24
       ]
     ],
     "points": [
@@ -3303,7 +1933,11 @@
         "kind": "item",
         "x": 139,
         "y": 240,
-        "ref": "formaggio"
+        "ref": "formaggio",
+        "visual": {
+          "asset": "cheese",
+          "support": "shelf"
+        }
       },
       {
         "id": "nutella-alt",
@@ -3311,7 +1945,11 @@
         "kind": "item",
         "x": 330,
         "y": 198,
-        "ref": "nutella"
+        "ref": "nutella",
+        "visual": {
+          "asset": "jar",
+          "support": "shelf"
+        }
       },
       {
         "id": "letto1",
@@ -3319,7 +1957,11 @@
         "kind": "wait",
         "x": 135,
         "y": 285,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "bed",
+          "support": "none"
+        }
       },
       {
         "id": "orari",
@@ -3327,7 +1969,11 @@
         "kind": "secret",
         "x": 430,
         "y": 206,
-        "ref": "orari"
+        "ref": "orari",
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       },
       {
         "id": "fuori-programma",
@@ -3335,17 +1981,21 @@
         "label": "Esamina i fuori programma",
         "ref": "camera1",
         "x": 320,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
       {
         "to": "notte",
         "x": 352,
-        "y": 322
+        "y": 326
       }
     ],
-    "furnitureStart": 3,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         35,
@@ -3369,14 +2019,7 @@
     "furnitureKinds": [
       "bed",
       "table",
-      "shelf",
-      "shelf",
-      "crate",
-      "ficus",
-      "crate",
-      "ficus",
-      "crate",
-      "ficus"
+      "shelf"
     ]
   },
   "camera2": {
@@ -3388,238 +2031,40 @@
     "description": "Pera continua l’allenamento. L’armadio contiene un ingrediente improbabile.",
     "obstacles": [
       [
-        108.0,
-        99.5,
-        22.0,
-        31.0
+        90,
+        95,
+        60,
+        55
       ],
       [
-        257.0,
-        124.5,
-        22.0,
-        31.0
+        260,
+        95,
+        60,
+        55
       ],
       [
-        367.0,
-        124.0,
-        22.0,
-        31.0
+        430,
+        95,
+        60,
+        55
       ],
       [
-        479.0,
-        112.5,
-        22.0,
-        31.0
+        100,
+        285,
+        60,
+        40
       ],
       [
-        79.5,
-        274.5,
-        22.0,
-        31.0
+        430,
+        285,
+        60,
+        40
       ],
       [
-        223.5,
-        275.5,
-        22.0,
-        31.0
-      ],
-      [
-        322.5,
-        277.5,
-        22.0,
-        31.0
-      ],
-      [
-        435.5,
-        277.5,
-        22.0,
-        31.0
-      ],
-      [
-        563.5,
-        275.5,
-        22.0,
-        31.0
-      ],
-      [
-        32.667,
-        122.5,
-        14.667,
-        14.0
-      ],
-      [
-        195.333,
-        124.5,
-        9.333,
-        10.0
-      ],
-      [
-        563.0,
-        122.5,
-        20.667,
-        14.0
-      ],
-      [
-        82.333,
-        182.5,
-        22.0,
-        14.0
-      ],
-      [
-        14.0,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        67.667,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        166.0,
-        98.0,
-        23.333,
-        14.0
-      ],
-      [
-        230.667,
-        98.5,
-        13.333,
-        13.0
-      ],
-      [
-        272.333,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        326.0,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        424.333,
-        98.0,
-        23.333,
-        14.0
-      ],
-      [
-        530.667,
-        100.0,
-        9.333,
-        10.0
-      ],
-      [
-        584.333,
-        99.5,
-        21.333,
-        11.0
-      ],
-      [
-        19.0,
-        157.0,
-        23.333,
-        14.0
-      ],
-      [
-        63.667,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        125.333,
-        159.0,
-        9.333,
-        10.0
-      ],
-      [
-        220.333,
-        156.5,
-        18.0,
-        15.0
-      ],
-      [
-        322.0,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        437.333,
-        158.5,
-        21.333,
-        11.0
-      ],
-      [
-        478.667,
-        156.5,
-        18.0,
-        15.0
-      ],
-      [
-        535.667,
-        157.0,
-        23.333,
-        14.0
-      ],
-      [
-        580.333,
-        157.5,
-        13.333,
-        13.0
-      ],
-      [
-        73.333,
-        215.5,
-        18.0,
-        15.0
-      ],
-      [
-        110.333,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        236.667,
-        218.0,
-        9.333,
-        10.0
-      ],
-      [
-        270.333,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        368.667,
-        216.0,
-        23.333,
-        14.0
-      ],
-      [
-        433.333,
-        216.5,
-        13.333,
-        13.0
-      ],
-      [
-        528.667,
-        217.5,
-        21.333,
-        11.0
-      ],
-      [
-        590.0,
-        215.5,
-        18.0,
-        15.0
+        550,
+        100,
+        45,
+        20
       ]
     ],
     "points": [
@@ -3637,7 +2082,11 @@
         "kind": "item",
         "x": 165,
         "y": 165,
-        "ref": "nutella"
+        "ref": "nutella",
+        "visual": {
+          "asset": "jar",
+          "support": "shelf"
+        }
       },
       {
         "id": "letto2",
@@ -3645,7 +2094,11 @@
         "kind": "wait",
         "x": 350,
         "y": 231,
-        "ref": ""
+        "ref": "",
+        "visual": {
+          "asset": "bed",
+          "support": "none"
+        }
       },
       {
         "id": "letto-storto",
@@ -3653,7 +2106,11 @@
         "kind": "secret",
         "x": 490,
         "y": 227,
-        "ref": "storto"
+        "ref": "storto",
+        "visual": {
+          "asset": "bed",
+          "support": "none"
+        }
       },
       {
         "id": "fuori-programma",
@@ -3661,22 +2118,26 @@
         "label": "Esamina i fuori programma",
         "ref": "camera2",
         "x": 400,
-        "y": 260
+        "y": 260,
+        "visual": {
+          "asset": "paper",
+          "support": "none"
+        }
       }
     ],
     "doors": [
       {
         "to": "notte",
-        "x": 570,
+        "x": 616,
         "y": 204
       },
       {
         "to": "bagno2",
-        "x": 30,
+        "x": 24,
         "y": 212
       }
     ],
-    "furnitureStart": 9,
+    "furnitureStart": 0,
     "legacyObstacles": [
       [
         83,
@@ -3739,40 +2200,7 @@
       "bed",
       "bed",
       "bed",
-      "bed",
-      "bed",
-      "bed",
-      "bed",
-      "crate",
-      "ficus",
-      "table",
-      "sofa",
-      "ficus",
-      "shelf",
-      "sofa",
-      "crate",
-      "ficus",
-      "shelf",
-      "sofa",
-      "ficus",
-      "shelf",
-      "sofa",
-      "crate",
-      "ficus",
-      "table",
-      "crate",
-      "shelf",
-      "table",
-      "sofa",
-      "crate",
-      "table",
-      "sofa",
-      "ficus",
-      "shelf",
-      "sofa",
-      "crate",
-      "shelf",
-      "table"
+      "shelf"
     ]
   }
 }

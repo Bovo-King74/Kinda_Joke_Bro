@@ -203,7 +203,7 @@ test("dall’ingresso ai tre HorcRox e al finale attraverso l’interfaccia", as
   expect(end.relics).toHaveLength(3);
 });
 for (const width of [390, 768, 1440])
-  test(`menu, pannelli e rapporto 16:9 a ${width}px`, async ({ page }) => {
+  test(`menu, pannelli e camera adattiva a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.screenshot({
@@ -216,7 +216,13 @@ for (const width of [390, 768, 1440])
       fullPage: true,
     });
     const box = await page.locator("canvas").boundingBox();
-    expect(box!.width / box!.height).toBeCloseTo(16 / 9, 1);
+    if(width>800) expect(box!.width / box!.height).toBeCloseTo(16 / 9, 1);
+    else {
+      expect(box!.height).toBeGreaterThanOrEqual(360);
+      expect(box!.width).toBeLessThanOrEqual(width);
+      const frame=await page.locator('#game-frame').boundingBox();
+      expect(box!.height).toBeCloseTo(frame!.height,0);
+    }
     await page.locator('[data-nav="inventory"]').click();
     await page.screenshot({
       path: `docs/qa/screenshots/inventory-${width}.png`,

@@ -1028,3 +1028,46 @@ kbd { font: 12px Georgia, serif; color: #fff1cc; }
 #menu-ambience { position:absolute; inset:0; mix-blend-mode:screen; pointer-events:none; }
 .menu-character { position:absolute; width:96px; height:96px; bottom:21%; left:54%; background:url('/assets/characters/orfeo_pozzani/atlas.png') 0 0 / 768px 768px; image-rendering:pixelated; animation:menu-idle 3s steps(1) infinite; }
 @keyframes menu-idle { 85% { background-position:-96px 0; } }
+
+/* Grafica: a conversation is a scene, with the room still visible above it. */
+.conversation { align-items: end; background: #161c1526; }
+.conversation .panel { width: min(900px,100%); max-height: 48dvh; padding: 18px 24px; }
+.conversation .panel-heading { margin-bottom: 12px; padding-bottom: 8px; }
+.conversation .actions { margin-top: 14px; gap: 8px; }
+.speaker-scene { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 20px; align-items: start; }
+.speaker-portrait { display: block; width: 88px; height: 88px; background-image: var(--portrait); background-size: 704px 704px; background-position: 0 0; background-color: #7c8869; image-rendering: pixelated; border: 2px solid #c4ad79; }
+.speaker-initial { display:grid; place-items:center; font: 48px Georgia,serif; color:#fff0c8; }
+.speaker-scene .dialogue { padding: 0; border: 0; background: transparent; }
+.speaker-scene .dialogue p { margin-top:0; font-size:20px; line-height:1.45; }
+.speaker-scene .small { font-size:13px; margin-bottom:0; }
+.game-bottom button { min-height:44px; }
+@media (max-width:800px) {
+  #app:has(#play:not([hidden])) .topbar { padding:6px 12px; gap:4px 10px; }
+  #app:has(#play:not([hidden])) .topbar h1 { font-size:16px; }
+  #app:has(#play:not([hidden])) .belt { display:none; }
+  #app:has(#play:not([hidden])) #footer { display:none; }
+  #game-frame { width:100%; aspect-ratio:auto; height: max(360px,calc(100dvh - 290px)); }
+  .game-bottom { display:flex; flex-direction:column; align-items:stretch; padding:6px 10px; gap:4px; }
+  .game-bottom nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+  .game-bottom button { min-height:44px; padding:6px 4px; font-size:12px; }
+  #status { font-size:11px; line-height:1.3; }
+  #near { min-height:32px; }
+  .touch-controls { padding:4px 10px 8px; }
+  .dpad { grid-template-columns:repeat(4,44px); gap:4px; }
+  .dpad button { min-height:44px; }
+  #touch-interact { min-height:48px; padding:8px 12px; }
+  #world-hud .hud-tools { display:none; }
+  .conversation { padding:8px; }
+  .conversation .panel { padding:12px; max-height:52dvh; }
+  .conversation .panel-heading h2 { font-size:22px; }
+  .speaker-scene { grid-template-columns:56px minmax(0,1fr); gap:12px; }
+  .speaker-portrait { width:56px; height:56px; background-size:448px 448px; }
+  .speaker-scene .dialogue p { font-size:16px; }
+  .conversation .actions { display:grid; grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) { button, a { transition:none; } }
+.skip-link { position:fixed; z-index:100; top:8px; left:8px; padding:12px 18px; background:#fff0c5; color:#302419; transform:translateY(-160%); }
+.skip-link:focus { transform:none; outline:3px solid #a76e36; }
+.welcome-links button { background:#3e3929; }
+@media(max-width:800px) { #footer { padding-left:16px; padding-right:16px; } }
+.speaker-plant { object-fit:contain; background-image:none; }
