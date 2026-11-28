@@ -6,7 +6,7 @@ import {
   save,
   PREFIX,
 } from "../../src/domain/save";
-import { easterEggs } from "../../src/domain/content";
+import { rooms, easterEggs } from "../../src/domain/content";
 import { discoverEasterEgg } from "../../src/domain/easterEggs";
 import { nearestInteraction, pointStatus } from "../../src/domain/world";
 import { nextSteps } from "../../src/domain/objectives";
@@ -113,10 +113,10 @@ describe("esplorazione e contenuti facoltativi", () => {
   it("usa la stessa selezione vicina per prompt e azione", () => {
     const s = fresh();
     s.room = "bagno1";
-    s.x = 320;
-    s.y = 295;
+    s.x = rooms.bagno1.width / 2;
+    s.y = rooms.bagno1.height * 295 / 360;
     expect(nearestInteraction(s)?.kind).toBe("point");
-    s.y = 315;
+    s.y = rooms.bagno1.height * 315 / 360;
     expect(nearestInteraction(s)?.kind).toBe("door");
   });
   it("propone passi diversi dopo indizio, accesso al club e premio", () => {

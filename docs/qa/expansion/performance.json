@@ -1,0 +1,16 @@
+{
+  "environment": "Chrome headless macOS; 1440x900; concurrent QA may affect timing",
+  "normal": {
+    "frames": 180,
+    "medianMs": 16.69999999999891,
+    "p95Ms": 16.700000000000728,
+    "maxMs": 16.80000000000109
+  },
+  "reduced": {
+    "frames": 180,
+    "medianMs": 16.699999999999818,
+    "p95Ms": 16.700000000000273,
+    "maxMs": 16.800000000000182
+  },
+  "errors": []
+}

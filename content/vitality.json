@@ -1,0 +1,7 @@
+{
+  "status": "[PROPOSTA]",
+  "maxHearts": 5,
+  "exposureDamage": 1,
+  "checkpointRoom": "ingresso",
+  "description": "Salute di esplorazione, separata da Aura e tentativi delle sfide. Esposizione 100: un cuore e ritorno sulla soglia. A zero: recupero completo all’Ingresso, senza perdita di oggetti. Riposo presso Leati gratuito."
+}

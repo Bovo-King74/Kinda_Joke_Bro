@@ -191,7 +191,7 @@ describe("orari, sicurezza e movimento", () => {
     s.y = 240;
     tick(s, 13, true);
     expect(s.exposure).toBe(0);
-    expect(s.y).toBe(320);
+    expect(s.y).toBe(rooms[s.room].height * 320 / 360);
     s.minutes = 10000;
     expect(grade(s)).toBe("Bronzo");
     expect(validateState(s)).toBe(true);

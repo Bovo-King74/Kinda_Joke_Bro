@@ -4,7 +4,7 @@ Un’avventura browser italiana nella Oikia: quattro protagonisti, 14 stanze esp
 
 La versione attuale è giocabile dall’arrivo all’uscita, con la scelta di rientrare per la cena. La fonte primaria è [KJB Oikia — Documento illustrato](<docs/source/KJB_Oikia_Documento_Illustrato (1).docx>). Il vecchio README resta nell’[archivio](docs/archive/README-v0.1.md). Le estensioni narrative restano **[PROPOSTA]**; JB, Nanni e Samuele sono distinti.
 
-![Ingresso della Oikia](docs/qa/screenshots/game-1440.png)
+![Nuova Oikia modulare](docs/qa/expansion/ingresso.png)
 
 ## Avvio
 
@@ -22,7 +22,7 @@ npm run build
 npm run preview
 ```
 
-La build statica è in `dist/`. Il progetto non è stato pubblicato né inviato a servizi esterni.
+La build statica è in `dist/`. Commit e sorgenti sono sul repository GitHub; il gioco non viene automaticamente pubblicato su un hosting.
 
 ## Come giocare
 
@@ -39,7 +39,7 @@ La build statica è in `dist/`. Il progetto non è stato pubblicato né inviato 
 | Esc | Chiudi il pannello / pausa |
 | Tab / Invio; 1–4 | Naviga e conferma le scelte visibili |
 
-Il mondo mantiene il rapporto **16:9**, viewport logica **640 × 360**. Salotto, Camera 2, Scale e corridoi scorrono mantenendo la scala del protagonista. Sotto 800 px compaiono comandi touch; su telefono è più comodo l’orientamento orizzontale.
+Il mondo mantiene il rapporto **16:9**, viewport logica **640 × 360**. Tutti gli ambienti scorrono mantenendo la scala del protagonista: aree maggiori 1920×720, stanze minori 960×540. Sotto 800 px compaiono comandi touch; su telefono è più comodo l’orientamento orizzontale.
 
 Le schermate fermano l’orologio della storia. Le prove hanno pausa e varianti assistite senza rapidità obbligatoria. Testo grande, contrasto, movimento ridotto, mute, volumi separati e calibrazione ritmica sono nelle Impostazioni. Gli effetti visivi dei malus sono attivabili separatamente e disattivati inizialmente.
 
@@ -53,7 +53,7 @@ Le schermate fermano l’orologio della storia. Le prove hanno pausa e varianti 
 - Quiz di Baldi, favori di Creams, incoraggiamenti di Pera, Rebecca, scatole, piatti facoltativi, aiuti di Leati e 12 segreti.
 - Orologio da lunedì 16:00, attesa esplicita, doccia di JB, visite serali e cena; oltre domenica la partita continua.
 - Finale: tributi, schivate, memoria/slalom/battute, pulizie con i tre poteri degli HorcRox; retry dal round e riepilogo finale.
-- Atlanti e durate JSON del pacchetto; 14 illustrazioni del DOCX; 8 brani e 18 effetti, OGG con fallback WAV.
+- Atlanti e durate JSON del pacchetto; 14 illustrazioni del DOCX conservate come fonti; 8 brani e 18 effetti, OGG con fallback WAV.
 - Un autosave e tre slot manuali, import/export JSON e copie di recupero.
 
 ## Salvataggi
@@ -70,9 +70,9 @@ npm run check
 npm run test:e2e
 ```
 
-`check` comprende contenuti, export aggiornati, 62 test unitari e build TypeScript/Vite. I test di dominio coprono i **24 percorsi** (sei ordini dei tre HorcRox × quattro protagonisti), transazioni, orari, salvataggi e rete delle porte.
+`check` comprende contenuti, export aggiornati, 74 test unitari e build TypeScript/Vite. I test di dominio coprono i **24 percorsi** (sei ordini dei tre HorcRox × quattro protagonisti), transazioni, orari, salvataggi e rete delle porte.
 
-I 20 test Playwright coprono una partita continua dall’inizio al finale, salvataggio e ricaricamento, prove a tempo, fallimento del duello, tastiera/collisioni, mute e cinque larghezze. Usano Chrome installato su macOS oppure Chromium di Playwright; per altri sistemi:
+Il 28 novembre 2026 la suite Playwright completa ha superato **34/34 test**. I test coprono una partita continua dall’inizio al finale, salvataggio e ricaricamento, prove a tempo, fallimento del duello, tastiera/collisioni, mute e cinque larghezze. Usano Chrome installato su macOS oppure Chromium di Playwright; per altri sistemi:
 
 ```sh
 npx playwright install chromium
@@ -81,7 +81,7 @@ npm run test:e2e
 
 Per un browser in un percorso personalizzato, imposta `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
 
-[Rapporto QA e limiti](docs/QA.md) · [Soluzione completa](docs/design/SOLUZIONE.md) · [Assunzioni rispetto al DOCX](docs/planning/DECISIONS.md).
+[Rapporto QA aggiornato e limiti](docs/qa/EVOLUTION.md) · [Soluzione completa](docs/design/SOLUZIONE.md) · [Assunzioni rispetto al DOCX](docs/planning/DECISIONS.md).
 
 ## Orientarsi nel progetto
 
@@ -160,7 +160,7 @@ I percorsi di `docs/source/`, `content/`, `public/assets/` e le chiavi dei salva
 npm run typecheck         # TypeScript, inclusi import e parametri inutilizzati
 npm run content:export   # Rigenera TXT e matrice
 npm run check            # Contenuti, test unitari, build
-npm run test:e2e          # 20 test in Chrome/Chromium
+npm run test:e2e          # regressioni in Chrome/Chromium
 npm run qa:smoke          # Richiede npm run preview attivo su 4173
 npm run qa:audio          # Richiede il server npm run dev attivo
 npm run qa:fixtures       # Rigenera soltanto i checkpoint dei test
@@ -190,4 +190,27 @@ Una seconda copia prima della revisione è in `../KJB_review_backup_20261119_064
 
 ## Elementi ancora da rifinire
 
-La progressione principale e il finale sono implementati. Mancano gli sprite definitivi di **Baldi, Rebecca e Goat**: hanno sagome provvisorie distinte. Leati usa il ficus dell’illustrazione. I concept sono fondali con collisioni e punti interattivi separati, non un nuovo tileset con ogni mobile estraibile. Doppiaggio, ambienze lunghe, costumi sbloccabili e controller non sono inclusi. Il bilanciamento lungo e la durata proposta di 90–150 minuti richiedono playtest con persone; non sono certificati dai test automatici. Dettagli e adattamenti sono nelle [decisioni](docs/planning/DECISIONS.md).
+La progressione principale e il finale sono implementati. Mancano gli sprite definitivi di **Baldi, Rebecca e Goat**: hanno sagome provvisorie distinte. Leati usa il ficus dell’illustrazione. Tutti i 14 ambienti usano ora terreno raster modulare, pareti e atlante di arredi separati. Il risultato mantiene moduli ripetuti e non riproduce ogni dettaglio pittorico del concept; alcune animazioni ambientali restano da rifinire. Doppiaggio, ambienze lunghe, costumi sbloccabili e controller non sono inclusi. Il bilanciamento lungo e la durata proposta di 90–150 minuti richiedono playtest con persone; non sono certificati dai test automatici. Dettagli e adattamenti sono nelle [decisioni](docs/planning/DECISIONS.md).
+
+
+## Evoluzione del 22 novembre 2026 · [PROPOSTA]
+
+Le parti nuove sono integrate nel gioco, non mockup. La storia e i tre HorcRox rimangono invariati.
+
+- **Esplorazione:** nuova composizione modulare in tutti i 14 ambienti, atlante trasparente di 16 arredi, otto materiali di pavimento, nicchie, collisioni separate, camera parziale e quota esplicita del pianerottolo. Gli originali del DOCX restano conservati.
+- **Interfacce:** cuori in alto a sinistra, icone con comandi a destra, cornici coerenti, nuova scena animata del menu. Il fullscreen viene richiesto dal gesto di avvio; rifiuto o API assente lasciano giocare in finestra. Input, textarea, contenteditable e composizione sospendono le scorciatoie Phaser.
+- **Mappa:** miniature originali soltanto dei luoghi scoperti; stati sbloccato, visitato, esplorato. Nessun nome, miniatura o collegamento della zona bloccata compare nella mappa. Le selezioni percorrono realmente le porte; resta soltanto la scorciatoia di Orfy prevista dalle regole precedenti.
+- **Fuori programma:** sei enigmi con risposte equivalenti e tre livelli di aiuto, quattro favori a più tappe e due meccanismi cooperativi. Apri il comando sotto la scena, il Diario oppure lo scaffale della stanza. Testi e soluzioni in `content/expansion.json`, copione esportato in `narrative/scripts/it/expansion.txt`.
+- **Cooperativa locale:** dal pannello Fuori programma entra/esce il secondo umano. P1 WASD/E, P2 frecce/Invio; distanza massima 220 pixel e camera condivisa. Nelle prove P1 blocca con F, P2 sceglie con frecce/Invio; il morsetto gratuito permette di risolvere anche soli, senza rapidità. Zaino, token e ricompense sono condivisi. Il salvataggio conserva i progressi, non la presenza del compagno: dopo il caricamento P2 rientra esplicitamente.
+- **Token:** ricompense una tantum derivate dalle missioni concluse; 4 per Samuele, 6 per Ori in turno libero come personaggi P2. I quattro protagonisti iniziali restano gratuiti. Non servono personaggi bonus per guadagnare token o completare la trama.
+- **Salute:** cinque cuori configurati in `content/vitality.json`, separati dall’Aura e dai tentativi dei minigiochi. Esposizione 100 toglie un cuore e riporta sulla soglia; a zero, recupero completo all’Ingresso senza perdite. Pausa all’Ingresso → Riposa da Leati per curarsi gratis.
+
+I salvataggi Oikia v1 vengono adattati una volta alla nuova scala, conservando il payload precedente prima della prima scrittura. Oggetti, HorcRox, monete, diario e quest restano invariati. Le vecchie demo incompatibili restano protette. Non importare a mano coordinate di una versione diversa.
+
+### Materiali e verifiche della nuova versione
+
+[Rapporto evoluzione e verifica del 28 novembre](docs/qa/EVOLUTION.md) · [Schermate e tempi frame](docs/qa/expansion/) · [Asset e limiti artistici](docs/assets/EVOLUTION.md) · [Strumenti installati e impedimenti](docs/technical/TOOLS.md).
+
+Per rigenerare terreno e atlante sono necessari Python 3 e ImageMagick; non servono per giocare. `node scripts/qa/expansion-demo.mjs` registra una demo del gioco reale con il server Vite avviato. Recordly è installato separatamente su questa macchina; non è una dipendenza web.
+
+Restano **non integrati** il motore di rifrazione Liquid Glass e Figma MCP (nessun file Figma/credenziale fornito). Restano da rifinire le animazioni disegnate di ogni singolo arredo e la varietà artistica dei moduli; non sono inclusi controller, rete online, doppiaggio o una certificazione delle prestazioni su telefoni reali. Questi limiti non vengono presentati come funzionalità consegnate.

@@ -23,6 +23,6 @@ export function journal(this: App) {
       .join(
         "",
       )}<h3>Segreti</h3><p>${s.secrets.length} scoperti. Le descrizioni sono fra gli indizi verificati.</p>${s.hero === "mef" ? `<h3>Album di Mef</h3>${s.album.map((t) => `<p>${esc(t)}</p>`).join("") || "<p>Nessuna conversazione fotografata.</p>"}` : ""}`,
-    [{ label: "Aiuto di Leati", run: () => this.talk("leati") }],
+    [{ label: "Fuori programma · missioni e token", run: () => this.expansion() }, { label: "Aiuto di Leati", run: () => this.talk("leati") }],
   );
 }

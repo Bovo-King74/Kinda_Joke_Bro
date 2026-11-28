@@ -1,12 +1,12 @@
-import eggData from "../../content/easter-eggs.json";
-import roomData from "../../content/rooms.json";
-import heroData from "../../content/characters.json";
-import questData from "../../content/quests.json";
-import itemData from "../../content/items.json";
-import dialogueData from "../../content/dialogues/it/story.json";
-import clueData from "../../content/clues.json";
-import secretData from "../../content/secrets.json";
-import challengeData from "../../content/challenges.json";
+import eggData from "../../content/easter-eggs.json" with { type: "json" };
+import roomData from "../../content/rooms.json" with { type: "json" };
+import heroData from "../../content/characters.json" with { type: "json" };
+import questData from "../../content/quests.json" with { type: "json" };
+import itemData from "../../content/items.json" with { type: "json" };
+import dialogueData from "../../content/dialogues/it/story.json" with { type: "json" };
+import clueData from "../../content/clues.json" with { type: "json" };
+import secretData from "../../content/secrets.json" with { type: "json" };
+import challengeData from "../../content/challenges.json" with { type: "json" };
 export interface Point {
   id: string;
   label: string;
@@ -23,6 +23,9 @@ export interface Room {
   image: string;
   description: string;
   obstacles: number[][];
+  furnitureStart?: number;
+  furnitureKinds?: string[];
+  legacyObstacles?: number[][];
   points: Point[];
   doors: { to: string; x: number; y: number }[];
 }

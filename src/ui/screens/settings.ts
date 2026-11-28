@@ -100,7 +100,7 @@ export function calibrate(this: App) {
 export function credits(this: App) {
   this.panel(
     "Kinda Joking Bro",
-    `<p>Storia e ambientazione: il documento illustrato della Oikia e il materiale del gruppo. Il mistero riguarda la società segreta, senza un omicidio.</p><p>Sprite, HorcRox, illustrazioni e musica: KJB Asset Pack del 18 novembre 2026. Composizioni originali, nessuna traccia commerciale. Le immagini di stanza sono estratte dal DOCX.</p><p>Le aggiunte narrative e le regole di adattamento sono [PROPOSTA]. Baldi, Rebecca e Goat usano sagome provvisorie; Samuele resta distinto e senza ruolo assegnato. Leati è il ficus.</p><p>Grazie per essere passato. Dovevano essere solo due minuti.</p>`,
+    `<p>Storia e ambientazione: il documento illustrato della Oikia e il materiale del gruppo. Il mistero riguarda la società segreta, senza un omicidio.</p><p>Sprite, HorcRox, illustrazioni e musica: KJB Asset Pack del 18 novembre 2026. Composizioni originali, nessuna traccia commerciale. Le immagini di stanza sono estratte dal DOCX.</p><p>Le aggiunte narrative e le regole di adattamento sono [PROPOSTA]. Baldi, Rebecca e Goat usano sagome provvisorie; Samuele resta distinto e senza ruolo assegnato. Leati è il ficus.</p><p>Icone Color Pixels: <a href="https://icons8.com/" target="_blank" rel="noopener noreferrer">Icons8</a>, licenza gratuita con attribuzione. Fonti e checksum in assets/icons/icons8/manifest.json.</p><p>Grazie per essere passato. Dovevano essere solo due minuti.</p>`,
     [
       {
         label: this.started ? "Torna alla Oikia" : "Torna al menu",

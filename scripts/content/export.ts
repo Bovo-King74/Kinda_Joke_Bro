@@ -1,3 +1,4 @@
+import expansion from "../../content/expansion.json" with { type: "json" };
 import fs from "node:fs";
 import {
   rooms,
@@ -81,6 +82,14 @@ for (const e of easterEggs) {
 }
 if (new Set(easterEggs.map((e) => e.id)).size !== easterEggs.length)
   errors.push("Duplicate easter egg");
+for (const q of [...expansion.riddles, ...expansion.cooperative]) {
+  if (!rooms[q.room] || !q.proposal || !q.reward || !q.success) errors.push("Invalid expansion " + q.id);
+}
+for(const q of expansion.riddles) {
+  if(q.answers.length === 0 || q.hints.length !== 3 || q.clues.some(c => !rooms[c.room] || !c.text)) errors.push("Incomplete riddle " + q.id);
+}
+for(const q of expansion.sidequests) if(!q.proposal || q.steps.some(st=>!rooms[st.room])) errors.push("Invalid sidequest " + q.id);
+for(const c of expansion.characters) if(!fs.existsSync(`public/assets/characters/${c.asset}/atlas.png`)) errors.push("Missing unlock asset " + c.id);
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
@@ -107,6 +116,11 @@ outputs["docs/COVERAGE.md"] +=
   "\n## Easter egg facoltativi [PROPOSTA]\n\n" +
   easterEggs.map((e) => `- ${e.title}: ${rooms[e.room].name}`).join("\n") +
   "\n";
+outputs["narrative/scripts/it/expansion.txt"] = "[PROPOSTA] Fuori programma\n\n" +
+  expansion.riddles.map(q => `${q.title} — ${q.room}\n${q.prompt}\n${q.clues.map(c=>c.room+": "+c.text).join("\n")}\nSoluzioni: ${q.answers.join(" / ")}\nSuggerimenti: ${q.hints.join(" → ")}\n${q.success}\n`).join("\n") +
+  expansion.sidequests.map(q=>`\n${q.title} — ${q.reward} token\n${q.steps.map(st=>st.room+": "+st.action+" — "+st.text).join("\n")}\n`).join("") +
+  expansion.cooperative.map(q=>`\n${q.title} — ${q.room}\n${q.instructions}\n${q.reader}\nSoluzione: ${q.answer}\n${q.solo}\n${q.success}\n`).join("");
+outputs["docs/COVERAGE.md"] += "\n## Fuori programma [PROPOSTA]\n\n" + [...expansion.riddles,...expansion.sidequests,...expansion.cooperative].map(q=>`- ${q.title}: ${q.reward} token`).join("\n") + "\n";
 if (mode === "export")
   for (const [p, t] of Object.entries(outputs)) {
     fs.mkdirSync(p.slice(0, p.lastIndexOf("/")), { recursive: true });

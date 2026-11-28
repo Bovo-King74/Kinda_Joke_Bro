@@ -1,0 +1,63 @@
+KJB Oikia — verifica 2026-11-28
+Node 24.21.0; npm 11.12.1; Chrome headless macOS
+
+
+npm run check (finale)
+ Test Files  5 passed (5)
+      Tests  74 passed (74)
+✓ 164 modules transformed.
+✓ built in 7.02s
+
+npm run test:e2e (suite completa)
+  ✓   1 tests/e2e/controls.spec.ts:4:1 › tastiera, collisione al bordo, pausa e salvataggio della posizione (18.9s)
+  ✓   2 tests/e2e/controls.spec.ts:51:1 › muto, preferenze persistenti e pannelli a 1920 e ultrawide (2.1s)
+  ✓   3 tests/e2e/controls.spec.ts:92:1 › esposizione riporta davvero lo sprite sulla soglia senza perdere oggetti (2.9s)
+  ✓   4 tests/e2e/discovery.spec.ts:5:1 › map contains only known miniatures and retains discovery after reload (1.2s)
+  ✓   5 tests/e2e/discovery.spec.ts:12:1 › partner arrows do not move P1 and leaving restores solo arrows (2.5s)
+  ✓   6 tests/e2e/expansion.spec.ts:21:1 › new riddle accepts text shortcuts, persists hints and pays once (1.4s)
+  ✓   7 tests/e2e/expansion.spec.ts:45:31 › riddle minuti: full backpack, equivalent answer and saved reward (924ms)
+  ✓   8 tests/e2e/expansion.spec.ts:45:31 › riddle aria: full backpack, equivalent answer and saved reward (853ms)
+  ✓   9 tests/e2e/expansion.spec.ts:45:31 › riddle silenzio: full backpack, equivalent answer and saved reward (809ms)
+  ✓  10 tests/e2e/expansion.spec.ts:45:31 › riddle rotonda: full backpack, equivalent answer and saved reward (867ms)
+  ✓  11 tests/e2e/expansion.spec.ts:45:31 › riddle bis: full backpack, equivalent answer and saved reward (748ms)
+  ✓  12 tests/e2e/expansion.spec.ts:45:31 › riddle registro: full backpack, equivalent answer and saved reward (745ms)
+  ✓  13 tests/e2e/expansion.spec.ts:64:1 › solo clamp completes a coop quest and token unlock remains purchased on reload (1.3s)
+  ✓  14 tests/e2e/expansion.spec.ts:85:1 › two human inputs cooperate and leaving resets the uncompleted mechanism (974ms)
+  ✓  15 tests/e2e/full-game.spec.ts:59:1 › dall’ingresso ai tre HorcRox e al finale attraverso l’interfaccia (7.3m)
+  ✓  16 tests/e2e/full-game.spec.ts:206:3 › menu, pannelli e rapporto 16:9 a 390px (1.5s)
+  ✓  17 tests/e2e/full-game.spec.ts:206:3 › menu, pannelli e rapporto 16:9 a 768px (1.6s)
+  ✓  18 tests/e2e/full-game.spec.ts:206:3 › menu, pannelli e rapporto 16:9 a 1440px (1.7s)
+  ✓  19 tests/e2e/full-game.spec.ts:234:1 › salvataggio futuro protetto e nuova partita con copia di recupero (745ms)
+  ✓  20 tests/e2e/input-v2.spec.ts:11:1 › input, textarea e contenteditable: lettere gameplay, spazi, accenti e composizione (1.0s)
+  ✓  21 tests/e2e/input-v2.spec.ts:44:1 › fullscreen richiesto nel gesto, rifiuto e API assente non bloccano la partita (1.5s)
+  ✓  22 tests/e2e/input-v2.spec.ts:69:1 › fullscreen nativo, ridimensionamento e uscita conservano la partita (805ms)
+  ✓  23 tests/e2e/review.spec.ts:36:1 › focus della cintura stabile, spazio nativo e dialogo isolato (2.0s)
+  ✓  24 tests/e2e/review.spec.ts:53:1 › bundle esportato: scelta della copia e ripristino senza perdere l’originale (804ms)
+  ✓  25 tests/e2e/review.spec.ts:92:1 › importazione malformata respinta, testo ostile resta testo (825ms)
+  ✓  26 tests/e2e/review.spec.ts:129:1 › audio lento: chiudere la prova impedisce che il caricamento la riapra (2.1s)
+  ✓  27 tests/e2e/review.spec.ts:149:1 › audio lento: pausa prima del decode, poi ripresa dallo zero (2.2s)
+  ✓  28 tests/e2e/review.spec.ts:169:1 › senza file musicali passa alla prova assistita e la registra (1.0s)
+  ✓  29 tests/e2e/review.spec.ts:188:1 › tre easter egg scopribili, persistenti e senza ricompense duplicate (22.9s)
+  ✓  30 tests/e2e/review.spec.ts:234:1 › memoria negata: il menu salvataggi resta utilizzabile (609ms)
+  ✓  31 tests/e2e/review.spec.ts:250:1 › clock audio bloccato: assistenza automatica invece di attesa infinita (3.7s)
+  ✓  32 tests/e2e/timed.spec.ts:13:1 › ritmo audio: 12 cue, pausa coerente, vittoria e panino conservato (32.1s)
+  ✓  33 tests/e2e/timed.spec.ts:61:1 › boss a tempo: schivate reali e round di pulizia con cooldown (53.8s)
+  ✓  34 tests/e2e/timed.spec.ts:113:1 › fallire un duello non consuma oggetti e annota la soluzione (1.9s)
+  34 passed (10.1m)
+
+Regressione mirata dopo correzione cameo P2
+  ✓   1 tests/e2e/discovery.spec.ts:5:1 › map contains only known miniatures and retains discovery after reload (2.2s)
+  ✓   2 tests/e2e/discovery.spec.ts:12:1 › partner arrows do not move P1 and leaving restores solo arrows (2.9s)
+  ✓   3 tests/e2e/expansion.spec.ts:21:1 › new riddle accepts text shortcuts, persists hints and pays once (1.7s)
+  ✓   4 tests/e2e/expansion.spec.ts:45:31 › riddle minuti: full backpack, equivalent answer and saved reward (1.5s)
+  ✓   5 tests/e2e/expansion.spec.ts:45:31 › riddle aria: full backpack, equivalent answer and saved reward (1.1s)
+  ✓   6 tests/e2e/expansion.spec.ts:45:31 › riddle silenzio: full backpack, equivalent answer and saved reward (972ms)
+  ✓   7 tests/e2e/expansion.spec.ts:45:31 › riddle rotonda: full backpack, equivalent answer and saved reward (1.6s)
+  ✓   8 tests/e2e/expansion.spec.ts:45:31 › riddle bis: full backpack, equivalent answer and saved reward (1.5s)
+  ✓   9 tests/e2e/expansion.spec.ts:45:31 › riddle registro: full backpack, equivalent answer and saved reward (1.2s)
+  ✓  10 tests/e2e/expansion.spec.ts:64:1 › solo clamp completes a coop quest and token unlock remains purchased on reload (1.6s)
+  ✓  11 tests/e2e/expansion.spec.ts:85:1 › two human inputs cooperate and leaving resets the uncompleted mechanism (1.2s)
+  11 passed (19.4s)
+
+Produzione: npm run qa:smoke superato, rapporto ../reports/production-smoke.json
+Demo cooperativa: input e ricompensa verificati; nessun pageerror.

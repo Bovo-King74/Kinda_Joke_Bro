@@ -1,0 +1,33 @@
+{
+  "source": "docs/assets/sources/map-miniatures.png",
+  "grid": [
+    4,
+    4
+  ],
+  "cell": [
+    384,
+    256
+  ],
+  "runtime": [
+    192,
+    128
+  ],
+  "order": [
+    "ingresso",
+    "scale",
+    "salotto",
+    "cucina",
+    "corridoio",
+    "piacere",
+    "bagno1",
+    "bagno2",
+    "bagno3",
+    "bagno4",
+    "magazzino",
+    "notte",
+    "camera1",
+    "camera2"
+  ],
+  "generator": "built-in image_gen",
+  "use": "discovered room thumbnails only"
+}

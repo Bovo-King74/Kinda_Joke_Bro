@@ -1,3 +1,4 @@
+import { isTextEntry } from "../input";
 import type { Challenge } from "./index";
 import { escapeHtml as escape } from "../shared/html";
 export function dodge(this: Challenge, assist: boolean) {
@@ -46,6 +47,7 @@ export function dodge(this: Challenge, assist: boolean) {
     })),
   );
   const key = (e: KeyboardEvent) => {
+    if (e.isComposing || isTextEntry(e.target)) return;
     if (isPaused()) return;
     if (e.key === "ArrowLeft") {
       e.preventDefault();

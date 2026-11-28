@@ -1,3 +1,5 @@
+> Per l’evoluzione modulare, la cooperativa e le verifiche del 28 novembre 2026, consulta il [rapporto aggiornato](qa/EVOLUTION.md). Il resoconto seguente è conservato come storico della revisione precedente.
+
 # Rapporto di verifica — KJB Escape Room
 
 Ambiente: macOS, Node 24.21.0, npm 11.12.1, Google Chrome in esecuzione headless tramite Playwright. Le verifiche riguardano questa ricostruzione, non ereditano gli esiti della demo precedente.

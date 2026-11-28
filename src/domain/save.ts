@@ -1,3 +1,4 @@
+import { migrateWorld } from "./worldVersion";
 import { validateState, type State } from "./engine";
 export const PREFIX = "kjb-oikia-v1-";
 export type Slot = "auto" | "1" | "2" | "3";
@@ -16,7 +17,7 @@ export function readSave(
   }
   if (!raw) return {};
   try {
-    const s = JSON.parse(raw);
+    const s = migrateWorld(JSON.parse(raw));
     if (!validateState(s))
       return {
         error: "Salvataggio incompatibile: conservato senza modifiche.",
@@ -34,7 +35,7 @@ export function save(storage: Storage, slot: Slot, s: State, replace = false) {
   if (previous.error && !replace) return false;
   const raw = JSON.stringify(s);
   if (previous.raw === raw) return true;
-  if (previous.raw && (replace || previous.state?.run !== s.run))
+  if (previous.raw && (replace || previous.state?.run !== s.run || !JSON.parse(previous.raw).flags?.includes("world-v2")))
     storage.setItem(
       PREFIX +
         "recovery-" +
@@ -53,13 +54,14 @@ export function save(storage: Storage, slot: Slot, s: State, replace = false) {
 export function importCandidates(
   value: unknown,
 ): { label: string; state: State }[] {
+  value = migrateWorld(value);
   if (validateState(value))
     return [{ label: "Partita importata", state: value }];
   if (!value || typeof value !== "object" || Array.isArray(value)) return [];
   return Object.entries(value).flatMap(([label, raw]) => {
     if (!label.startsWith(PREFIX) || typeof raw !== "string") return [];
     try {
-      const state: unknown = JSON.parse(raw);
+      const state: unknown = migrateWorld(JSON.parse(raw));
       return validateState(state) ? [{ label, state }] : [];
     } catch {
       return [];

@@ -1,3 +1,4 @@
+import { isTextEntry } from "../input";
 import type { Challenge } from "./index";
 import { challenges } from "../../domain/content";
 import rhythm from "../../../public/assets/audio/rhythm_cues.json";
@@ -75,6 +76,7 @@ export function dance(this: Challenge, assist: boolean) {
     }
   });
   const key = (e: KeyboardEvent) => {
+    if (e.isComposing || isTextEntry(e.target)) return;
     const map: Record<string, string> = {
       ArrowLeft: "Sinistra",
       ArrowUp: "Su",

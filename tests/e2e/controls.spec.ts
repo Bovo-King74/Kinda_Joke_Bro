@@ -1,3 +1,4 @@
+import { rooms } from "../../src/domain/content";
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 test("tastiera, collisione al bordo, pausa e salvataggio della posizione", async ({
@@ -12,7 +13,7 @@ test("tastiera, collisione al bordo, pausa e salvataggio della posizione", async
   await expect(page.locator("#loading")).toBeHidden();
   await page.waitForTimeout(350);
   await page.keyboard.down("a");
-  await page.waitForTimeout(3600);
+  await page.waitForTimeout(11000);
   await page.keyboard.up("a");
   await page.keyboard.press("Escape");
   const before = await page.evaluate(() =>
@@ -25,7 +26,7 @@ test("tastiera, collisione al bordo, pausa e salvataggio della posizione", async
   );
   expect(saved.x).toBeGreaterThanOrEqual(16);
   expect(saved.x).toBeLessThan(25);
-  expect(saved.y).toBeCloseTo(280, 0);
+  expect(saved.y).toBeCloseTo(rooms.ingresso.height * 280 / 360, 0);
   await page.waitForTimeout(1200);
   await page.locator('[data-save="2"]').click();
   const after = await page.evaluate(() =>
@@ -35,7 +36,7 @@ test("tastiera, collisione al bordo, pausa e salvataggio della posizione", async
   expect(after.moving).toBe(saved.moving);
   await page.getByRole("button", { name: "Chiudi pannello" }).click();
   await page.keyboard.down("w");
-  await page.waitForTimeout(2600);
+  await page.waitForTimeout(5000);
   await page.keyboard.up("w");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Salva o carica" }).click();
@@ -43,8 +44,8 @@ test("tastiera, collisione al bordo, pausa e salvataggio della posizione", async
   const top = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("kjb-oikia-v1-2")!),
   );
-  expect(top.y).toBeGreaterThanOrEqual(75);
-  expect(top.y).toBeLessThan(85);
+  expect(top.y).toBeGreaterThanOrEqual(rooms.ingresso.height * 75 / 360);
+  expect(top.y).toBeLessThan(rooms.ingresso.height * 75 / 360 + 10);
   expect(top.minutes).toBeGreaterThan(before.minutes);
 });
 test("muto, preferenze persistenti e pannelli a 1920 e ultrawide", async ({
@@ -106,8 +107,8 @@ test("esposizione riporta davvero lo sprite sulla soglia senza perdere oggetti",
   const s = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("kjb-oikia-v1-3")!),
   );
-  expect(s.x).toBe(320);
-  expect(s.y).toBe(320);
+  expect(s.x).toBe(rooms.bagno3.width / 2);
+  expect(s.y).toBe(rooms.bagno3.height * 320 / 360);
   expect(s.exposure).toBe(0);
   expect(s.journal.join(" ")).toContain("nessun oggetto perso");
 });

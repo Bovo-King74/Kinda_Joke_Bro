@@ -1,3 +1,9 @@
+import { mountMenuAmbience } from "./menuAmbience";
+import { expansion } from "./screens/expansion";
+import { tokens, coopSession } from "../domain/expansion";
+import { hearts, MAX_HEARTS, recoverHealth } from "../domain/vitality";
+import { discoverExits } from "../domain/discovery";
+import { InputContexts, isTextEntry, enterFullscreen } from "./input";
 import { saves, download, exportRecovery } from "./screens/saves";
 import { options, calibrate, credits } from "./screens/settings";
 import { inventory, storage, recipeInfo, crafting } from "./screens/inventory";
@@ -74,6 +80,8 @@ export class App {
   saveWarning = false;
   beltMarkup = "";
   returnFocus?: HTMLElement;
+  inputContexts: InputContexts;
+  menuCleanup = () => {};
   pendingCleanup = () => {};
   constructor() {
     try {
@@ -90,7 +98,8 @@ export class App {
     } catch {}
     this.applySettings();
     document.querySelector("#app")!.innerHTML =
-      `<header class="topbar"><h1>KJB Escape Room</h1><div id="belt" class="belt"></div><span id="clock"></span><button id="fullscreen" aria-label="Schermo intero">Schermo intero</button></header><main><div id="welcome"></div><div id="play" hidden><div id="game-frame"><div id="game" role="img" aria-label="Oikia, esplorazione in pixel art. Usa WASD o frecce, E per interagire, oppure il menu Esplora."></div><div id="loading">Caricamento della Oikia…</div><div id="room-label"></div></div><div class="game-bottom"><p id="near">WASD o frecce per muoverti</p><nav aria-label="Comandi del gioco"><button data-nav="explore">Esplora</button><button data-nav="inventory">Zaino · I</button><button data-nav="journal">Diario · R</button><button data-nav="map">Mappa · M</button><button data-nav="pause">Pausa · Esc</button></nav><div id="status"></div></div><div class="touch-controls" aria-label="Controlli touch"><div class="dpad"><button data-move="0,-1" aria-label="Muovi su">↑</button><button data-move="-1,0" aria-label="Muovi a sinistra">←</button><button data-move="0,1" aria-label="Muovi giù">↓</button><button data-move="1,0" aria-label="Muovi a destra">→</button></div><button id="touch-interact">Interagisci</button></div></div></main><div id="modal-root"></div><div id="toast" role="status" aria-live="polite"></div><footer id="footer">Kinda Joking Bro · Oikia, Bovolone · Un’avventura del gruppo</footer>`;
+      `<header class="topbar"><h1>KJB Escape Room</h1><div id="belt" class="belt"></div><span id="clock"></span><button id="fullscreen" aria-label="Schermo intero">Schermo intero</button></header><main><div id="welcome"></div><div id="play" hidden><div id="game-frame"><div id="game" tabindex="0" role="img" aria-label="Oikia, esplorazione in pixel art. Usa WASD o frecce, E per interagire, oppure il menu Esplora."></div><div id="loading">Caricamento della Oikia…</div><div id="room-label"></div><div id="world-hud"><div class="vitality"><div id="hearts" aria-label="Salute"></div><span id="token-count"></span></div><nav class="hud-tools" aria-label="Scorciatoie"><button data-hud="inventory" aria-label="Zaino · I"><img src="/assets/icons/icons8/backpack.png" alt=""><kbd>I</kbd></button><button data-hud="map" aria-label="Mappa · M"><img src="/assets/icons/icons8/map.png" alt=""><kbd>M</kbd></button><button data-hud="journal" aria-label="Diario · R"><img src="/assets/icons/icons8/diary.png" alt=""><kbd>R</kbd></button><button data-hud="pause" aria-label="Pausa · Esc"><img src="/assets/icons/icons8/settings.png" alt=""><kbd>Esc</kbd></button></nav></div></div><div class="game-bottom"><p id="near">WASD o frecce per muoverti</p><nav aria-label="Comandi del gioco"><button data-nav="explore">Esplora</button><button data-nav="inventory">Zaino · I</button><button data-nav="journal">Diario · R</button><button data-nav="map">Mappa · M</button><button data-nav="expansion">Fuori programma</button><button data-nav="pause">Pausa · Esc</button></nav><div id="status"></div></div><div class="touch-controls" aria-label="Controlli touch"><div class="dpad"><button data-move="0,-1" aria-label="Muovi su">↑</button><button data-move="-1,0" aria-label="Muovi a sinistra">←</button><button data-move="0,1" aria-label="Muovi giù">↓</button><button data-move="1,0" aria-label="Muovi a destra">→</button></div><button id="touch-interact">Interagisci</button></div></div></main><div id="modal-root"></div><div id="toast" role="status" aria-live="polite"></div><footer id="footer">Kinda Joking Bro · Oikia, Bovolone · Un’avventura del gruppo</footer>`;
+    this.inputContexts = new InputContexts(this);
     this.challenge = new Challenge({
       panel: (t, b, a) => this.panel(t, b, a),
       close: () => this.close(),
@@ -118,17 +127,19 @@ export class App {
       done: (id, score) => this.challengeDone(id, score),
     });
     document.querySelector("#fullscreen")!.addEventListener("click", () => {
-      if (document.fullscreenElement) void document.exitFullscreen();
-      else
-        document.documentElement
-          .requestFullscreen()
-          .catch(() =>
-            this.toast("Schermo intero non disponibile in questo browser."),
-          );
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      else enterFullscreen(() => this.toast("Schermo intero non disponibile: puoi continuare nella finestra."));
+    });
+    document.addEventListener("fullscreenchange", () => {
+      this.inputContexts.reset();
+      this.game?.scale.refresh();
+      const button = document.querySelector("#fullscreen")!;
+      button.textContent = document.fullscreenElement ? "Esci da schermo intero" : "Schermo intero";
+      button.setAttribute("aria-label", button.textContent);
     });
     document
-      .querySelectorAll<HTMLButtonElement>("[data-nav]")
-      .forEach((b) => (b.onclick = () => this.nav(b.dataset.nav!)));
+      .querySelectorAll<HTMLButtonElement>("[data-nav], [data-hud]")
+      .forEach((b) => (b.onclick = () => this.nav((b.dataset.nav ?? b.dataset.hud)!)));
     document.querySelectorAll<HTMLButtonElement>("[data-move]").forEach((b) => {
       b.onpointerdown = (e) => {
         e.preventDefault();
@@ -160,6 +171,7 @@ export class App {
     this.welcome();
   }
   applySettings() {
+    if(this.settings.reduced) this.menuCleanup?.();
     this.mixer.muted = this.settings.muted;
     this.mixer.music = Math.max(0, Math.min(1, this.settings.music));
     this.mixer.effects = Math.max(0, Math.min(1, this.settings.effects));
@@ -189,11 +201,12 @@ export class App {
     } catch {}
   }
   welcome() {
+    this.menuCleanup();
     this.started = false;
     document.querySelector<HTMLElement>("#play")!.hidden = true;
     const el = document.querySelector<HTMLElement>("#welcome")!;
     el.hidden = false;
-    el.innerHTML = `<div class="welcome-art"><img src="/assets/rooms/ingresso.png" alt="Il portone della Oikia, il ficus e il tappeto blu"><div class="welcome-relics">${quests.map((q) => `<img src="/assets/horcrox/${q.asset}/icon_128.png" alt="${q.title}">`).join("")}</div></div><div class="welcome-copy"><h2>Due minuti.<br>Poi esci.</h2><p>Una porta chiusa, tre HorcRox e una casa che ha sempre un’altra cosa da chiederti.</p><button class="primary" id="new-game">Entra nella Oikia</button><button id="resume">Riprendi una partita</button><div class="welcome-links"><button id="welcome-settings">Impostazioni</button><button id="credits">Crediti e fonti</button></div><p class="small">Esplora, ascolta, collega gli indizi.<br>Puoi giocare anche senza audio e senza prove a tempo.</p></div>`;
+    el.innerHTML = `<div class="welcome-art"><img src="/assets/world/menu-oikia.png" alt="Il portone, il ficus e gli arredi della Oikia"><div id="menu-ambience"></div><span class="menu-character" aria-hidden="true"></span><div class="welcome-relics">${quests.map((q) => `<img src="/assets/horcrox/${q.asset}/icon_128.png" alt="${q.title}">`).join("")}</div></div><div class="welcome-copy"><h2>Due minuti.<br>Poi esci.</h2><p>Una porta chiusa, tre HorcRox e una casa che ha sempre un’altra cosa da chiederti.</p><button class="primary" id="new-game">Entra nella Oikia</button><button id="resume">Riprendi una partita</button><div class="welcome-links"><button id="welcome-settings">Impostazioni</button><button id="credits">Crediti e fonti</button></div><p class="small">Esplora, ascolta, collega gli indizi.<br>Puoi giocare anche senza audio e senza prove a tempo.</p></div>`;
     el.querySelector("#new-game")!.addEventListener("click", () =>
       this.selectHero(),
     );
@@ -209,6 +222,7 @@ export class App {
     document.querySelector("#clock")!.textContent = "";
     document.querySelector("#belt")!.innerHTML = "";
     this.beltMarkup = "";
+    void mountMenuAmbience(el.querySelector<HTMLElement>("#menu-ambience")!, this.settings.reduced).then(cleanup => { if(this.started) cleanup(); else this.menuCleanup = cleanup; }).catch(() => {});
     void this.mixer.play("01_due_minuti");
   }
   async selectHero() {
@@ -238,6 +252,8 @@ export class App {
     );
   }
   start() {
+    this.menuCleanup();
+    enterFullscreen(() => this.toast("Schermo intero non disponibile: la partita continua nella finestra."));
     this.started = true;
     this.route = [];
     document.querySelector<HTMLElement>("#welcome")!.hidden = true;
@@ -257,7 +273,16 @@ export class App {
         onInteract: (p) => this.interact(p),
         onDoor: (to) => this.door(to),
         onStep: (dt, moving) => {
+          const previousRoom = this.state.room;
+          const previousHearts = hearts(this.state);
           tick(this.state, dt, moving);
+          if (this.state.room !== previousRoom) {
+            this.scene?.loadRoom(); this.persist();
+            this.toast("Leati ti rimette in piedi. Salute recuperata, oggetti conservati.");
+          } else if (hearts(this.state) < previousHearts) {
+            this.persist(); void this.mixer.effect("aura_hit");
+            this.toast("Esposizione alta: −1 cuore. Torna alla ventola o riposa da Leati.");
+          }
           this.auto += dt;
           this.hudClock += dt;
           if (this.auto >= 15) {
@@ -267,7 +292,8 @@ export class App {
           if (
             hour(this.state) >= 20 &&
             hour(this.state) < 20.15 &&
-            !has(this.state, "dinner-" + day(this.state))
+            !has(this.state, "dinner-" + day(this.state)) &&
+            !this.panelOpen && !this.scene?.path.length
           ) {
             flag(this.state, "dinner-" + day(this.state));
             this.panel(
@@ -292,6 +318,7 @@ export class App {
           document.querySelector("#near")!.textContent = t;
         },
         onReady: () => {
+          this.inputContexts.sync(true);
           document.querySelector<HTMLElement>("#loading")!.hidden = true;
           this.hud();
         },
@@ -338,6 +365,12 @@ export class App {
   hud() {
     if (!this.started) return;
     document.querySelector("#clock")!.textContent = clockLabel(this.state);
+    document.querySelector("#token-count")!.textContent = `${tokens(this.state)} token`;
+    const health = hearts(this.state);
+    const heartEl = document.querySelector("#hearts")!;
+    heartEl.setAttribute("aria-label", `Salute ${health} su ${MAX_HEARTS}`);
+    const healthMarkup = Array.from({length: MAX_HEARTS}, (_,i) => `<img src="/assets/icons/icons8/heart.png" class="${i < health ? "" : "empty"}" alt="">`).join("");
+    if (heartEl.innerHTML !== healthMarkup) heartEl.innerHTML = healthMarkup;
     document.querySelector("#room-label")!.textContent =
       rooms[this.state.room].name;
     const beltMarkup = quests
@@ -399,6 +432,7 @@ export class App {
       .querySelectorAll<HTMLElement>("#app > header, #app > main, #footer")
       .forEach((e) => (e.inert = true));
     this.panelOpen = true;
+    this.inputContexts.sync(true);
     this.currentPanel = title;
     if (this.bridge) this.bridge.paused = true;
     this.scene?.stop();
@@ -452,8 +486,10 @@ export class App {
     document.querySelector("#modal-root")!.innerHTML = "";
     if (this.bridge) this.bridge.paused = !this.started;
     this.scene?.stop();
+    this.inputContexts.sync(true);
     this.mixer.apply();
-    if (this.returnFocus?.isConnected) this.returnFocus.focus();
+    if (this.started && coopSession(this.state).joined) document.querySelector<HTMLElement>("#game")?.focus();
+    else if (this.returnFocus?.isConnected) this.returnFocus.focus();
     else
       document
         .querySelector<HTMLButtonElement>(
@@ -468,6 +504,8 @@ export class App {
   }
   key(e: KeyboardEvent) {
     const target = e.target as HTMLElement;
+    if (e.isComposing || this.inputContexts.composing) return;
+    if (isTextEntry(target) && e.key !== "Tab") return;
     if (this.panelOpen) {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -479,7 +517,7 @@ export class App {
       if (e.key === "Tab") {
         const focus = [
           ...panel.querySelectorAll<HTMLElement>(
-            "button:not(:disabled),input,select,a[href]",
+            "button:not(:disabled),input,textarea,select,a[href],[contenteditable=\"true\"],[tabindex=\"0\"]",
           ),
         ];
         const first = focus[0],
@@ -510,11 +548,15 @@ export class App {
     )
       return;
     if (
-      ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)
+      e.key === " "
     )
       e.preventDefault();
     if (e.repeat) return;
     const key = e.key.toLowerCase();
+    if (key === "enter" && coopSession(this.state).joined && !target.closest("button, a[href]")) {
+      e.preventDefault();
+      this.scene?.interactPartner();
+    }
     if (key === "e" || key === " ") this.scene?.interact();
     if (key === "i") this.inventory();
     if (key === "r" || key === "j") this.journal();
@@ -522,12 +564,14 @@ export class App {
     if (key === "escape") this.pause();
   }
   nav(name: string) {
+    if (name === "expansion") this.expansion();
     if (name === "explore") this.explore();
     if (name === "inventory") this.inventory();
     if (name === "journal") this.journal();
     if (name === "map") this.map();
     if (name === "pause") this.pause();
   }
+  expansion = expansion.bind(this);
   explore = explore.bind(this);
   door(to: string) {
     const error = travel(this.state, to);
@@ -536,6 +580,7 @@ export class App {
       this.toast(error);
       return;
     }
+    discoverExits(this.state);
     void this.mixer.effect("door_open");
     this.scene?.loadRoom();
     this.persist();
@@ -563,8 +608,11 @@ export class App {
   interact(p: Point) {
     this.route = [];
     const s = this.state;
+    flag(s, `seen:${s.room}:${p.id}`);
+    this.persist();
     void this.mixer.effect("ui_confirm");
     switch (p.kind) {
+      case "expansion": this.expansion(); return;
       case "easter-egg": {
         const found = discoverEasterEgg(s, String(p.ref));
         if (!found) return;
@@ -591,8 +639,9 @@ export class App {
         {
           const previous = s.inventory.length;
           this.toast(pickup(s, String(p.ref)));
-          if (s.inventory.length > previous)
-            void this.mixer.effect("item_pickup");
+          if (s.inventory.length > previous) {
+            void this.mixer.effect("item_pickup"); this.scene?.pickupFeedback();
+          }
         }
         break;
       case "photo":
@@ -1254,9 +1303,10 @@ export class App {
   pause() {
     this.panel(
       "Un momento di pausa",
-      "<p>L’orologio, gli spostamenti e i malus sono fermi. Gli indizi ti aspettano.</p>",
+      `<p>L’orologio, gli spostamenti e i malus sono fermi. Gli indizi ti aspettano.</p><details><summary>Cuori e checkpoint · [PROPOSTA]</summary><p>${MAX_HEARTS} cuori di salute, separati dall’Aura e dai tentativi delle sfide. A esposizione 100 perdi un cuore e torni alla soglia. A zero Leati ti riporta all’Ingresso e recuperi tutta la salute, senza perdere oggetti. Riposare all’Ingresso cura gratis.</p></details>`,
       [
         { label: "Riprendi", run: () => this.close() },
+        ...(this.state.room === "ingresso" ? [{ label: "Riposa da Leati · recupera salute", run: () => { recoverHealth(this.state); this.persist(); this.hud(); this.close(); this.toast("Salute recuperata."); } }] : []),
         { label: "Salva o carica", run: () => this.saves(true) },
         { label: "Impostazioni", run: () => this.options() },
         {

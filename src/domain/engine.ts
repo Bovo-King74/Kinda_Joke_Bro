@@ -1,3 +1,4 @@
+import { exposureDamage } from "./vitality";
 import { rooms, items, quests, clues, secrets, challenges } from "./content";
 export type Hero = "mef" | "nanni" | "sbanghe" | "orfy";
 export type Relic = "portrait" | "book" | "pot";
@@ -54,8 +55,8 @@ export function fresh(
     hero,
     difficulty,
     room: "ingresso",
-    x: 320,
-    y: 280,
+    x: rooms.ingresso.width / 2,
+    y: rooms.ingresso.height * 280 / 360,
     minutes: 960,
     active: 0,
     moving: 0,
@@ -65,7 +66,7 @@ export function fresh(
     keys: [],
     relics: [],
     words: {},
-    flags: ["intro"],
+    flags: ["intro", "world-v2"],
     journal: [
       "Recupera Ritratto, Libro e Pentola. Il portone è chiuso da Fosca. Puoi iniziare da qualsiasi arco.",
     ],
@@ -149,11 +150,12 @@ export function tick(s: State, dt: number, moving: boolean) {
           (safe ? -10 : ({ bagno3: 5, bagno4: 8, magazzino: 4 }[s.room] ?? 0)),
     );
     if (s.exposure >= 100) {
-      s.x = 320;
-      s.y = 320;
+      s.x = rooms[s.room].width / 2;
+      s.y = rooms[s.room].height * 320 / 360;
       s.minutes += 10;
       s.exposure = 0;
       note(s, "Esposizione alta: ritorno sulla soglia, nessun oggetto perso.");
+      exposureDamage(s);
     }
   }
 }

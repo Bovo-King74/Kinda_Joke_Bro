@@ -29,3 +29,9 @@ Critica finale (autovalutazione, non giuria esterna):
 L’inspector del menu ha dato **0 FAIL** a 1440, 768 e 390. Due WARN motivati: «palette-cream» rileva il testo avorio su fondo scuro, non un fondo crema; «colour-sprawl» rileva la pixel art originale, che va mantenuta a colori per fedeltà alla fonte. Il lint non rileva pattern vietati; segnala soltanto il nome tecnico `unlock` del mixer come se fosse copy commerciale.
 
 Non esistono scroll scene o clip esterne. Nessun asset del gruppo viene presentato come fotografia di una stanza diversa. I testi campione da personalizzare sono marcati [PROPOSTA] nei JSON e nelle decisioni.
+
+## Revisione del 22 novembre 2026
+
+La direzione precedente è conservata come storico. L'evoluzione corrente usa cornici ottone/legno, materiali caldi, nuove miniature della mappa e scena originale del menu prodotte con imagegen. Gli arredi non vengono più ripetuti per riempire gli enormi rettangoli di collisione precedenti: ogni impronta ha un oggetto alla scala dei personaggi e nuovi gruppi lasciano passaggi secondari e la corsia inferiore. I simboli piccoli dei punti sono icone esplicite, non mobili in miniatura.
+
+Sono stati riesaminati i render reali, compreso il Salotto, correggendo l'eccessiva ripetizione. Il nuovo inspector app segnala un FAIL sulle ombre/cornici dei pulsanti e due WARN sulla palette calda, mantenuti intenzionalmente per il brief pixel art. Il precedente esito 0 FAIL si riferisce alla versione precedente, non a questa. Le schermate aggiornate, la demo e i limiti della resa sono nel [rapporto evoluzione](../qa/EVOLUTION.md). Nessun voto numerico precedente certifica la nuova versione.

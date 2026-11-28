@@ -1,3 +1,4 @@
+import { roomRoute } from "../../src/domain/navigation";
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 const rooms = JSON.parse(
@@ -20,23 +21,28 @@ async function start(p: Page, hero = "orfy") {
 async function room(p: Page, id: string) {
   console.log("Stanza:", id);
   await close(p);
-  await p.locator('[data-nav="map"]').click();
-  const button = p.locator(`[data-room="${id}"]`);
-  if (await button.isDisabled()) {
-    await close(p);
-    return;
+  const label = await p.locator("#room-label").textContent();
+  const current = Object.keys(rooms).find(k => rooms[k].name === label)!;
+  for(const next of roomRoute(current,id)) {
+    await p.locator('[data-nav="explore"]').click();
+    await p.locator(`[data-door="${next}"]`).click();
+    await expect(p.locator("#room-label")).toHaveText(rooms[next].name, {timeout:90000});
+    await expect(p.locator("#modal-root")).toBeEmpty();
   }
-  await button.click();
-  await expect(p.locator("#room-label")).toHaveText(rooms[id].name, {
-    timeout: 90000,
-  });
-  await expect(p.locator("#modal-root")).toBeEmpty();
+
 }
-async function point(p: Page, id: string, dialogue?: string) {
+async function point(p: Page, id: string, dialogue?: string | RegExp) {
   console.log("Interazione:", id);
   await close(p);
   await p.locator('[data-nav="explore"]').click();
   await p.locator("#toast").evaluate((e) => e.classList.remove("show"));
+  // NPCs attend the short dinner in the living room. Let the real world clock
+  // finish it with the panel closed, then rebuild the destination list.
+  if (["ori", "tommaso", "jb"].includes(id) && !(await p.locator(`[data-point="${id}"]`).count())) {
+    await close(p);
+    await p.waitForTimeout(10000);
+    await p.locator('[data-nav="explore"]').click();
+  }
   await p.locator(`[data-point="${id}"]`).click();
   if (dialogue)
     await expect(p.locator("#panel-title")).toHaveText(dialogue, {
@@ -53,12 +59,16 @@ async function decode(p: Page, word: string) {
 test("dall’ingresso ai tre HorcRox e al finale attraverso l’interfaccia", async ({
   page,
 }) => {
-  test.setTimeout(600000);
+  test.setTimeout(1200000);
   page.setDefaultTimeout(15000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await start(page);
+  await page.addLocatorHandler(page.getByRole('dialog',{name:'È ora di cena'}), async () => {
+    await page.getByRole('button',{name:'Continua',exact:true}).click();
+  });
   await page.screenshot({ path: "docs/qa/screenshots/e2e-start.png" });
+  await point(page, "torcia");
   await room(page, "cucina");
   await point(page, "pane");
   await point(page, "mortadella");
@@ -99,7 +109,7 @@ test("dall’ingresso ai tre HorcRox e al finale attraverso l’interfaccia", as
     () => JSON.parse(localStorage.getItem("kjb-oikia-v1-auto")!).portraitRoom,
   );
   await room(page, target);
-  await point(page, target + "-cerca", "Tre nascondigli");
+  await point(page, target + "-cerca", /Tre nascondigli|La cornice è passata di qui/);
   if (
     await page
       .getByRole("heading", { name: "La cornice è passata di qui" })

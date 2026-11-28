@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "proposal": true,
+  "riddles": [
+    {
+      "id": "minuti",
+      "title": "La riunione che non finisce",
+      "room": "ingresso",
+      "proposal": true,
+      "prompt": "La bacheca dice «ci mettiamo due minuti». Un verbale misura il tempo in interventi, non in secondi. Quale coppia di parole chiude davvero una riunione KJB?",
+      "answers": [
+        "varie ed eventuali",
+        "varie e eventuali"
+      ],
+      "clues": [
+        {
+          "id": "minuti-1",
+          "room": "ingresso",
+          "text": "Il foglio delle convocazioni termina con VARIE; la riga sotto è stata strappata."
+        },
+        {
+          "id": "minuti-2",
+          "room": "salotto",
+          "text": "Sotto la tazza del presidente: «ED EVENTUALI. Da qui nessuno sa più quanto manca»."
+        }
+      ],
+      "hints": [
+        "Non serve aspettare due minuti reali. Ricomponi la formula del verbale.",
+        "La prima parola è sulla bacheca; le altre sono sotto la tazza in Salotto.",
+        "Scrivi VARIE ED EVENTUALI."
+      ],
+      "success": "Il verbale si chiude. La durata prevista passa da due minuti a «ottimismo».",
+      "reward": 1
+    },
+    {
+      "id": "aria",
+      "title": "Il condizionatore democratico",
+      "room": "bagno1",
+      "proposal": true,
+      "prompt": "Sul rubinetto è scritto: «Ho una corrente ma non bagno; apro le idee ma non una porta». Quale oggetto deve essere aperto?",
+      "answers": [
+        "finestra",
+        "la finestra",
+        "aprire la finestra"
+      ],
+      "clues": [
+        {
+          "id": "aria-1",
+          "room": "bagno1",
+          "text": "Sul vetro una freccia indica aria che entra. Il rubinetto è barrato."
+        },
+        {
+          "id": "aria-2",
+          "room": "notte",
+          "text": "Cartellino del manutentore: «La corrente senza fili qui non è elettrica»."
+        }
+      ],
+      "hints": [
+        "La parola corrente ha più significati.",
+        "Il disegno sul vetro mostra aria; cerca un’apertura sul muro.",
+        "La risposta è FINESTRA."
+      ],
+      "success": "La finestra si apre sul cortile scenografico. Nessuna nuova uscita: soltanto aria e applausi dal rubinetto.",
+      "reward": 1
+    },
+    {
+      "id": "silenzio",
+      "title": "Il prezzo del niente",
+      "room": "camera1",
+      "proposal": true,
+      "prompt": "Il listino di Creams offre PAROLE, CHIACCHIERE e una casella vuota. Una nota dice: «Qui paghi per non sentire niente». Cosa vende l’ultima riga?",
+      "answers": [
+        "silenzio",
+        "il silenzio"
+      ],
+      "clues": [
+        {
+          "id": "silenzio-1",
+          "room": "camera1",
+          "text": "Una ricevuta mostra un fumetto vuoto e il simbolo di una bocca chiusa. Il prezzo è scritto sul retro: zero."
+        },
+        {
+          "id": "silenzio-2",
+          "room": "scale",
+          "text": "Il cartellino sulla panca: «Il contrario di chiacchierare non è sussurrare. Prova a non dire nulla». Le risposte vanno comunque scritte."
+        }
+      ],
+      "hints": [
+        "La casella vuota rappresenta ciò che compri; non inviare una risposta vuota.",
+        "Zero indica assenza di parole, non la lunghezza della risposta scritta.",
+        "Scrivi SILENZIO."
+      ],
+      "success": "Creams timbra una ricevuta vuota. È la prima informazione che mantiene esattamente ciò che promette.",
+      "reward": 1
+    },
+    {
+      "id": "rotonda",
+      "title": "La via senza angoli",
+      "room": "corridoio",
+      "proposal": true,
+      "prompt": "Il plastico ha quattro frecce tutte curve, nessuna precedenza e una nota: «Il nostro programma gira benissimo; arrivare è facoltativo». Quale opera sta finanziando il club?",
+      "answers": [
+        "rotonda",
+        "una rotonda",
+        "rotatoria",
+        "una rotatoria"
+      ],
+      "clues": [
+        {
+          "id": "rotonda-1",
+          "room": "corridoio",
+          "text": "Il trofeo ha una strada ad anello intorno a un vaso. Tutte le uscite sono segnate «prossimamente»."
+        }
+      ],
+      "hints": [
+        "Il progetto è una strada, non una ruota.",
+        "Si gira intorno a un’isola centrale.",
+        "ROTONDA o ROTATORIA."
+      ],
+      "success": "Sul plastico compare finalmente un’uscita di cartone. Il progetto rientra nel budget: era cartone anche il budget.",
+      "reward": 1
+    },
+    {
+      "id": "bis",
+      "title": "L’applauso in dispensa",
+      "room": "cucina",
+      "proposal": true,
+      "prompt": "Sul coperchio trovi «BIS»; sotto il piatto «COTTO». Un cartellino ordina: «Unisci la richiesta del pubblico allo stato del pane, senza aggiungere ingredienti». Che snack ottieni?",
+      "answers": [
+        "biscotto",
+        "un biscotto"
+      ],
+      "clues": [
+        {
+          "id": "bis-1",
+          "room": "cucina",
+          "text": "Sul coperchio: BIS. Il doppio senso è un bis musicale, non due porzioni."
+        },
+        {
+          "id": "bis-2",
+          "room": "camera2",
+          "text": "Poster di Pera: «Il pubblico chiede BIS. Il forno risponde COTTO»."
+        }
+      ],
+      "hints": [
+        "È un rebus di parole: concatenale, non cucinare davvero.",
+        "BIS precede COTTO.",
+        "Scrivi BISCOTTO."
+      ],
+      "success": "La scatola degli applausi si apre: dentro c’è un buono snack, non un ingrediente del panino di Ori.",
+      "reward": 1
+    },
+    {
+      "id": "registro",
+      "title": "L’autorità fuori riga",
+      "room": "magazzino",
+      "proposal": true,
+      "prompt": "Tre timbri: CAPO sulla prima riga, PORTAVOCE sulla seconda, CHIAVE sulla terza. La nota dice: «Conta chi tiene il conto». Quale oggetto dimostra l’autorità, senza fare il nome di nessuno?",
+      "answers": [
+        "registro dei debiti",
+        "il registro dei debiti",
+        "registro",
+        "libro dei debiti"
+      ],
+      "clues": [
+        {
+          "id": "registro-1",
+          "room": "magazzino",
+          "text": "La scatola dei verbali contiene un registro con colonne «debitore, snack, turno pulizie». Non è l’HorcRox."
+        },
+        {
+          "id": "registro-2",
+          "room": "ingresso",
+          "text": "Un cartello di Fosca: «Il titolo sul badge non apre il portone; il conto dei turni sì»."
+        }
+      ],
+      "hints": [
+        "Cerca un documento contabile, non indovinare una nuova identità.",
+        "È il registro conservato nella scatola dei verbali.",
+        "REGISTRO DEI DEBITI."
+      ],
+      "success": "Il registro riceve una linguetta leggibile. La verità completa rimane affidata ai tre HorcRox.",
+      "reward": 1
+    }
+  ],
+  "sidequests": [
+    {
+      "id": "calzini",
+      "title": "Il sindacato dei calzini",
+      "proposal": true,
+      "reward": 2,
+      "steps": [
+        {
+          "id": "calzini-1",
+          "room": "camera1",
+          "action": "Registra il calzino spaiato",
+          "text": "Un calzino chiede un contratto di coppia."
+        },
+        {
+          "id": "calzini-2",
+          "room": "camera2",
+          "action": "Confronta il gemello",
+          "text": "Stesso bordo blu, stessa toppa: la coppia è ricostruita."
+        },
+        {
+          "id": "calzini-3",
+          "room": "notte",
+          "action": "Appendi la coppia al carrello",
+          "text": "Il carrello biancheria inaugura il reparto relazioni stabili."
+        }
+      ]
+    },
+    {
+      "id": "sedie",
+      "title": "Le sedie hanno scioperato",
+      "proposal": true,
+      "reward": 2,
+      "steps": [
+        {
+          "id": "sedie-1",
+          "room": "salotto",
+          "action": "Leggi il manifesto delle sedie",
+          "text": "Chiedono una sola cosa: non essere chiamate sgabelli."
+        },
+        {
+          "id": "sedie-2",
+          "room": "scale",
+          "action": "Recupera la targhetta corretta",
+          "text": "La panca presta un cartellino: SEDIA. Nessun oggetto nello zaino."
+        },
+        {
+          "id": "sedie-3",
+          "room": "salotto",
+          "action": "Riconosci ufficialmente le sedie",
+          "text": "Le sedie tornano al tavolo senza perdere la dignità né le quattro gambe."
+        }
+      ]
+    },
+    {
+      "id": "piante",
+      "title": "Il corso di immobilità",
+      "proposal": true,
+      "reward": 2,
+      "steps": [
+        {
+          "id": "piante-1",
+          "room": "ingresso",
+          "action": "Iscrivi il ficus al corso",
+          "text": "Leati risulta già presente da tre anni."
+        },
+        {
+          "id": "piante-2",
+          "room": "bagno2",
+          "action": "Misura il vaso immobile",
+          "text": "Il vaso supera la prova senza muovere una foglia."
+        },
+        {
+          "id": "piante-3",
+          "room": "ingresso",
+          "action": "Consegna il diploma al ficus",
+          "text": "Diploma: «Ottimo nella presenza, migliorabile negli spostamenti»."
+        }
+      ]
+    },
+    {
+      "id": "museo",
+      "title": "Il museo del caricamento",
+      "proposal": true,
+      "reward": 2,
+      "steps": [
+        {
+          "id": "museo-1",
+          "room": "salotto",
+          "action": "Cataloga il computer al 99%",
+          "text": "L’opera si intitola «Quasi». Il curatore rifiuta aggiornamenti."
+        },
+        {
+          "id": "museo-2",
+          "room": "magazzino",
+          "action": "Trova la cornice per il 99%",
+          "text": "Una scatola offre una cornice digitale: non occupa inventario."
+        },
+        {
+          "id": "museo-3",
+          "room": "salotto",
+          "action": "Inaugura il museo del 99%",
+          "text": "Taglio del nastro completato al 99%. La quest, per cortesia, al 100%."
+        }
+      ]
+    }
+  ],
+  "cooperative": [
+    {
+      "id": "tovaglia",
+      "title": "La tovaglia diplomatica",
+      "room": "salotto",
+      "proposal": true,
+      "reward": 2,
+      "instructions": "Un giocatore legge il simbolo sul fermaglio, l’altro tira il bordo corrispondente. Prima bloccate il fermaglio, poi scegliete il colore letto. Nessuna prova di rapidità.",
+      "reader": "Fermaglio: SOLE → GIALLO. Il rosso è la macchia di sugo, non il segnale.",
+      "choices": [
+        "rosso",
+        "giallo",
+        "blu"
+      ],
+      "answer": "giallo",
+      "success": "La tovaglia resta dritta. Il tavolo dichiara una tregua con i gomiti.",
+      "solo": "In solitaria puoi bloccare il fermaglio con il morsetto gratuito e raggiungere l’altro bordo."
+    },
+    {
+      "id": "antenna",
+      "title": "Radio con due orecchie",
+      "room": "camera2",
+      "proposal": true,
+      "reward": 2,
+      "instructions": "Un giocatore orienta l’antenna leggendo il cartellino; l’altro seleziona il canale. La posizione resta agganciata finché non cambiate stanza o lasciate la cooperativa.",
+      "reader": "Cartellino antenna: tre tacche. Il canale giusto ha lo stesso numero: TRE.",
+      "choices": [
+        "uno",
+        "due",
+        "tre"
+      ],
+      "answer": "tre",
+      "success": "La radio riceve una dichiarazione fondamentale: «Bro, si sente».",
+      "solo": "In solitaria un fermo gratuito mantiene l’antenna orientata mentre selezioni il canale."
+    }
+  ],
+  "characters": [
+    {
+      "id": "samuele",
+      "name": "Samuele",
+      "asset": "samuele_gobbi",
+      "cost": 4,
+      "description": "[PROPOSTA] Ospite giocabile in cooperativa. Non è JB, Baldi o Goat. Nessun bonus necessario alla trama."
+    },
+    {
+      "id": "ori",
+      "name": "Ori · turno libero",
+      "asset": "ori_leonardo_andres",
+      "cost": 6,
+      "description": "[PROPOSTA] Interprete bonus per il secondo giocatore; il cuoco della quest resta il suo ruolo narrativo, senza nuovi dialoghi canonici."
+    }
+  ]
+}

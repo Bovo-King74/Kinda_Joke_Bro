@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-28",
+  "atlasFrames": 16,
+  "roomsWithAlignedFurnitureData": 14,
+  "assets": [
+    {
+      "file": "public/assets/world/props.png",
+      "dimensionsAndChannels": "384x384 srgba 4.0",
+      "sha256": "2229475eae3a9b53b423396b4c89c7b9171566af6b43d448307079974408e5c3"
+    },
+    {
+      "file": "public/assets/world/terrain.png",
+      "dimensionsAndChannels": "256x28 srgb  3.0",
+      "sha256": "00ddcec5ebf2a86709ce62031f81ff08d9a6ff09a6261dbfb7aa443eb42e402c"
+    },
+    {
+      "file": "public/assets/map/bagno1.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "dcff980fddf9e84452497a8f3d8c5e8e7516b717db849264741a655ce85d7f99"
+    },
+    {
+      "file": "public/assets/map/bagno2.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "a8529cd8e71a6a29a4bb6be107f2c287c956a1540df7d1db53e1500539fad502"
+    },
+    {
+      "file": "public/assets/map/bagno3.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "5f159826c0362187d5868ae71a167f9e0de411ec75e1194102e564450202042f"
+    },
+    {
+      "file": "public/assets/map/bagno4.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "c91037c3c3a62468ce9a765e5b82729882c51bfc146bbb8bf4559184a525d525"
+    },
+    {
+      "file": "public/assets/map/camera1.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "671ed036cd6b0424df84d295ad083043aa13b829c943960e8aba78a59329d8fc"
+    },
+    {
+      "file": "public/assets/map/camera2.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "5080292e6f17488be9c51b59a1b7eb02c8f6914287f23d87d5198e9a9f43e6c3"
+    },
+    {
+      "file": "public/assets/map/corridoio.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "cd14841d80b969831ac3b8994022f92fef5bf5b34816aa9b7a2b8a08565e6c33"
+    },
+    {
+      "file": "public/assets/map/cucina.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "8bb0a86947bb3d763114d509c6db383d4727f615c8865deee262ef3698f04d3b"
+    },
+    {
+      "file": "public/assets/map/ingresso.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "8302868655616b217b3d2edd4826ae7723bf39251a4b2bee4d24df0e14217916"
+    },
+    {
+      "file": "public/assets/map/magazzino.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "9e73f9187dce2329b09857383c117c986d1f56a81bf3542b2faebc0009e1ce39"
+    },
+    {
+      "file": "public/assets/map/notte.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "77db8b92912ea4fdc53f3869c0b760a2645b474f4bdde5ef342ff24905e3ed38"
+    },
+    {
+      "file": "public/assets/map/piacere.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "adf8a99d3f3fbd0c7ef29a758717221be5979f990a1401015288d7ccf84cb722"
+    },
+    {
+      "file": "public/assets/map/salotto.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "cfc30ed93b3ddfeef9a44e95757b0ec0685843246a34ec54c9a25b6d1764170c"
+    },
+    {
+      "file": "public/assets/map/scale.png",
+      "dimensionsAndChannels": "192x128 srgba 4.0",
+      "sha256": "e1382721254b4fc48034c8f4488778b5b6929aa2a113c59928b76730d16f4ff3"
+    }
+  ]
+}
