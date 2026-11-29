@@ -35,7 +35,7 @@ export function save(storage: Storage, slot: Slot, s: State, replace = false) {
   if (previous.error && !replace) return false;
   const raw = JSON.stringify(s);
   if (previous.raw === raw) return true;
-  if (previous.raw && (replace || previous.state?.run !== s.run || (!JSON.parse(previous.raw).flags?.includes("world-v2") || !JSON.parse(previous.raw).flags?.includes("scenery-v3"))))
+  if (previous.raw && (replace || previous.state?.run !== s.run || !JSON.parse(previous.raw).flags?.includes("world-v2")))
     storage.setItem(
       PREFIX +
         "recovery-" +

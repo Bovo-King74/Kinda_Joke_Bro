@@ -1,6 +1,6 @@
 import type { App } from "../App";
 import { escapeHtml as esc } from "../shared/html";
-import { dialogues, quests, rooms, npcAssets } from "../../domain/content";
+import { dialogues, quests, rooms } from "../../domain/content";
 import {
   has,
   flag,
@@ -297,12 +297,7 @@ export function talk(this: App, id: string) {
   });
   const cleanup = this.pendingCleanup;
   this.pendingCleanup = () => {};
-  const asset = npcAssets[id];
-  const portrait = id === "leati" ? `<img class="speaker-portrait speaker-plant" src="/assets/world/ficus.png" alt="Leati, il ficus">` : asset ? `<span class="speaker-portrait" style="--portrait: url('/assets/characters/${asset}/atlas.png')" role="img" aria-label="${esc(d.speaker)}"></span>` : `<span class="speaker-portrait speaker-initial" aria-hidden="true">${esc(d.speaker.slice(0,1))}</span>`;
-  body = `<div class="speaker-scene">${portrait}<div>${body}</div></div>`;
   this.panel(d.speaker, body, actions);
-  document.querySelector('.modal-shade')?.classList.add('conversation');
-  this.scene?.frameSpeaker(id);
   this.pendingCleanup = cleanup;
   this.persist();
 }

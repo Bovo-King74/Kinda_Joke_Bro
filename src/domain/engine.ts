@@ -66,7 +66,7 @@ export function fresh(
     keys: [],
     relics: [],
     words: {},
-    flags: ["intro", "world-v2", "scenery-v3"],
+    flags: ["intro", "world-v2"],
     journal: [
       "Recupera Ritratto, Libro e Pentola. Il portone è chiuso da Fosca. Puoi iniziare da qualsiasi arco.",
     ],

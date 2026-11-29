@@ -1,4 +1,4 @@
-import manifest from "../../content/audio/manifest.json";
+import manifest from "../../public/assets/audio/audio_manifest.json";
 
 /** Web Audio transport. A pending decode obeys the same pause/cancel state as playback. */
 export class Mixer {

@@ -1,4 +1,3 @@
-import { createScenicArt } from "./ScenicArt";
 import { elevationAt } from "../domain/elevation";
 import { discovery } from "../domain/discovery";
 import Phaser from "phaser";
@@ -75,7 +74,6 @@ export class HouseScene extends Phaser.Scene {
     );
   }
   create() {
-    createScenicArt(this);
     for (const id of new Set([
       ...heroes.map((h) => h.asset),
       ...Object.values(npcAssets), ...expansionContent.characters.map(c => c.asset),
@@ -120,10 +118,8 @@ export class HouseScene extends Phaser.Scene {
         this.cameras.main,
       ) as Phaser.Math.Vector2;
       const r = rooms[this.roomId];
-      const drawn = this.markers.find(m=>m.getBounds().contains(p.x,p.y))?.getData("point") as Point | undefined;
-      const speaker = this.actors.find(a=>a.getData("speaker") && a.getBounds().contains(p.x,p.y))?.getData("speaker");
-      const point = drawn ?? pointsFor(this.bridge.state).find(
-        (q) => q.ref===speaker ||
+      const point = pointsFor(this.bridge.state).find(
+        (q) =>
           Phaser.Math.Distance.Between(
             p.x,
             p.y,
@@ -143,11 +139,6 @@ export class HouseScene extends Phaser.Scene {
       if (point) this.go(point);
       else if (door) this.goDoor(door.to);
       else this.walk(p.x, p.y);
-    });
-    this.input.on('pointermove',(pointer:Phaser.Input.Pointer)=>{
-      if(this.bridge.paused)return;
-      const p=pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
-      this.markers.forEach(m=>m.setData('hover',m.getBounds().contains(p.x,p.y)));
     });
     this.ready = true;
     this.loadRoom();
@@ -172,8 +163,31 @@ export class HouseScene extends Phaser.Scene {
     const r = rooms[this.roomId];
     this.art = buildModularWorld(this, r, this.bridge.state);
     this.objects.push(...this.art.objects);
-    this.prompt = this.add.text(0, 0, "", {fontFamily:"Georgia",fontSize:"12px",color:"#302419",backgroundColor:"#fff0c5",padding:{x:9,y:6}}).setOrigin(.5,1).setDepth(20000).setVisible(false);
+    this.prompt = this.add.text(0, 0, "", {fontFamily:"Georgia",fontSize:"12px",color:"#302419",backgroundColor:"#fff0c5",padding:{x:9,y:6}}).setOrigin(.5,1).setDepth(20000).setScrollFactor(0).setVisible(false);
     this.atmosphere = this.add.graphics().setDepth(9000);
+    for (const d of r.doors) {
+      const x = (d.x * r.width) / 640,
+        y = (d.y * r.height) / 360;
+      const rect = this.add
+        .rectangle(
+          x,
+          y,
+          Math.min(136, Math.max(50, rooms[d.to].name.length * 5 + 12)),
+          18,
+          0x13252e,
+          0.9,
+        )
+        .setStrokeStyle(2, 0xd8c182);
+      const label = this.add
+        .text(x, y, discovery(this.bridge.state, d.to) === "blocked" ? "Porte riservate" : rooms[d.to].name.split(" · ")[0], {
+          fontFamily: "Arial",
+          fontSize: "9px",
+          color: "#ffffff",
+        })
+        .setOrigin(0.5);
+      rect.setDepth(y + 3); label.setDepth(y + 4);
+      this.objects.push(rect, label);
+    }
     this.addPoints();
     const asset = heroes.find((h) => h.id === this.bridge.state.hero)!.asset;
     this.player = this.add
@@ -182,11 +196,8 @@ export class HouseScene extends Phaser.Scene {
     this.player.play(asset + "-idle_down");
     this.cameras.main.setBounds(0, 0, r.width, r.height);
     this.cameraAnchor.x=this.player.x;this.cameraAnchor.y=this.player.y;
-    this.cameras.main.startFollow(this.cameraAnchor, true, .12, .12);
-    this.cameras.main.setDeadzone(80, 40);
-    this.frameCamera();
-    this.scale.off("resize", this.frameCamera, this);
-    this.scale.on("resize", this.frameCamera, this);
+    this.cameras.main.startFollow(this.cameraAnchor, true, 1, 1);
+    this.cameras.main.setDeadzone(120, 70);
     this.cameras.main.roundPixels = true;
     if (!this.bridge.reduced) this.cameras.main.fadeIn(250, 0, 0, 0);
     this.fog = this.add.graphics().setDepth(10000);
@@ -195,29 +206,6 @@ export class HouseScene extends Phaser.Scene {
       .setDisplaySize(25, 32)
       .setAlpha(0.65)
       .setVisible(false);
-  }
-  frameSpeaker(id: string) {
-    const r=rooms[this.roomId], p=r.points.find(p=>p.kind==='npc'&&p.ref===id);
-    if(!p)return;
-    // Keep both participants in view above the accessible conversation panel.
-    this.actors.forEach(a=>{
-      const speaking=a.getData('speaker')===id;
-      a.setData('speaking',speaking);
-      if(speaking && this.anims.exists(a.texture.key+'-talk'))a.play(a.texture.key+'-talk');
-    });
-    this.cameras.main.stopFollow();
-    this.cameras.main.centerOn((this.player.x+p.x*r.width/640)/2, p.y*r.height/360+70);
-  }
-  resumeCamera() {
-    if(!this.ready || !this.player)return;
-    this.actors.forEach(a=>{a.setData('speaking',false);const routine=a.getData('routine');if(routine)a.play(routine);});
-    this.cameras.main.startFollow(this.cameraAnchor,true,.12,.12);
-  }
-  frameCamera() {
-    if (!this.roomId) return;
-    const r = rooms[this.roomId];
-    const mobile = window.matchMedia("(max-width: 800px)").matches;
-    this.cameras.main.setZoom(mobile ? 1.15 : Math.max(this.scale.width / r.width, this.scale.height / r.height));
   }
   addPoints() {
     const r = rooms[this.roomId];
@@ -256,7 +244,6 @@ export class HouseScene extends Phaser.Scene {
             .setDepth(y - 1);
           this.objects.push(tv);
         }
-        a.setData("speaker",p.ref).setData("routine",a.anims.currentAnim?.key);
         this.actors.push(a);
         this.objects.push(a);
         const name = this.add
@@ -278,16 +265,9 @@ export class HouseScene extends Phaser.Scene {
           .setDepth(y + 2);
         this.objects.push(name);
       } else {
-        if(p.ref==='leati'||p.kind==='vent') continue;
-        const art=p.visual?.asset ?? 'paper';
-        const key=this.textures.exists('scenic-'+art)?'scenic-'+art:'scenic-paper';
-        if(p.visual?.support && !['none','worktop'].includes(p.visual.support)){
-          const support=this.add.image(x,y-5,'scenic-'+p.visual.support).setOrigin(.5,1).setDisplaySize(50,38).setDepth(y-2);
-          this.objects.push(support);
-        }
-        const size=['drawers','counter','bed','sofa','mirror'].includes(art)?48:30;
-        const marker = this.add.image(x, y-(p.visual?.support==='worktop'?30:8), key)
-          .setOrigin(.5,1).setDisplaySize(size,size).setDepth(y + 1);
+        const icon=p.kind === 'coins' ? 'token' : p.kind === 'lock' ? 'lock' : p.kind === 'item' || p.kind === 'key' ? 'backpack' : p.kind === 'expansion' || p.kind === 'clue' ? 'diary' : p.kind === 'vent' ? 'settings' : 'dialog';
+        const marker = this.add.image(x, y-6, 'point-'+icon)
+          .setOrigin(.5,1).setDisplaySize(18,18).setDepth(y + 1);
         this.objects.push(marker);
         marker.setData("point", p);
         this.markers.push(marker);
@@ -455,12 +435,6 @@ export class HouseScene extends Phaser.Scene {
   drawAtmosphere(time:number) {
     const g=this.atmosphere; if(!g)return;g.clear();
     const r=rooms[this.roomId],s=this.bridge.state,c=this.cameras.main;
-    // Esplora leaves a quiet route and a destination footprint in the real scene.
-    if(this.path.length){
-      g.fillStyle(0xffe4a2,.65);
-      this.path.forEach((p,i)=>{if(i%4===0)g.fillCircle(p.x,p.y,2);});
-      const end=this.path.at(-1)!;g.lineStyle(2,0xffe4a2,.8).strokeEllipse(end.x,end.y,22,10);
-    }
     const mist=['bagno3','bagno4','magazzino'].includes(r.id) && !has(s,'vent-'+r.id);
     for(let i=0;i<(mist?12:5);i++){
       const x=c.scrollX+(i*137+(this.bridge.reduced?0:time/100*(i%2?1:-1))+640)%640;
@@ -483,7 +457,7 @@ export class HouseScene extends Phaser.Scene {
       this.partner?.anims.pause();
       this.player.play(asset + "-idle_" + this.direction, true);
       this.player.anims.pause();
-      this.actors.forEach((a) => a.getData("speaking") && !this.bridge.reduced ? a.anims.resume() : a.anims.pause());
+      this.actors.forEach((a) => a.anims.pause());
       return;
     }
     this.player.anims.resume();
@@ -626,10 +600,12 @@ export class HouseScene extends Phaser.Scene {
       this.stop();
     }
     this.markers.forEach((m) => {
-      const nearby = Math.hypot(m.x - this.player.x, m.y - this.player.y) <= 48;
+      const nearby =
+        s.hero === "nanni" &&
+        Math.hypot(m.x - this.player.x, m.y - this.player.y) <= 48;
       const resolved = pointStatus(s, m.getData("point") as Point);
-      m.setAlpha(resolved ? 0.65 : 1);
-      m.setTint(nearby || m.getData("hover") ? 0xffd17d : 0xffffff);
+      m.setAlpha(resolved ? 0.35 : 1);
+      m.setTint(nearby ? 0xffd17d : 0xffffff);
     });
     let label = "Cammina con WASD o frecce · E per interagire";
     const target = nearestInteraction(s, this.direction);
@@ -637,17 +613,12 @@ export class HouseScene extends Phaser.Scene {
     this.art?.animated.forEach((p,i)=>{if(this.cameras.main.worldView.contains(p.x,p.y))p.setAngle(this.bridge.reduced?0:p.getData("fan") && has(s,"vent-"+s.room)?_time*.3:Math.sin(_time/1400+i)*.8);});
     this.art?.occluders.forEach(p=>p.setAlpha(p.y>this.player.y && Math.abs(p.x-this.player.x)<p.displayWidth/2 && p.y-this.player.y<p.displayHeight ? .38:1));
     if(target && this.prompt){
-      const verb=target.kind==='door'?'Apri':target.point.kind==='npc'?'Parla': ['item','key','coins'].includes(target.point.kind)?'Prendi': ['craft','storage','dance'].includes(target.point.kind)?'Usa':'Guarda';
-      const x=target.x*r.width/640,y=target.y*r.height/360;
-      const name=target.kind==='door'?(discovery(s,target.door.to)==='blocked'?'Porta chiusa':rooms[target.door.to].name):target.point.label.replace(/^(Parla con|Prendi|Raccogli|Esamina|Usa) /i,'');
-      const c=this.cameras.main, view=c.worldView;
-      this.prompt.setText(verb+' · '+name).setVisible(true);
-      const half=this.prompt.width/2+8;
-      this.prompt.setPosition(Phaser.Math.Clamp(x,view.left+half,view.right-half),Phaser.Math.Clamp(y-55,view.top+70,view.bottom-30));
+      const c=this.cameras.main, verb=target.kind==='door'?'Apri':target.point.kind==='npc'?'Parla':target.point.kind==='item'||target.point.kind==='key'?'Raccogli':'Esamina';
+      this.prompt.setText('E · '+verb).setVisible(true).setPosition(Phaser.Math.Clamp(this.player.x-c.scrollX,70,570),Phaser.Math.Clamp(this.player.y-c.scrollY-40,90,320));
     }else this.prompt?.setVisible(false);
     if (target?.kind === "door")
       label = discovery(s,target.door.to) === "blocked" ? "E · Esamina la porta chiusa" : "E · Vai a " + rooms[target.door.to].name;
-    else if (target?.kind === "point") label = "E · " + target.point.label.replace(/^(Parla con|Prendi|Raccogli|Esamina|Usa) /i,'');
+    else if (target?.kind === "point") label = "E · " + target.point.label;
     if (
       s.room === s.portraitRoom &&
       has(s, "portrait-start") &&
