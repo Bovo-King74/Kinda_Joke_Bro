@@ -1,7 +1,6 @@
 node_modules/
-dist/
+/build/
 reference/
 *.zip
-test-results/
 playwright-report/
 .DS_Store

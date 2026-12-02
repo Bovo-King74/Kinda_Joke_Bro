@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="72" viewBox="0 0 360 72">
+<g stroke="#302e2e" stroke-width="2" stroke-linejoin="round">
+<!-- Lavabo con specchio ovale su due staffe -->
+<ellipse cx="36" cy="18" rx="20" ry="16" fill="#9b8a61"/><ellipse cx="36" cy="18" rx="16" ry="12" fill="#accad0"/><path stroke="#eff3dd" d="m27 19 9-9m-5 16 12-12"/>
+<path fill="#578087" d="M11 42h50l-3 23H16z"/><path fill="#dce2d1" d="m7 41 7-9h45l6 10-6 6H13z"/><ellipse cx="36" cy="39" rx="15" ry="4" fill="#a9bfb5"/><path fill="none" stroke="#6b7570" d="M35 37v-9h6v5"/><path stroke="#bdac87" d="M35 49v13m-9-10h4m10 0h4"/>
+<!-- Cassetta e sanitario -->
+<g transform="translate(72)"><path fill="#e2e0cd" d="M16 16h32l-2 22H18z"/><path fill="#ebe9d6" d="m14 15 3-4h32l2 5z"/><path stroke="#a89b67" d="M37 19h7"/><path fill="#bcbfb2" d="m22 40 27-2 5 10-8 10 2 8H24l3-12z"/><ellipse cx="37" cy="43" rx="21" ry="10" fill="#edf0de"/><ellipse cx="37" cy="42" rx="14" ry="5" fill="#91aaa7"/></g>
+<!-- Congelatore a pozzetto -->
+<g transform="translate(144)"><path fill="#9ba8a6" d="M4 30 15 20h52v34L56 64H4z"/><path fill="#dddaca" d="M5 31h52v31H5z"/><path fill="#edf0df" d="m3 30 11-11h54l-11 12z"/><path stroke="#687579" d="m31 29 9-9m-25 17h12m9 0h12m-37 18h10m-10 3h10"/><circle cx="49" cy="54" r="2" fill="#688451"/></g>
+<!-- Leggio: piano inclinato con libro, colonna e piedistallo -->
+<g transform="translate(216)"><path fill="#735139" d="M29 37h12v23l13 4v3H17v-3l13-5z"/><path fill="#a27246" d="m8 38 6-23 48-1-5 25z"/><path fill="#dfc898" d="m13 33 5-17q10-3 20 2 12-6 21-4l-5 20q-12-1-20 3-9-5-21-4z"/><path stroke="#997e56" d="m38 18-4 18m-12-14 9 1m11-1 9-2"/></g>
+<!-- Panca imbottita su telaio metallico -->
+<g transform="translate(288)"><path stroke="#625749" stroke-width="4" d="M9 44v16m46-16v17m8-21v14"/><path fill="#957149" d="m3 41 10-9h54l-10 11z"/><path fill="#755435" d="M3 42h54v7H4zm54 0 10-9v7l-10 9z"/><path stroke="#ca9d6b" d="m14 37 43 0"/></g>
+</g></svg>

@@ -1,0 +1,888 @@
+{
+  "ingresso": {
+    "finish": "plaster",
+    "wall": [
+      [
+        "coat-hooks",
+        0.1,
+        0.42,
+        112
+      ],
+      [
+        "day-window",
+        0.22,
+        0.7,
+        103
+      ],
+      [
+        "clock-picture",
+        0.31,
+        0.54,
+        57
+      ],
+      [
+        "lamp-brass",
+        0.43,
+        0.49,
+        26
+      ],
+      [
+        "lamp-brass",
+        0.57,
+        0.49,
+        26
+      ],
+      [
+        "noticeboard",
+        0.67,
+        0.65,
+        98
+      ],
+      [
+        "day-window",
+        0.79,
+        0.7,
+        103
+      ],
+      [
+        "coat-hooks",
+        0.9,
+        0.45,
+        102
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-entry",
+        0.5,
+        0.73,
+        382,
+        156
+      ]
+    ],
+    "furniture": {
+      "0": "shoes",
+      "1": "flower-table",
+      "2": "shoes",
+      "4": "noticeboard",
+      "5": "club-bench",
+      "3": "steel-drawers"
+    }
+  },
+  "scale": {
+    "finish": "stone",
+    "wall": [
+      [
+        "cleaning",
+        0.12,
+        0.96,
+        86
+      ],
+      [
+        "lamp-brass",
+        0.22,
+        0.5,
+        27
+      ],
+      [
+        "day-window",
+        0.31,
+        0.76,
+        92
+      ],
+      [
+        "lamp-brass",
+        0.43,
+        0.58,
+        30
+      ],
+      [
+        "lamp-brass",
+        0.58,
+        0.58,
+        30
+      ],
+      [
+        "clock-picture",
+        0.7,
+        0.58,
+        61
+      ],
+      [
+        "day-window",
+        0.86,
+        0.74,
+        97
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-stairs",
+        0.5,
+        0.72,
+        296,
+        106
+      ]
+    ],
+    "furniture": {
+      "0": "stairs-case",
+      "1": "cleaning",
+      "2": "flower-table",
+      "4": "club-bench",
+      "3": "nightstand"
+    }
+  },
+  "salotto": {
+    "finish": "brick",
+    "wall": [
+      [
+        "day-window",
+        0.09,
+        0.77,
+        100
+      ],
+      [
+        "lamp-brass",
+        0.17,
+        0.6,
+        30
+      ],
+      [
+        "painting",
+        0.28,
+        0.78,
+        214
+      ],
+      [
+        "day-window",
+        0.4,
+        0.75,
+        100
+      ],
+      [
+        "clock-picture",
+        0.53,
+        0.57,
+        52
+      ],
+      [
+        "radiator",
+        0.59,
+        0.95,
+        76
+      ],
+      [
+        "day-window",
+        0.72,
+        0.75,
+        100
+      ],
+      [
+        "painting",
+        0.88,
+        0.74,
+        150
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-stairs",
+        0.21,
+        0.56,
+        352,
+        142
+      ],
+      [
+        "rug-entry",
+        0.77,
+        0.63,
+        272,
+        120
+      ]
+    ],
+    "furniture": {
+      "1": "flower-table",
+      "2": "books",
+      "4": "club-board",
+      "5": "books",
+      "6": "dining-table",
+      "7": "dining-table",
+      "0": "sofa-red",
+      "3": "sofa-red"
+    }
+  },
+  "cucina": {
+    "finish": "ceramic",
+    "wall": [
+      [
+        "blue-cabinet",
+        0.08,
+        0.96,
+        56
+      ],
+      [
+        "bath-towels",
+        0.19,
+        0.72,
+        55
+      ],
+      [
+        "day-window",
+        0.38,
+        0.73,
+        84
+      ],
+      [
+        "clock-picture",
+        0.5,
+        0.51,
+        42
+      ],
+      [
+        "blue-cabinet",
+        0.64,
+        0.97,
+        55
+      ],
+      [
+        "day-window",
+        0.8,
+        0.73,
+        84
+      ],
+      [
+        "lamp-brass",
+        0.95,
+        0.53,
+        22
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-workout",
+        0.52,
+        0.55,
+        187,
+        49
+      ]
+    ],
+    "furniture": {
+      "0": "stove",
+      "2": "dining-table",
+      "3": "counter-food",
+      "1": "steel-drawers"
+    }
+  },
+  "corridoio": {
+    "finish": "plaster",
+    "wall": [
+      [
+        "arched-window",
+        0.09,
+        0.98,
+        44
+      ],
+      [
+        "violet-lamp",
+        0.19,
+        0.58,
+        28
+      ],
+      [
+        "clock-picture",
+        0.29,
+        0.59,
+        55
+      ],
+      [
+        "trophy-shelf",
+        0.42,
+        0.76,
+        111
+      ],
+      [
+        "violet-lamp",
+        0.54,
+        0.58,
+        28
+      ],
+      [
+        "arched-window",
+        0.65,
+        0.98,
+        44
+      ],
+      [
+        "noticeboard",
+        0.78,
+        0.7,
+        92
+      ],
+      [
+        "violet-lamp",
+        0.9,
+        0.58,
+        28
+      ]
+    ],
+    "carpets": [
+      [
+        "runner-club",
+        0.52,
+        0.63,
+        124,
+        340
+      ]
+    ],
+    "furniture": {
+      "0": "books",
+      "1": "club-bench",
+      "2": "club-board",
+      "3": "trophy-shelf"
+    }
+  },
+  "piacere": {
+    "finish": "walnut",
+    "wall": [
+      [
+        "books",
+        0.09,
+        0.97,
+        83
+      ],
+      [
+        "club-board",
+        0.23,
+        0.97,
+        83
+      ],
+      [
+        "banner",
+        0.5,
+        0.97,
+        150
+      ],
+      [
+        "trophy-shelf",
+        0.72,
+        0.74,
+        94
+      ],
+      [
+        "plan-frame",
+        0.88,
+        0.73,
+        97
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-stairs",
+        0.52,
+        0.64,
+        238,
+        115
+      ],
+      [
+        "runner-club",
+        0.18,
+        0.61,
+        46,
+        149
+      ],
+      [
+        "runner-club",
+        0.83,
+        0.61,
+        46,
+        149
+      ]
+    ],
+    "furniture": {
+      "1": "records",
+      "0": "sofa-club"
+    }
+  },
+  "bagno1": {
+    "finish": "ceramic",
+    "wall": [
+      [
+        "bath-towels",
+        0.1,
+        0.82,
+        65
+      ],
+      [
+        "frost-window",
+        0.29,
+        0.83,
+        96
+      ],
+      [
+        "lamp-brass",
+        0.48,
+        0.6,
+        22
+      ],
+      [
+        "clock-picture",
+        0.64,
+        0.6,
+        53
+      ],
+      [
+        "towel-shelf",
+        0.87,
+        0.98,
+        50
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-bath",
+        0.52,
+        0.72,
+        151,
+        66
+      ]
+    ],
+    "furniture": {
+      "3": "towel-shelf",
+      "0": "shower-tile",
+      "1": "sink-pedestal",
+      "2": "cistern"
+    }
+  },
+  "bagno2": {
+    "finish": "mosaic",
+    "wall": [
+      [
+        "bath-towels",
+        0.12,
+        0.74,
+        67
+      ],
+      [
+        "mirror-glass",
+        0.34,
+        0.65,
+        106
+      ],
+      [
+        "lamp-brass",
+        0.44,
+        0.57,
+        22
+      ],
+      [
+        "shower-curtain",
+        0.68,
+        0.96,
+        64
+      ],
+      [
+        "radiator",
+        0.86,
+        0.9,
+        82
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-blue",
+        0.44,
+        0.7,
+        146,
+        67
+      ]
+    ],
+    "furniture": {
+      "3": "towel-shelf",
+      "0": "basin-long",
+      "1": "cistern",
+      "2": "shower-tile"
+    }
+  },
+  "bagno3": {
+    "finish": "slate",
+    "wall": [
+      [
+        "arched-window",
+        0.12,
+        0.95,
+        32
+      ],
+      [
+        "mirror-crack",
+        0.36,
+        0.89,
+        67
+      ],
+      [
+        "lamp-brass",
+        0.45,
+        0.62,
+        22
+      ],
+      [
+        "towel-shelf",
+        0.61,
+        0.98,
+        51
+      ],
+      [
+        "pipe-valve",
+        0.81,
+        0.55,
+        101
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-mist",
+        0.46,
+        0.65,
+        139,
+        51
+      ]
+    ],
+    "furniture": {
+      "3": "towel-shelf",
+      "0": "basin-slate",
+      "1": "shower-arch",
+      "2": "cistern-old"
+    }
+  },
+  "bagno4": {
+    "finish": "ceramic",
+    "wall": [
+      [
+        "mirror-glass",
+        0.13,
+        0.7,
+        92
+      ],
+      [
+        "radiator",
+        0.33,
+        0.9,
+        87
+      ],
+      [
+        "pipe-valve",
+        0.57,
+        0.5,
+        129
+      ],
+      [
+        "bath-boiler",
+        0.7,
+        0.6,
+        50
+      ],
+      [
+        "bath-towels",
+        0.87,
+        0.82,
+        60
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-workout",
+        0.72,
+        0.58,
+        111,
+        40
+      ]
+    ],
+    "furniture": {
+      "3": "towel-shelf",
+      "0": "basin-corner",
+      "1": "shower-steel",
+      "2": "bath-bench"
+    }
+  },
+  "magazzino": {
+    "finish": "stone",
+    "wall": [
+      [
+        "crate-stack",
+        0.1,
+        0.98,
+        92
+      ],
+      [
+        "arched-window",
+        0.28,
+        0.89,
+        29
+      ],
+      [
+        "records",
+        0.44,
+        0.98,
+        115
+      ],
+      [
+        "pipe-valve",
+        0.64,
+        0.62,
+        98
+      ],
+      [
+        "crate-stack",
+        0.8,
+        0.98,
+        101
+      ],
+      [
+        "lamp-brass",
+        0.93,
+        0.51,
+        24
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-mist",
+        0.53,
+        0.82,
+        95,
+        46
+      ]
+    ],
+    "furniture": {
+      "0": "crate-stack",
+      "2": "crate-stack",
+      "3": "records",
+      "1": "storage-shelf"
+    }
+  },
+  "notte": {
+    "finish": "stars",
+    "wall": [
+      [
+        "star-window",
+        0.08,
+        0.77,
+        105
+      ],
+      [
+        "radiator",
+        0.08,
+        0.99,
+        60
+      ],
+      [
+        "lamp-brass",
+        0.17,
+        0.54,
+        28
+      ],
+      [
+        "clock-picture",
+        0.24,
+        0.59,
+        51
+      ],
+      [
+        "star-window",
+        0.39,
+        0.78,
+        112
+      ],
+      [
+        "flower-table",
+        0.5,
+        0.98,
+        85
+      ],
+      [
+        "star-window",
+        0.62,
+        0.77,
+        112
+      ],
+      [
+        "laundry",
+        0.72,
+        0.98,
+        79
+      ],
+      [
+        "night-board",
+        0.83,
+        0.7,
+        90
+      ],
+      [
+        "star-window",
+        0.94,
+        0.77,
+        105
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-night",
+        0.5,
+        0.64,
+        800,
+        72
+      ]
+    ],
+    "furniture": {
+      "0": "laundry",
+      "1": "club-bench",
+      "2": "books",
+      "3": "night-board",
+      "4": "records"
+    }
+  },
+  "camera1": {
+    "finish": "stars",
+    "wall": [
+      [
+        "day-window",
+        0.13,
+        0.77,
+        85
+      ],
+      [
+        "radiator",
+        0.13,
+        0.98,
+        55
+      ],
+      [
+        "books",
+        0.29,
+        0.98,
+        70
+      ],
+      [
+        "night-board",
+        0.45,
+        0.62,
+        78
+      ],
+      [
+        "clock-picture",
+        0.59,
+        0.6,
+        44
+      ],
+      [
+        "day-window",
+        0.78,
+        0.79,
+        84
+      ],
+      [
+        "lamp-brass",
+        0.93,
+        0.58,
+        24
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-blue",
+        0.53,
+        0.67,
+        230,
+        92
+      ]
+    ],
+    "furniture": {
+      "0": "blue-bed",
+      "2": "wardrobe",
+      "3": "desk",
+      "1": "nightstand"
+    }
+  },
+  "camera2": {
+    "finish": "stars",
+    "wall": [
+      [
+        "coat-hooks",
+        0.08,
+        0.74,
+        94
+      ],
+      [
+        "day-window",
+        0.2,
+        0.78,
+        95
+      ],
+      [
+        "radiator",
+        0.2,
+        0.98,
+        66
+      ],
+      [
+        "clock-picture",
+        0.35,
+        0.59,
+        56
+      ],
+      [
+        "day-window",
+        0.49,
+        0.78,
+        103
+      ],
+      [
+        "wardrobe",
+        0.62,
+        0.98,
+        65
+      ],
+      [
+        "day-window",
+        0.77,
+        0.78,
+        105
+      ],
+      [
+        "night-board",
+        0.89,
+        0.71,
+        80
+      ]
+    ],
+    "carpets": [
+      [
+        "rug-blue",
+        0.28,
+        0.62,
+        240,
+        100
+      ],
+      [
+        "rug-workout",
+        0.68,
+        0.66,
+        306,
+        96
+      ]
+    ],
+    "furniture": {
+      "0": "bunk",
+      "1": "blue-bed",
+      "2": "red-bed",
+      "3": "bunk",
+      "4": "red-bed",
+      "5": "blue-bed",
+      "6": "red-bed",
+      "7": "blue-bed",
+      "8": "red-bed",
+      "9": "wardrobe",
+      "10": "red-bed",
+      "11": "blue-bed"
+    }
+  }
+}

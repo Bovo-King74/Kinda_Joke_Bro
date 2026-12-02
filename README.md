@@ -1,14 +1,18 @@
 # KJB Escape Room — Due minuti e poi esci
 
+Gioco creato da **Samuele Gobbi (Bovo-King74)**. I diritti sulle parti originali e le attribuzioni sono descritti in [LICENSE](LICENSE) e nei Crediti del gioco.
+
 Un’avventura browser italiana nella Oikia: quattro protagonisti, 14 stanze esplorabili, tre HorcRox indipendenti e il finale della Gara di Pulizie contro Fosca. TypeScript, Vite e Phaser 3.90, senza backend.
 
-La versione attuale è giocabile dall’arrivo all’uscita, con la scelta di rientrare per la cena. La fonte primaria è [KJB Oikia — Documento illustrato](<docs/source/KJB_Oikia_Documento_Illustrato (1).docx>). Il vecchio README resta nell’[archivio](docs/archive/README-v0.1.md). Le estensioni narrative restano **[PROPOSTA]**; JB, Nanni e Samuele sono distinti.
+La versione attuale è giocabile dall’arrivo all’uscita, con la scelta di rientrare per la cena. La fonte primaria è [KJB Oikia — Documento illustrato](<docs/source/KJB_Oikia_Documento_Illustrato.docx>). Il vecchio README resta nell’[archivio](docs/archive/README-v0.1.md). Le estensioni narrative restano **[PROPOSTA]**; JB, Nanni e Samuele sono distinti.
 
 ![Nuova Oikia modulare](docs/qa/expansion/ingresso.png)
 
 ## Avvio
 
-Node **22.12+** (verificato con Node 24), npm e un browser moderno:
+Su Mac, apri **Finder → Applicazioni → KJB Escape Room** con un doppio clic. Il gioco funziona offline. Per ricreare l’app dai sorgenti, vedi [Applicazione desktop](#applicazione-desktop).
+
+Per avviare la versione browser in sviluppo servono Node **22.12+** (verificato con Node 24), npm e un browser moderno.
 
 ```sh
 npm ci
@@ -22,7 +26,7 @@ npm run build
 npm run preview
 ```
 
-La build statica è in `dist/`. Commit e sorgenti sono sul repository GitHub; il gioco non viene automaticamente pubblicato su un hosting.
+La build statica è in `build/web/`. Commit e sorgenti sono sul repository GitHub; il gioco non viene automaticamente pubblicato su un hosting.
 
 ## Come giocare
 
@@ -45,7 +49,7 @@ Le schermate fermano l’orologio della storia. Le prove hanno pausa e varianti 
 
 ## Cosa comprende
 
-- Mef, Nanni, Sbanghe e Orfy subito selezionabili; cameo degli altri tre.
+- Mef, Nanni, Sbanghe e Orfy selezionabili fin dall’inizio.
 - Foscarinda mobile fra i bagni, ricerca e retro da decifrare.
 - Tommaso, Goat, duello di Aura in due round con JB e acrostico del Libro.
 - Sei ingredienti, Base e Cima, panino di Ori, ballo di 30 secondi con 12 cue audio o sequenza assistita.
@@ -70,7 +74,7 @@ npm run check
 npm run test:e2e
 ```
 
-`check` comprende contenuti, export aggiornati, 74 test unitari e build TypeScript/Vite. I test di dominio coprono i **24 percorsi** (sei ordini dei tre HorcRox × quattro protagonisti), transazioni, orari, salvataggi e rete delle porte.
+`check` comprende contenuti, export aggiornati, test unitari e build TypeScript/Vite. I test di dominio coprono i **24 percorsi** (sei ordini dei tre HorcRox × quattro protagonisti), transazioni, orari, salvataggi e rete delle porte.
 
 Il 28 novembre 2026 la suite Playwright completa ha superato **34/34 test**. I test coprono una partita continua dall’inizio al finale, salvataggio e ricaricamento, prove a tempo, fallimento del duello, tastiera/collisioni, mute e cinque larghezze. Usano Chrome installato su macOS oppure Chromium di Playwright; per altri sistemi:
 
@@ -146,11 +150,15 @@ docs/
   qa/reports/               Risultati leggibili dalle macchine
   qa/screenshots/           Prove visive
 narrative/scripts/it/       TXT generati: non modificare a mano
-reference/                 Estrazione locale del pack, ignorata da Git
-dist/                      Build generata, ignorata da Git
+desktop/                    Avvio Electron, icona macOS e script di creazione del pacchetto
+reference/                  ZIP originale, estrazione e patch di ripresa locali
+build/
+  web/                      Gioco compilato per il browser
+  desktop/                  Pacchetti per piattaforma e architettura
+  qa/                       Risultati Playwright e catture dei test automatici
 ```
 
-In radice restano `index.html`, configurazioni TypeScript/Vitest/Playwright, `package.json` e lockfile, `AGENTS.md`, questo README e lo ZIP originale. `.github/workflows/ci.yml` esegue i controlli in CI. `.taste-skill/` conserva la direzione grafica e le ispezioni della prima versione. `node_modules/`, `test-results/` e `playwright-report/` sono directory generate, non sorgenti.
+In radice restano `index.html`, configurazioni TypeScript/Vitest/Playwright, `package.json` e lockfile, `AGENTS.md`, questo README e la licenza. `.github/workflows/ci.yml` esegue i controlli in CI. `.taste-skill/` conserva la direzione grafica e le ispezioni della prima versione. Le dipendenze in `node_modules/` e i risultati in `build/` sono esclusi da Git.
 
 I percorsi di `docs/source/`, `content/`, `public/assets/` e le chiavi dei salvataggi sono rimasti stabili. Lo spostamento delle schermate e degli script non richiede di ricominciare una partita.
 
@@ -186,11 +194,11 @@ Tre scoperte facoltative nell’Ingresso, nel Salotto e in Cucina. Restano nel d
 | `narrative/scripts/it/` | Copioni esportati: non modificare a mano |
 | `tests/` | Test e checkpoint esclusivi del collaudo, esclusi dalla build |
 
-Una seconda copia prima della revisione è in `../KJB_review_backup_20261119_064118/`: archivio del workspace, patch e stato Git. La copia preventiva dell’intero progetto, Git incluso, è in `../KJB_backup_20261118_153403/`, con patch delle modifiche e stato iniziale. Lo ZIP originale resta nella radice, escluso da Git. `reference/` contiene l’estrazione di consultazione, senza `__MACOSX`; `python3 scripts/assets/import-pack.py` ripete importazione e verifica checksum. Non eseguirlo per conservare eventuali ritocchi locali ai runtime.
+Una seconda copia prima della revisione è in `../KJB_review_backup_20261119_064118/`: archivio del workspace, patch e stato Git. La copia preventiva dell’intero progetto, Git incluso, è in `../KJB_backup_20261118_153403/`, con patch delle modifiche e stato iniziale. Lo ZIP originale si trova in `reference/KJB_Asset_Pack.zip` accanto all’estrazione di consultazione. Il comando `python3 scripts/assets/import-pack.py` ripete importazione e verifica checksum. Non eseguirlo per conservare eventuali ritocchi locali ai runtime.
 
 ## Elementi ancora da rifinire
 
-La progressione principale e il finale sono implementati. Mancano gli sprite definitivi di **Baldi, Rebecca e Goat**: hanno sagome provvisorie distinte. Leati usa il ficus dell’illustrazione. Tutti i 14 ambienti usano ora terreno raster modulare, pareti e atlante di arredi separati. Il risultato mantiene moduli ripetuti e non riproduce ogni dettaglio pittorico del concept; alcune animazioni ambientali restano da rifinire. Doppiaggio, ambienze lunghe, costumi sbloccabili e controller non sono inclusi. Il bilanciamento lungo e la durata proposta di 90–150 minuti richiedono playtest con persone; non sono certificati dai test automatici. Dettagli e adattamenti sono nelle [decisioni](docs/planning/DECISIONS.md).
+La progressione principale e il finale sono implementati. Mancano gli sprite definitivi di **Baldi e Rebecca**: hanno sagome provvisorie distinte. Goat usa l’atlante di Samuele Gobbi, anche quando è presente come P2. Leati usa il ficus dell’illustrazione e pronuncia la battuta iniziale con una voce italiana provvisoria. Tutti i 14 ambienti usano ora terreno raster modulare, pareti e atlante di arredi separati. Il risultato mantiene moduli ripetuti e non riproduce ogni dettaglio pittorico del concept; alcune animazioni ambientali restano da rifinire. Il doppiaggio completo, le ambienze lunghe, costumi sbloccabili e controller non sono inclusi. Il bilanciamento lungo e la durata proposta di 90–150 minuti richiedono playtest con persone; non sono certificati dai test automatici. Dettagli e adattamenti sono nelle [decisioni](docs/planning/DECISIONS.md).
 
 
 ## Evoluzione del 22 novembre 2026 · [PROPOSTA]
@@ -214,3 +222,22 @@ I salvataggi Oikia v1 vengono adattati una volta alla nuova scala, conservando i
 Per rigenerare terreno e atlante sono necessari Python 3 e ImageMagick; non servono per giocare. `node scripts/qa/expansion-demo.mjs` registra una demo del gioco reale con il server Vite avviato. Recordly è installato separatamente su questa macchina; non è una dipendenza web.
 
 Restano **non integrati** il motore di rifrazione Liquid Glass e Figma MCP (nessun file Figma/credenziale fornito). Restano da rifinire le animazioni disegnate di ogni singolo arredo e la varietà artistica dei moduli; non sono inclusi controller, rete online, doppiaggio o una certificazione delle prestazioni su telefoni reali. Questi limiti non vengono presentati come funzionalità consegnate.
+
+## Applicazione desktop
+
+Per creare una nuova copia sul Mac, esegui questi comandi dalla cartella del progetto.
+
+```sh
+npm ci
+npm run desktop:package
+```
+
+Il comando stampa il percorso di **KJB Escape Room.app** dentro `build/desktop/`. Trascina l’app nella cartella **Applicazioni** del Finder. Per aggiornarla, chiudi il gioco e sostituisci la copia precedente. L’app contiene il gioco, le risorse e il runtime Electron. Per giocare bastano il doppio clic e i file installati. La firma è locale a uso di sviluppo.
+
+L’origine privata `oikia://casa` usa lo storage persistente del profilo Electron dell’utente. Chiudere e riaprire la finestra conserva gli slot. Per trasferire una partita dal browser, esportare il JSON da Pausa → Salva o carica e importarlo nell’app. Il renderer usa la sandbox, con Node disabilitato, isolamento del contesto e nessun preload. Per l’edizione web restano disponibili `npm run dev` e `npm run build`.
+
+## Ambienti e interfaccia
+
+Le [schede dei 14 ambienti](docs/design/AMBIENTI.md) riassumono le fonti. In `content/rooms.json` un punto esaminabile può riferirsi all’indice della propria impronta tramite `furniture`. Il punto si trova davanti al mobile e la stessa interazione risponde al clic sulla sua sagoma. La cucina usa una cassettiera disegnata per il gioco. I sorgenti SVG e i fogli PNG dei nuovi oggetti si trovano in `public/assets/world/`. Le illustrazioni del DOCX restano fonti separate.
+
+La piantina usa rettangoli in unità schematiche, con posizione del mirino ottenuta moltiplicando la frazione di stanza percorsa su ciascun asse per la dimensione del relativo rettangolo. La mappa si aggiorna all’apertura, quando il gioco va in pausa. I pulsanti sotto il disegno avviano il percorso attraverso le porte conosciute. In pausa la voce Comandi riepiloga i controlli. In singolo appare il protagonista scelto con gli NPC pertinenti. La cooperativa aggiunge il secondo personaggio.

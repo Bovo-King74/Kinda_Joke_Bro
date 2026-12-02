@@ -2,7 +2,7 @@
 from pathlib import Path
 import zipfile, shutil, json, hashlib, xml.etree.ElementTree as E
 root=Path(__file__).resolve().parents[2]
-archive=root/'KJB_Asset_Pack.zip'
+archive=root/'reference/KJB_Asset_Pack.zip'
 with zipfile.ZipFile(archive) as z:
  for name in z.namelist():
   if '__MACOSX' in name or name.endswith('/') or Path(name).name=='.DS_Store': continue

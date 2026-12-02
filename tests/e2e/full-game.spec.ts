@@ -67,7 +67,7 @@ test("dall’ingresso ai tre HorcRox e al finale attraverso l’interfaccia", as
   await page.addLocatorHandler(page.getByRole('dialog',{name:'È ora di cena'}), async () => {
     await page.getByRole('button',{name:'Continua',exact:true}).click();
   });
-  await page.screenshot({ path: "docs/qa/screenshots/e2e-start.png" });
+  await page.screenshot({ path: "build/qa/screenshots/e2e-start.png" });
   await point(page, "torcia");
   await room(page, "cucina");
   await point(page, "pane");
@@ -194,7 +194,7 @@ test("dall’ingresso ai tre HorcRox e al finale attraverso l’interfaccia", as
   await page
     .locator(".ending-art img")
     .evaluate((img: HTMLImageElement) => img.decode());
-  await page.screenshot({ path: "docs/qa/screenshots/finale-1440.png" });
+  await page.screenshot({ path: "build/qa/screenshots/finale-1440.png" });
   expect(errors).toEqual([]);
   const end = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("kjb-oikia-v1-auto")!),
@@ -207,19 +207,19 @@ for (const width of [390, 768, 1440])
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.screenshot({
-      path: `docs/qa/screenshots/menu-${width}.png`,
+      path: `build/qa/screenshots/menu-${width}.png`,
       fullPage: true,
     });
     await start(page, "nanni");
     await page.screenshot({
-      path: `docs/qa/screenshots/game-${width}.png`,
+      path: `build/qa/screenshots/game-${width}.png`,
       fullPage: true,
     });
     const box = await page.locator("canvas").boundingBox();
     expect(box!.width / box!.height).toBeCloseTo(16 / 9, 1);
     await page.locator('[data-nav="inventory"]').click();
     await page.screenshot({
-      path: `docs/qa/screenshots/inventory-${width}.png`,
+      path: `build/qa/screenshots/inventory-${width}.png`,
       fullPage: true,
     });
     expect(

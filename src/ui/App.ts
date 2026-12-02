@@ -98,7 +98,7 @@ export class App {
     } catch {}
     this.applySettings();
     document.querySelector("#app")!.innerHTML =
-      `<header class="topbar"><h1>KJB Escape Room</h1><div id="belt" class="belt"></div><span id="clock"></span><button id="fullscreen" aria-label="Schermo intero">Schermo intero</button></header><main><div id="welcome"></div><div id="play" hidden><div id="game-frame"><div id="game" tabindex="0" role="img" aria-label="Oikia, esplorazione in pixel art. Usa WASD o frecce, E per interagire, oppure il menu Esplora."></div><div id="loading">Caricamento della Oikia…</div><div id="room-label"></div><div id="world-hud"><div class="vitality"><div id="hearts" aria-label="Salute"></div><span id="token-count"></span></div><nav class="hud-tools" aria-label="Scorciatoie"><button data-hud="inventory" aria-label="Zaino · I"><img src="/assets/icons/icons8/backpack.png" alt=""><kbd>I</kbd></button><button data-hud="map" aria-label="Mappa · M"><img src="/assets/icons/icons8/map.png" alt=""><kbd>M</kbd></button><button data-hud="journal" aria-label="Diario · R"><img src="/assets/icons/icons8/diary.png" alt=""><kbd>R</kbd></button><button data-hud="pause" aria-label="Pausa · Esc"><img src="/assets/icons/icons8/settings.png" alt=""><kbd>Esc</kbd></button></nav></div></div><div class="game-bottom"><p id="near">WASD o frecce per muoverti</p><nav aria-label="Comandi del gioco"><button data-nav="explore">Esplora</button><button data-nav="inventory">Zaino · I</button><button data-nav="journal">Diario · R</button><button data-nav="map">Mappa · M</button><button data-nav="expansion">Fuori programma</button><button data-nav="pause">Pausa · Esc</button></nav><div id="status"></div></div><div class="touch-controls" aria-label="Controlli touch"><div class="dpad"><button data-move="0,-1" aria-label="Muovi su">↑</button><button data-move="-1,0" aria-label="Muovi a sinistra">←</button><button data-move="0,1" aria-label="Muovi giù">↓</button><button data-move="1,0" aria-label="Muovi a destra">→</button></div><button id="touch-interact">Interagisci</button></div></div></main><div id="modal-root"></div><div id="toast" role="status" aria-live="polite"></div><footer id="footer">Kinda Joking Bro · Oikia, Bovolone · Un’avventura del gruppo</footer>`;
+      `<header class="topbar"><h1>KJB Escape Room</h1><div id="belt" class="belt"></div><span id="clock"></span><button id="fullscreen" aria-label="Schermo intero">Schermo intero</button></header><main><div id="welcome"></div><div id="play" hidden><div id="game-frame"><div id="game" tabindex="0" role="img" aria-label="Oikia, esplorazione in pixel art. Usa WASD o frecce, E per interagire, oppure il menu Esplora."></div><div id="loading">Caricamento della Oikia…</div><div id="room-label"></div><div id="world-hud"><div class="vitality"><div id="hearts" aria-label="Salute"></div><span id="token-count"></span></div></div></div><div class="game-bottom"><p id="near"></p><nav aria-label="Comandi del gioco"><button data-nav="explore">Esplora</button><button data-nav="inventory">Zaino · I</button><button data-nav="journal">Diario · R</button><button data-nav="map">Mappa · M</button><button data-nav="expansion">Fuori programma</button><button data-nav="pause">Pausa · Esc</button></nav><div id="status"></div></div><div class="touch-controls" aria-label="Controlli touch"><div class="dpad"><button data-move="0,-1" aria-label="Muovi su">↑</button><button data-move="-1,0" aria-label="Muovi a sinistra">←</button><button data-move="0,1" aria-label="Muovi giù">↓</button><button data-move="1,0" aria-label="Muovi a destra">→</button></div><button id="touch-interact">Interagisci</button></div></div></main><div id="modal-root"></div><div id="toast" role="status" aria-live="polite"></div><footer id="footer">Kinda Joking Bro · Oikia, Bovolone · Un’avventura del gruppo</footer>`;
     this.inputContexts = new InputContexts(this);
     this.challenge = new Challenge({
       panel: (t, b, a) => this.panel(t, b, a),
@@ -132,6 +132,7 @@ export class App {
     });
     document.addEventListener("fullscreenchange", () => {
       this.inputContexts.reset();
+      if (!document.fullscreenElement && this.panelOpen && performance.now()-this.lastEscape>300) this.dismiss();
       this.game?.scale.refresh();
       const button = document.querySelector("#fullscreen")!;
       button.textContent = document.fullscreenElement ? "Esci da schermo intero" : "Schermo intero";
@@ -230,7 +231,7 @@ export class App {
     void this.mixer.play("01_due_minuti");
     this.panel(
       "Chi entra nella Oikia?",
-      `<p>Quattro protagonisti, la stessa storia. I tre non scelti ti aspettano in casa.</p><div class="hero-select">${heroes.map((h) => `<button data-hero="${h.id}"><img src="/assets/characters/${h.asset}/idle_preview.png" alt=""><strong>${h.name}</strong><span>${h.fullName}</span><span>${h.bonus}</span><small>${h.malus}</small></button>`).join("")}</div><label class="select-label">Difficoltà <select id="difficulty"><option>Relax</option><option selected>Standard</option><option>Caos</option></select></label>`,
+      `<p>Quattro protagonisti, la stessa storia. Scegli chi esplorerà la casa.</p><div class="hero-select">${heroes.map((h) => `<button data-hero="${h.id}"><img src="/assets/characters/${h.asset}/idle_preview.png" alt=""><strong>${h.name}</strong><span>${h.fullName}</span><span>${h.bonus}</span><small>${h.malus}</small></button>`).join("")}</div><label class="select-label">Difficoltà <select id="difficulty"><option>Relax</option><option selected>Standard</option><option>Caos</option></select></label>`,
       [],
     );
     document.querySelectorAll<HTMLButtonElement>("[data-hero]").forEach(
@@ -253,7 +254,7 @@ export class App {
   }
   start() {
     this.menuCleanup();
-    enterFullscreen(() => this.toast("Schermo intero non disponibile: la partita continua nella finestra."));
+    if (location.protocol !== "oikia:") enterFullscreen(() => this.toast("Schermo intero non disponibile: la partita continua nella finestra."));
     this.started = true;
     this.route = [];
     document.querySelector<HTMLElement>("#welcome")!.hidden = true;
@@ -423,7 +424,38 @@ export class App {
       if (el.textContent === text) el.classList.remove("show");
     }, 5500);
   }
+  private lastEscape = -Infinity;
+  private parents: {title:string, show:()=>void, focus:string}[] = [];
+  nested(show:()=>void, back:()=>void) {
+    const focus = document.activeElement?.textContent ?? "";
+    this.parents.push({title:this.currentPanel, show:back, focus});
+    show();
+  }
+  private openerPlace?: Comment;
+  private opener?: HTMLButtonElement;
+  private openerEvents = new AbortController();
+  private restoreOpener() {
+    this.openerEvents.abort();
+    this.openerEvents = new AbortController();
+    if (this.opener && this.openerPlace) this.openerPlace.replaceWith(this.opener);
+    this.opener = undefined;
+    this.openerPlace = undefined;
+  }
+  private dismiss() {
+    this.challenge.stop();
+    const parent = this.parents.pop();
+    if (parent) {
+      parent.show();
+      Array.from(document.querySelectorAll<HTMLButtonElement>(".panel button"))
+        .find(button=>button.textContent===parent.focus)?.focus();
+    }
+    else this.close();
+  }
   panel(title: string, body: string, actions: Action[]) {
+    const openingChild = this.panelOpen && this.parents.at(-1)?.title === this.currentPanel;
+    const trigger = title === this.currentPanel && this.opener ? this.opener : document.activeElement;
+    this.restoreOpener();
+    if (this.parents.at(-1)?.title === title) this.parents.pop();
     if (!this.panelOpen)
       this.returnFocus = document.activeElement as HTMLElement;
     this.pendingCleanup();
@@ -439,11 +471,24 @@ export class App {
     this.mixer.apply(true);
     const root = document.querySelector("#modal-root")!;
     root.innerHTML = `<div class="modal-shade"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="panel-heading"><h2 id="panel-title">${esc(title)}</h2><button id="close-panel" aria-label="Chiudi pannello">Chiudi</button></div><div class="panel-body">${body}</div><div class="actions">${actions.map((a, i) => `<button data-action="${i}" ${i === 0 ? 'class="primary"' : ""}>${esc(a.label)}</button>`).join("")}</div></section></div>`;
-    root.querySelector("#close-panel")!.addEventListener("click", () => {
-      this.challenge.stop();
-      this.close();
+    const closeButton = root.querySelector("#close-panel")!;
+    closeButton.addEventListener("click", () => this.dismiss());
+    if (trigger instanceof HTMLButtonElement && (openingChild || trigger.matches("[data-nav], [data-hud], [data-relic], #new-game, #resume, #credits, #welcome-settings"))) {
+      this.opener = trigger;
+      this.openerPlace = document.createComment("comando");
+      trigger.replaceWith(this.openerPlace);
+      closeButton.before(trigger);
+      trigger.addEventListener("click", event => {
+        if (trigger !== this.opener) return;
+        event.stopImmediatePropagation();
+        this.dismiss();
+      }, {capture:true, signal:this.openerEvents.signal});
+    }
+    const shade = root.querySelector(".modal-shade")!;
+    shade.addEventListener("click", event => {
+      if (event.target === shade && !root.querySelector("#challenge-pause")) { event.stopPropagation(); this.dismiss(); }
     });
-    root.querySelectorAll<HTMLButtonElement>("[data-action]").forEach(
+    root.querySelectorAll<HTMLButtonElement>(".actions [data-action]").forEach(
       (b) =>
         (b.onclick = () => {
           void this.mixer.effect("ui_confirm");
@@ -476,6 +521,8 @@ export class App {
     }
   }
   close() {
+    this.restoreOpener();
+    this.parents = [];
     this.pendingCleanup();
     this.pendingCleanup = () => {};
     this.panelOpen = false;
@@ -503,14 +550,15 @@ export class App {
     }
   }
   key(e: KeyboardEvent) {
+    if (e.key === "Escape") this.lastEscape = performance.now();
     const target = e.target as HTMLElement;
     if (e.isComposing || this.inputContexts.composing) return;
-    if (isTextEntry(target) && e.key !== "Tab") return;
+    if (isTextEntry(target) && e.key !== "Tab" && e.key !== "Escape") return;
     if (this.panelOpen) {
-      if (e.key === "Escape") {
+      const toggle: Record<string,string> = {i:"Lo zaino", m:"La Oikia", j:"Diario della Oikia", r:"Diario della Oikia"};
+      if (e.key === "Escape" || toggle[e.key.toLowerCase()] === this.currentPanel) {
         e.preventDefault();
-        this.challenge.stop();
-        this.close();
+        if (!e.repeat) this.dismiss();
         return;
       }
       const panel = document.querySelector(".panel")!;
@@ -534,7 +582,7 @@ export class App {
       if (["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName)) return;
       if (/^[1-4]$/.test(e.key)) {
         const b = panel.querySelector<HTMLButtonElement>(
-          `[data-action="${Number(e.key) - 1}"]`,
+          `.actions [data-action="${Number(e.key) - 1}"]`,
         );
         b?.click();
         e.preventDefault();
@@ -564,6 +612,7 @@ export class App {
     if (key === "escape") this.pause();
   }
   nav(name: string) {
+    if (this.panelOpen) { this.dismiss(); return; }
     if (name === "expansion") this.expansion();
     if (name === "explore") this.explore();
     if (name === "inventory") this.inventory();
@@ -1303,12 +1352,12 @@ export class App {
   pause() {
     this.panel(
       "Un momento di pausa",
-      `<p>L’orologio, gli spostamenti e i malus sono fermi. Gli indizi ti aspettano.</p><details><summary>Cuori e checkpoint · [PROPOSTA]</summary><p>${MAX_HEARTS} cuori di salute, separati dall’Aura e dai tentativi delle sfide. A esposizione 100 perdi un cuore e torni alla soglia. A zero Leati ti riporta all’Ingresso e recuperi tutta la salute, senza perdere oggetti. Riposare all’Ingresso cura gratis.</p></details>`,
+      `<p>L’orologio, gli spostamenti e i malus sono fermi. Gli indizi ti aspettano.</p><details><summary>Comandi</summary><p>WASD o frecce per camminare, E o Spazio per interagire. Clic per raggiungere un punto. I apre lo zaino, M la mappa, R o J il diario. Maiusc attiva lo scatto di Orfy. In cooperativa P2 usa frecce e Invio. Tab cambia controllo, Invio conferma, Esc chiude.</p></details><details><summary>Cuori e checkpoint · [PROPOSTA]</summary><p>${MAX_HEARTS} cuori di salute, separati dall’Aura e dai tentativi delle sfide. A esposizione 100 perdi un cuore e torni alla soglia. A zero Leati ti riporta all’Ingresso e recuperi tutta la salute, senza perdere oggetti. Riposare all’Ingresso cura gratis.</p></details>`,
       [
         { label: "Riprendi", run: () => this.close() },
         ...(this.state.room === "ingresso" ? [{ label: "Riposa da Leati · recupera salute", run: () => { recoverHealth(this.state); this.persist(); this.hud(); this.close(); this.toast("Salute recuperata."); } }] : []),
-        { label: "Salva o carica", run: () => this.saves(true) },
-        { label: "Impostazioni", run: () => this.options() },
+        { label: "Salva o carica", run: () => this.nested(() => this.saves(true), () => this.pause()) },
+        { label: "Impostazioni", run: () => this.nested(() => this.options(), () => this.pause()) },
         {
           label: "Torna al menu",
           run: () => {

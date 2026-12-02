@@ -35,6 +35,8 @@ test("tastiera, collisione al bordo, pausa e salvataggio della posizione", async
   expect(after.minutes).toBe(saved.minutes);
   expect(after.moving).toBe(saved.moving);
   await page.getByRole("button", { name: "Chiudi pannello" }).click();
+  await expect(page.locator("#panel-title")).toContainText("pausa");
+  await page.keyboard.press("Escape");
   await page.keyboard.down("w");
   await page.waitForTimeout(5000);
   await page.keyboard.up("w");
@@ -76,11 +78,11 @@ test("muto, preferenze persistenti e pannelli a 1920 e ultrawide", async ({
     const box = await page.locator("canvas").boundingBox();
     expect(box!.width / box!.height).toBeCloseTo(16 / 9, 1);
     expect(box!.width).toBeLessThan(width);
-    await page.screenshot({ path: `docs/qa/screenshots/game-${width}.png` });
+    await page.screenshot({ path: `build/qa/screenshots/game-${width}.png` });
   }
   await page.locator('[data-nav="journal"]').click();
   await page.screenshot({
-    path: "docs/qa/screenshots/diario-large-ultrawide.png",
+    path: "build/qa/screenshots/diario-large-ultrawide.png",
   });
   expect(
     await page.evaluate(

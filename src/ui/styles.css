@@ -1028,3 +1028,79 @@ kbd { font: 12px Georgia, serif; color: #fff1cc; }
 #menu-ambience { position:absolute; inset:0; mix-blend-mode:screen; pointer-events:none; }
 .menu-character { position:absolute; width:96px; height:96px; bottom:21%; left:54%; background:url('/assets/characters/orfeo_pozzani/atlas.png') 0 0 / 768px 768px; image-rendering:pixelated; animation:menu-idle 3s steps(1) infinite; }
 @keyframes menu-idle { 85% { background-position:-96px 0; } }
+
+.house-plan {display:block;width:100%;max-height:42vh;background:#222922;color:#d8cfb7;border:1px solid #81785f}
+.house-plan text {font:9px system-ui;fill:#fff4d8;text-anchor:middle}
+.map-index {display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.map-index .map-place {align-items:start;gap:2px;padding:6px 10px}
+.panel {border:1px solid #a49677;border-radius:8px;box-shadow:0 16px 64px #0009}
+.panel-heading h2 {flex:1;font-weight:500}
+.panel-heading {align-items:center}
+.panel-heading [data-hud] img {width:20px;vertical-align:middle}
+.panel-heading [data-hud] {display:flex;align-items:center;gap:4px}
+.welcome-art {border:0;border-radius:6px}
+.inventory-slots > div {border:1px solid #9d8762;border-radius:4px;box-shadow:none}
+#near:empty {display:none}
+body:has(#play:not([hidden])) #footer {display:none}
+@media(min-width:801px) {
+ #game-frame {width:min(100%,calc((100dvh - 139px)*16/9))}
+ .game-bottom {padding:5px 16px;gap:2px 12px}
+}
+
+@media(min-width:801px) {
+ #welcome {isolation:isolate;position:relative;min-height:min(730px,82vh);grid-template-columns:1fr;max-width:1500px;padding:4vw;margin:12px auto 30px;overflow:hidden;background:#151813}
+ #welcome .welcome-art {position:absolute;inset:0;aspect-ratio:auto;z-index:-1;border:0;border-radius:0}
+ #welcome .welcome-art > img {object-position:60% 54%}
+ #welcome .welcome-art::after {background:linear-gradient(90deg,#171914 1%,#171914ee 20%,#17191455 60%,transparent);box-shadow:none}
+ .welcome-copy {max-width:450px}
+ .welcome-relics {left:auto;right:24px;bottom:20px;border:0;border-radius:4px}
+ .welcome-relics img {width:60px;height:60px}
+}
+.panel-heading button {border-radius:4px}
+.panel:has(.map-index) {width:min(980px,100%)}
+@media(prefers-reduced-motion:no-preference) {
+ html:not(.reduced-motion) .panel {animation:panel-appear .14s ease-out}
+ @keyframes panel-appear {from{opacity:.7}to{opacity:1}}
+}
+.open-drawers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;list-style:none}
+.open-drawers li {text-align:center;background:#302d24;border:5px solid #785d40;border-bottom:12px solid #566f76;padding:16px 4px;box-shadow:inset 0 5px 9px #0006}
+.bag-sprite {
+  --bag-size: 32px;
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: var(--bag-size);
+  height: var(--bag-size);
+  background: url('/assets/world/objects.png') no-repeat;
+  background-size: calc(var(--bag-columns) * var(--bag-size)) var(--bag-size);
+  background-position: calc(0px - var(--bag-cell) * var(--bag-size)) 0;
+  image-rendering: pixelated;
+}
+.item-label {display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.bag-relics {display:flex;flex-wrap:wrap;gap:14px}
+.bag-relics img {width:40px;height:40px;object-fit:contain}
+.inventory-slots > div {display:flex;align-items:center;justify-content:center;min-width:0;background:radial-gradient(ellipse at 50% 30%,#474235,#282a23 78%);padding:10px 4px;box-shadow:inset 0 0 0 3px #312f26}
+.inventory-slots .item-label {flex-direction:column;line-height:1.15}
+.inventory-slots .bag-sprite {--bag-size:44px;filter:drop-shadow(0 3px 1px #18171299)}
+.inventory-slots > div:not(:has(.item-label)) {border-style:dashed;color:#c3b9a2;background:#262922}
+
+.room-study {
+  display: grid;
+  grid-template-columns: minmax(100px,34%) 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid #827253;
+  border-radius: 5px;
+  background: #302f26;
+}
+.room-study img {width:100%;height:100%;max-height:120px;object-fit:cover}
+.room-study p {margin:auto 0;padding:12px 17px;color:#f3e5c4;font-family:Georgia,serif;line-height:1.36}
+@media (max-width:480px) {
+  .room-study {grid-template-columns:28% 1fr}
+  .room-study p {padding:8px 10px}
+}
+.dialogue:has(.speaker-portrait) {border:0;padding:0}
+.speaker-line {display:flex;align-items:center;gap:clamp(12px,2.4vw,25px)}
+.speaker-portrait {flex:none;width:clamp(66px,12vw,110px);aspect-ratio:4/5;overflow:hidden;border:1px solid #ac925e;border-radius:48% 48% 5px 5px;background-size:cover;background-position:center}
+.speaker-portrait img {width:100%;height:100%;object-fit:contain;transform:scale(1.34);image-rendering:pixelated;filter:drop-shadow(0 2px 2px #19170d)}
+.speaker-line p {margin:0;padding:7px 0}

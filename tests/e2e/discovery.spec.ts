@@ -21,3 +21,40 @@ test('partner arrows do not move P1 and leaving restores solo arrows',async({pag
  await page.locator('#close-panel').click();
  const solo=await page.evaluate(()=>JSON.parse(localStorage.getItem('kjb-oikia-v1-auto')!));expect(solo.x).toBeLessThan(joined.x-20);
 });
+
+test('il pulsante Mappa richiude il pannello e il fondale assorbe il clic',async({page})=>{
+ await start(page);
+ const toggle=page.locator('[data-nav="map"]');
+ await toggle.click();
+ await page.locator('.house-plan').click();
+ await expect(page.getByRole('dialog')).toBeVisible();
+ await toggle.click();
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+ await expect(toggle).toBeFocused();
+ await page.keyboard.press('m');
+ await page.locator('.modal-shade').click({position:{x:2,y:2}});
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+ await page.keyboard.press('i');
+ await page.keyboard.press('i');
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('il mirino segue lo spostamento nella stanza e il caricamento', async ({page})=>{
+  await start(page);
+  const marker = page.locator('.house-plan g[transform]');
+  await page.keyboard.press('m');
+  const initial = await marker.getAttribute('transform');
+  await page.keyboard.press('m');
+  await page.keyboard.down('a');
+  await page.waitForTimeout(450);
+  await page.keyboard.up('a');
+  await page.keyboard.press('m');
+  const moved = await marker.getAttribute('transform');
+  expect(moved).not.toBe(initial);
+  await page.reload();
+  await page.locator('#resume').click();
+  await page.locator('[data-load="auto"]').click();
+  await expect(page.locator('#loading')).toBeHidden();
+  await page.keyboard.press('m');
+  await expect(marker).toHaveAttribute('transform',moved!);
+});

@@ -213,7 +213,7 @@ test("tre easter egg scopribili, persistenti e senza ricompense duplicate", asyn
       await page
         .locator(".egg-art")
         .evaluate((i: HTMLImageElement) => i.decode());
-      await page.screenshot({ path: "docs/qa/screenshots/easter-egg.png" });
+      await page.screenshot({ path: "build/qa/screenshots/easter-egg.png" });
     }
     await page.getByRole("button", { name: "Conserva il ricordo" }).click();
   }
@@ -269,4 +269,24 @@ test("clock audio bloccato: assistenza automatica invece di attesa infinita", as
       () => JSON.parse(localStorage.getItem("kjb-oikia-v1-auto")!).assisted,
     ),
   ).toBe(true);
+});
+
+test("chiudere i salvataggi annulla un'importazione in lettura", async ({page}) => {
+  await page.goto("/");
+  await page.locator("#resume").click();
+  await page.evaluate(() => {
+    const read = File.prototype.text;
+    File.prototype.text = async function () {
+      const result = await read.call(this);
+      document.documentElement.dataset.importPending = "true";
+      await new Promise<void>(resolve => window.addEventListener("finish-read", () => resolve(), {once:true}));
+      return result;
+    };
+  });
+  await page.locator("#import-save").setInputFiles("tests/fixtures/fresh.json");
+  await expect(page.locator("html")).toHaveAttribute("data-import-pending", "true");
+  await page.locator("#close-panel").click();
+  await page.evaluate(() => window.dispatchEvent(new Event("finish-read")));
+  await expect(page.locator("#welcome")).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem("kjb-oikia-v1-auto"))).toBeNull();
 });

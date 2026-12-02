@@ -1,6 +1,6 @@
 import type { App } from "../App";
 import { escapeHtml as esc } from "../shared/html";
-import { dialogues, quests, rooms } from "../../domain/content";
+import { dialogues, npcAssets, quests, rooms } from "../../domain/content";
 import {
   has,
   flag,
@@ -19,7 +19,10 @@ export function talk(this: App, id: string) {
   const s = this.state;
   if (s.hero === "mef" && !s.album.includes(d.speaker + ": " + d.text))
     s.album.push(d.speaker + ": " + d.text);
-  let body = `<div class="dialogue"><p>${esc(d.text)}</p></div><p class="small">Fiducia ${s.trust} · Pazienza ${s.patience}/3. Puoi sempre tornare e riprovare.</p>`;
+  const sprite = id === "leati" ? "/assets/world/ficus.png"
+    : npcAssets[id] ? `/assets/characters/${npcAssets[id]}/idle_preview.png` : undefined;
+  const portrait = sprite ? `<div class="speaker-portrait" style="background-image:linear-gradient(0deg,#29251ddc,#29251d72),url('/assets/world/studies/${s.room}.webp')"><img src="${sprite}" alt=""></div>` : "";
+  let body = `<div class="dialogue"><div class="speaker-line">${portrait}<p>${esc(d.text)}</p></div></div><p class="small">Fiducia ${s.trust} · Pazienza ${s.patience}/3. Puoi sempre tornare e riprovare.</p>`;
   const actions: Action[] = [];
   if (id === "fosca") {
     if (s.finished)
@@ -299,6 +302,20 @@ export function talk(this: App, id: string) {
   this.pendingCleanup = () => {};
   this.panel(d.speaker, body, actions);
   this.pendingCleanup = cleanup;
+  if (id === "leati" && !this.settings.muted && this.settings.effects > 0) {
+    const voice = new Audio("/assets/audio/voice/leati.wav");
+    voice.volume = this.settings.effects;
+    const replay = document.createElement("button");
+    replay.textContent = "Riascolta Leati";
+    const play = () => {
+      voice.currentTime = 0;
+      void voice.play().catch(() => {});
+    };
+    replay.onclick = play;
+    document.querySelector(".dialogue")?.append(replay);
+    play();
+    this.pendingCleanup = () => { voice.pause(); cleanup(); };
+  }
   this.persist();
 }
 

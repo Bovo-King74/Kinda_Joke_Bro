@@ -71,11 +71,13 @@ export function saves(this: App, canSave: boolean) {
   document.querySelector<HTMLInputElement>("#import-save")!.onchange = async (
     e,
   ) => {
-    const file = (e.target as HTMLInputElement).files?.[0];
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
     if (!file) return;
     try {
       if (file.size > 5_000_000) throw Error();
       const data = JSON.parse(await file.text());
+      if (!input.isConnected || input.files?.[0] !== file) return;
       const candidates = importCandidates(data);
       if (!candidates.length) throw Error();
       const load = (state: State) => {

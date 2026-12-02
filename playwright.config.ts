@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 export default defineConfig({
   testDir: "tests/e2e",
+  outputDir: "build/qa/test-results",
   timeout: 180000,
   expect: { timeout: 15000 },
   use: {

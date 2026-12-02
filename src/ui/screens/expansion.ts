@@ -41,14 +41,14 @@ export function expansion(this: App) {
   root.querySelectorAll<HTMLButtonElement>("[data-clue]").forEach(b => b.onclick = () => {
     feedback(this, discover(s, b.dataset.clue!)); expansion.call(this);
   });
-  root.querySelectorAll<HTMLButtonElement>("[data-riddle]").forEach(b => b.onclick = () => riddle.call(this, b.dataset.riddle!));
+  root.querySelectorAll<HTMLButtonElement>("[data-riddle]").forEach(b => b.onclick = () => this.nested(() => riddle.call(this, b.dataset.riddle!), () => expansion.call(this)));
   root.querySelectorAll<HTMLButtonElement>("[data-side]").forEach(b => b.onclick = () => {
     feedback(this, sideStep(s, b.dataset.side!), completed(s, b.dataset.side!)); expansion.call(this);
   });
   root.querySelectorAll<HTMLButtonElement>("[data-unlock]").forEach(b => b.onclick = () => {
     feedback(this, unlockCharacter(s, b.dataset.unlock!)); expansion.call(this);
   });
-  root.querySelectorAll<HTMLButtonElement>("[data-coop]").forEach(b => b.onclick = () => cooperative.call(this, b.dataset.coop!));
+  root.querySelectorAll<HTMLButtonElement>("[data-coop]").forEach(b => b.onclick = () => this.nested(() => cooperative.call(this, b.dataset.coop!), () => expansion.call(this)));
   root.querySelector<HTMLButtonElement>("#coop-toggle")!.onclick = () => {
     if (session.joined) leaveCoop(s); else joinCoop(s, session.character);
     expansion.call(this);

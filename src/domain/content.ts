@@ -14,6 +14,7 @@ export interface Point {
   x: number;
   y: number;
   ref: string | number;
+  furniture?: number;
 }
 export interface Room {
   id: string;
@@ -38,6 +39,7 @@ export const clues: Record<string, string> = clueData;
 export const secrets: Record<string, string> = secretData;
 export const challenges = challengeData;
 export const npcAssets: Record<string, string> = {
+  goat: "samuele_gobbi",
   fosca: "giulio_foscarin",
   ori: "ori_leonardo_andres",
   tommaso: "tommaso_bianchini",

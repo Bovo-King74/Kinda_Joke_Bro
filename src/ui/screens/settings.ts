@@ -58,7 +58,7 @@ export function options(this: App) {
   });
   document
     .querySelector("#calibration")!
-    .addEventListener("click", () => this.calibrate());
+    .addEventListener("click", () => this.nested(() => this.calibrate(), () => this.options()));
 }
 
 export function calibrate(this: App) {
@@ -100,7 +100,7 @@ export function calibrate(this: App) {
 export function credits(this: App) {
   this.panel(
     "Kinda Joking Bro",
-    `<p>Storia e ambientazione: il documento illustrato della Oikia e il materiale del gruppo. Il mistero riguarda la società segreta, senza un omicidio.</p><p>Sprite, HorcRox, illustrazioni e musica: KJB Asset Pack del 18 novembre 2026. Composizioni originali, nessuna traccia commerciale. Le immagini di stanza sono estratte dal DOCX.</p><p>Le aggiunte narrative e le regole di adattamento sono [PROPOSTA]. Baldi, Rebecca e Goat usano sagome provvisorie; Samuele resta distinto e senza ruolo assegnato. Leati è il ficus.</p><p>Icone Color Pixels: <a href="https://icons8.com/" target="_blank" rel="noopener noreferrer">Icons8</a>, licenza gratuita con attribuzione. Fonti e checksum in assets/icons/icons8/manifest.json.</p><p>Grazie per essere passato. Dovevano essere solo due minuti.</p>`,
+    `<p>Gioco creato da <strong>Samuele Gobbi (Bovo-King74)</strong>. © 2026 Samuele Gobbi. Tutti i diritti riservati sulle parti originali di sua titolarità.</p><p>Storia e ambientazione: il documento illustrato della Oikia e il materiale del gruppo. Il mistero riguarda la società segreta, senza un omicidio.</p><p>Sprite, HorcRox, illustrazioni e musica: KJB Asset Pack del 18 novembre 2026. Composizioni originali, nessuna traccia commerciale. Le immagini di stanza sono estratte dal DOCX.</p><p>Le aggiunte narrative e le regole di adattamento sono [PROPOSTA]. Samuele Gobbi interpreta Goat. Baldi e Rebecca usano sagome provvisorie. Leati è il ficus.</p><p>Icone Color Pixels: <a href="https://icons8.com/" target="_blank" rel="noopener noreferrer">Icons8</a>, licenza gratuita con attribuzione. Fonti e checksum in assets/icons/icons8/manifest.json.</p><details id="software-notices"><summary>Licenze del software</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><p>Grazie per essere passato. Dovevano essere solo due minuti.</p>`,
     [
       {
         label: this.started ? "Torna alla Oikia" : "Torna al menu",
@@ -108,4 +108,16 @@ export function credits(this: App) {
       },
     ],
   );
+  const notices = document.querySelector<HTMLDetailsElement>("#software-notices")!;
+  notices.ontoggle = async () => {
+    const output = notices.querySelector("pre")!;
+    if (!notices.open || output.textContent) return;
+    try {
+      const response = await fetch("/licenze-software.txt");
+      if (!response.ok) throw Error();
+      output.textContent = await response.text();
+    } catch {
+      output.textContent = "Licenze non disponibili. Consulta il file licenze-software.txt della distribuzione.";
+    }
+  };
 }

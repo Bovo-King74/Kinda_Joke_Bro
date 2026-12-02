@@ -54,10 +54,10 @@ export function pointsFor(s: State): Point[] {
 }
 
 /** One spatial selection drives both the prompt and E, so the advertised action always wins. */
-export function nearestInteraction(s: State, facing?: string) {
+export function nearestInteraction(s: State, facing?: string, points = pointsFor(s)) {
   const r = rooms[s.room];
   const candidates = [
-    ...pointsFor(s).map((point) => ({
+    ...points.map((point) => ({
       kind: "point" as const,
       point,
       x: point.x,
