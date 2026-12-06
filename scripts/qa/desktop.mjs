@@ -1,7 +1,7 @@
 import { _electron as electron, expect } from "@playwright/test";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, readFile, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 
 const profile = await mkdtemp(join(tmpdir(),"kjb-desktop-"));
 const executablePath = process.env.KJB_DESKTOP_EXECUTABLE ??
@@ -11,6 +11,24 @@ try {
     const app = await electron.launch({executablePath,args:["--user-data-dir="+profile]});
     try {
       const page = await app.firstWindow();
+      if (!resume) {
+        const root = "build/web";
+        const files = (await readdir(root, {recursive:true, withFileTypes:true}))
+          .filter(entry => entry.isFile());
+        for (const entry of files) {
+          const file = join(entry.parentPath, entry.name);
+          const resource = relative(root, file).split("/").map(encodeURIComponent).join("/");
+          const response = await page.evaluate(async path => {
+            const response = await fetch("/" + path);
+            if (!response.ok) throw new Error("Risorsa assente " + path);
+            const bytes = await response.arrayBuffer();
+            return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)));
+          }, resource);
+          const expected = new Uint8Array(await crypto.subtle.digest("SHA-256",await readFile(file)));
+          expect(response, resource).toEqual([...expected]);
+        }
+        console.log(files.length + " risorse del bundle uguali alla build web (SHA-256).");
+      }
       const faults = [];
       page.on("pageerror",error=>faults.push(error.message));
       if (resume) {

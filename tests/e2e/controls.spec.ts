@@ -109,8 +109,50 @@ test("esposizione riporta davvero lo sprite sulla soglia senza perdere oggetti",
   const s = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("kjb-oikia-v1-3")!),
   );
-  expect(s.x).toBe(rooms.bagno3.width / 2);
-  expect(s.y).toBe(rooms.bagno3.height * 320 / 360);
+  expect(s.x).toBe(rooms.bagno3.doors[0].x * rooms.bagno3.width / 640);
+  expect(s.y).toBe(rooms.bagno3.doors[0].y * rooms.bagno3.height / 360);
   expect(s.exposure).toBe(0);
   expect(s.journal.join(" ")).toContain("nessun oggetto perso");
+});
+
+test("la guida spiega il primo passo e restituisce il controllo a menu e pausa", async ({ page }) => {
+  await page.goto("/");
+  const guide = page.getByRole("button", { name: "Come si gioca", exact: true });
+  await guide.click();
+  await expect(page.getByRole("dialog")).toContainText("Esamina il poster");
+  await page.getByText("Movimento, interazioni e pausa", { exact: true }).click();
+  await expect(page.getByText(/Cammina con WASD/)).toBeVisible();
+  await page.getByRole("button", { name: "Ho capito" }).click();
+  await expect(guide).toBeFocused();
+  await page.locator("#new-game").click();
+  await page.locator('[data-hero="mef"]').click();
+  await page.getByRole("button", { name: "Salta intro e gioca" }).click();
+  await page.locator('[data-nav="pause"]').click();
+  await guide.click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#panel-title")).toHaveText("Un momento di pausa");
+  await expect(guide).toBeFocused();
+  await page.getByRole("button", { name: "Riprendi", exact: true }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.locator('[data-nav="explore"]').click();
+  await expect(page.getByRole("button", { name: /Esamina il poster/ })).toBeVisible();
+});
+
+test("cliccare la testa di Fosca apre il dialogo dal mondo", async ({page}) => {
+  const room = rooms.ingresso;
+  const npc = room.points.find(p => p.id === "fosca")!;
+  const state = JSON.parse(fs.readFileSync("tests/fixtures/fresh.json", "utf8"));
+  state.flags.push("world-v3");
+  state.x = npc.x * room.width / 640 - 20;
+  state.y = npc.y * room.height / 360;
+  await page.goto("/");
+  await page.evaluate(s => localStorage.setItem("kjb-oikia-v1-auto", JSON.stringify(s)), state);
+  await page.locator("#resume").click();
+  await page.locator('[data-load="auto"]').click();
+  await expect(page.locator("#room-label")).toHaveText("Ingresso");
+  const canvas = page.locator("#game canvas");
+  const box = (await canvas.boundingBox())!;
+  // Camera centred on player x and 70 pixels above their feet.
+  await canvas.click({position:{x:340 * box.width / 640, y:218 * box.height / 360}});
+  await expect(page.locator("#panel-title")).toHaveText("Fosca");
 });

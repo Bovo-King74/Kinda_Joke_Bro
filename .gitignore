@@ -4,3 +4,4 @@ reference/
 *.zip
 playwright-report/
 .DS_Store
+__pycache__/

@@ -11,3 +11,7 @@ Non aggiungere framework UI o dipendenze senza un impiego concreto.
 
 ## Nuova versione autorizzata il 18 novembre 2026
 La richiesta corrente supera il limite demo: implementare la storia completa del DOCX Oikia, fonte primaria rispetto al README precedente. Conservare le proposte dichiarate e tutte le fonti.
+
+## Consegna dell’app macOS
+
+Per ogni modifica a codice, contenuti o risorse del videogioco, completa anche l’aggiornamento della copia installata in `/Applications/KJB Escape Room.app`. Dopo i controlli previsti, esegui `npm run desktop:package`, verifica la firma del nuovo bundle e sostituisci la copia installata preservando i salvataggi. Esegui `KJB_DESKTOP_EXECUTABLE="/Applications/KJB Escape Room.app/Contents/MacOS/KJB Escape Room" npm run qa:desktop` per provare proprio la copia in Applicazioni con un profilo temporaneo. Considera conclusa la modifica quando anche l’app installata supera la verifica. Se installazione o verifica sono bloccate, segnala cosa resta da completare.

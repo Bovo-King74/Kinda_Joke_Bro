@@ -1,4 +1,4 @@
-import manifest from "../../public/assets/audio/audio_manifest.json";
+import manifest from "./audio_manifest.json";
 
 /** Web Audio transport. A pending decode obeys the same pause/cancel state as playback. */
 export class Mixer {
@@ -17,6 +17,102 @@ export class Mixer {
   paused = false;
   request = 0;
   lastEffect = -Infinity;
+  private panelDuck = false;
+  private voiceToken = 0;
+  private loadingVoice = false;
+  private npcToken = 0;
+  private voice?: AudioBufferSourceNode;
+  private npc?: AudioBufferSourceNode;
+  private npcLevel?: GainNode;
+  private sourceLevel?: GainNode;
+  private fading?: AudioBufferSourceNode;
+  private bookmark?: { track: string; offset: number };
+
+  get speaking() { return this.loadingVoice || !!this.voice; }
+  get inPauseMenu() { return !!this.bookmark; }
+  private stopSpeech() {
+    this.voiceToken++;
+    this.loadingVoice = false;
+    this.voice?.stop();
+    this.voice = undefined;
+    this.apply(this.panelDuck);
+  }
+  silenceDialogue() {
+    this.stopSpeech();
+    this.npcToken++;
+    this.npc?.stop();
+    this.npc = undefined;
+  }
+  async speak(id: string, finished?: () => void, unavailable?: () => void) {
+    this.stopSpeech();
+    const token = this.voiceToken;
+    if (!this.ctx || this.muted || !this.effects) { unavailable?.(); return; }
+    this.loadingVoice = true;
+    try {
+      const buffer = await this.buffer("voice/leati/" + id);
+      if (token !== this.voiceToken) return;
+      if (this.muted || !this.effects) { unavailable?.(); return; }
+      const source = this.ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(this.sfxGain!);
+      this.voice = source;
+      this.apply(this.panelDuck);
+      source.onended = () => {
+        source.disconnect();
+        if (token !== this.voiceToken) return;
+        this.voice = undefined;
+        this.apply(this.panelDuck);
+        finished?.();
+      };
+      source.start();
+    } catch { if (token === this.voiceToken) unavailable?.(); }
+    finally { if (token === this.voiceToken) this.loadingVoice = false; }
+  }
+  async npcSound(id: string) {
+    const token = ++this.npcToken;
+    this.npc?.stop();
+    if (!this.ctx || this.muted || !this.effects) return;
+    try {
+      const buffer = await this.buffer("npc/" + id);
+      if (token !== this.npcToken || this.muted || !this.effects) return;
+      const source = this.ctx.createBufferSource();
+      const gain = this.ctx.createGain();
+      gain.gain.value = this.voice ? .18 : .58;
+      source.buffer = buffer;
+      source.connect(gain);
+      gain.connect(this.sfxGain!);
+      this.npcLevel = gain;
+      this.npc = source;
+      source.onended = () => {
+        source.disconnect(); gain.disconnect();
+        if (this.npc === source) { this.npc = undefined; this.npcLevel = undefined; }
+      };
+      source.start();
+    } catch { /* Dialogue and choices stay available. */ }
+  }
+  enterPauseMenu(name: string) {
+    if (this.bookmark) return;
+    this.bookmark = {track: this.track, offset: this.position()};
+    void this.play(name);
+  }
+  leavePauseMenu(fallback: string) {
+    const saved = this.bookmark;
+    this.bookmark = undefined;
+    if (saved) void this.play(saved.track || fallback, true, saved.offset);
+  }
+  private fadeOut() {
+    this.fading?.stop();
+    this.fading = this.source;
+    if (!this.source || !this.ctx || !this.sourceLevel) return;
+    const now = this.ctx.currentTime;
+    const level = this.sourceLevel.gain.value;
+    this.sourceLevel.gain.cancelScheduledValues(now);
+    this.sourceLevel.gain.setValueAtTime(level, now);
+    this.sourceLevel.gain.linearRampToValueAtTime(0, now + .16);
+    this.source.stop(now + .16);
+    this.source = undefined;
+    this.sourceLevel = undefined;
+  }
   async unlock() {
     if (!this.ctx) {
       this.ctx = new AudioContext();
@@ -29,9 +125,11 @@ export class Mixer {
     if (this.ctx.state === "suspended") await this.ctx.resume();
   }
   apply(duck = false) {
+    this.panelDuck = duck;
     if (!this.ctx) return;
+    this.npcLevel?.gain.setTargetAtTime(this.voice ? .18 : .58, this.ctx.currentTime, .04);
     this.musicGain!.gain.setTargetAtTime(
-      this.muted ? 0 : this.music * (duck ? 0.4 : 1),
+      this.muted ? 0 : this.music * (this.voice ? 0.19 : duck ? 0.4 : 1),
       this.ctx.currentTime,
       0.15,
     );
@@ -77,7 +175,13 @@ export class Mixer {
     source.loopEnd = meta
       ? meta.loop_end_sample / meta.sample_rate
       : buffer.duration;
-    source.connect(this.musicGain!);
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0, this.ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(1, this.ctx.currentTime + .12);
+    source.connect(gain);
+    gain.connect(this.musicGain!);
+    this.sourceLevel = gain;
+    source.onended = () => { source.disconnect(); gain.disconnect(); if (this.fading === source) this.fading = undefined; };
     // Keep logical time monotonic while wrapping only the source's loop offset.
     const span = source.loopEnd - source.loopStart;
     const offset =
@@ -88,14 +192,13 @@ export class Mixer {
     this.source = source;
     this.started = this.ctx.currentTime;
   }
-  async play(name: string, restart = false): Promise<boolean> {
+  async play(name: string, restart = false, offset = 0): Promise<boolean> {
     if (!this.ctx) return false;
     if (this.track === name && !restart) return !!this.source || this.paused;
     const token = ++this.request;
     this.track = name;
-    this.source?.stop();
-    this.source = undefined;
-    this.offset = 0;
+    this.fadeOut();
+    this.offset = offset;
     this.paused = false;
     try {
       const buffer = await this.buffer("music/" + name);

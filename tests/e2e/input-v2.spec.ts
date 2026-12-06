@@ -72,7 +72,13 @@ test("fullscreen nativo, ridimensionamento e uscita conservano la partita", asyn
   await page.setViewportSize({ width: 1100, height: 700 });
   // Chromium headless does not route OS fullscreen Esc, so dispatch the real
   // browser exit API then verify the game's Escape handling and state continuity.
-  await page.evaluate(() => document.exitFullscreen());
+  await page.locator('[data-nav="inventory"]').click();
+  await page.evaluate(async () => {
+    window.dispatchEvent(new Event("blur"));
+    await document.exitFullscreen();
+  });
+  await expect(page.locator("#panel-title")).toHaveText("Lo zaino");
+  await page.getByRole("button", {name: "Chiudi pannello"}).click();
   expect(await page.evaluate(() => !!document.fullscreenElement)).toBe(false);
   await page.keyboard.press("Escape");
   await expect(page.locator("#panel-title")).toContainText("pausa");

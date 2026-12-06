@@ -1,7 +1,7 @@
 import { isTextEntry } from "../input";
 import type { Challenge } from "./index";
 import { challenges } from "../../domain/content";
-import rhythm from "../../../public/assets/audio/rhythm_cues.json";
+import rhythm from "../../audio/rhythm_cues.json";
 export function dance(this: Challenge, assist: boolean) {
   this.stop();
   const generation = this.generation;

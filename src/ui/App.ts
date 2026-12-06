@@ -1,3 +1,4 @@
+import { fieldGuide } from "./screens/fieldGuide";
 import { mountMenuAmbience } from "./menuAmbience";
 import { expansion } from "./screens/expansion";
 import { tokens, coopSession } from "../domain/expansion";
@@ -47,6 +48,9 @@ import {
 import { save, PREFIX } from "../domain/save";
 import { HouseScene, type Bridge } from "../game/HouseScene";
 import { discoverEasterEgg } from "../domain/easterEggs";
+import audio from "../../content/audio.json";
+import { voiceLines } from "../domain/voiceLines";
+import { LeatiGuide } from "../domain/leati";
 import { Mixer } from "../audio/Mixer";
 import { Challenge } from "./challenges";
 import { escapeHtml as esc } from "./shared/html";
@@ -54,6 +58,7 @@ import type { Action, Settings } from "./shared/types";
 export class App {
   state: State = fresh();
   settings: Settings = {
+    subtitles: false,
     muted: false,
     music: 0.25,
     effects: 0.5,
@@ -67,6 +72,7 @@ export class App {
     assist: false,
   };
   mixer = new Mixer();
+  guide = new LeatiGuide();
   scene?: HouseScene;
   game?: Phaser.Game;
   bridge?: Bridge;
@@ -132,7 +138,6 @@ export class App {
     });
     document.addEventListener("fullscreenchange", () => {
       this.inputContexts.reset();
-      if (!document.fullscreenElement && this.panelOpen && performance.now()-this.lastEscape>300) this.dismiss();
       this.game?.scale.refresh();
       const button = document.querySelector("#fullscreen")!;
       button.textContent = document.fullscreenElement ? "Esci da schermo intero" : "Schermo intero";
@@ -160,12 +165,18 @@ export class App {
       this.scene?.stop();
       if (this.started && !this.panelOpen) this.pause();
     });
+    let resumeOnReturn = false;
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         this.scene?.stop();
-        this.mixer.pause();
         this.persist();
         if (this.started && !this.panelOpen) this.pause();
+        this.mixer.silenceDialogue();
+        resumeOnReturn = !this.mixer.paused && !document.querySelector("#challenge-pause");
+        this.mixer.pause();
+      } else if (resumeOnReturn) {
+        resumeOnReturn = false;
+        void this.mixer.resume();
       }
     });
     window.addEventListener("pagehide", () => this.persist());
@@ -203,11 +214,34 @@ export class App {
   }
   welcome() {
     this.menuCleanup();
+    this.mixer.silenceDialogue();
+    this.mixer.leavePauseMenu(audio.music.explore);
     this.started = false;
     document.querySelector<HTMLElement>("#play")!.hidden = true;
     const el = document.querySelector<HTMLElement>("#welcome")!;
     el.hidden = false;
-    el.innerHTML = `<div class="welcome-art"><img src="/assets/world/menu-oikia.png" alt="Il portone, il ficus e gli arredi della Oikia"><div id="menu-ambience"></div><span class="menu-character" aria-hidden="true"></span><div class="welcome-relics">${quests.map((q) => `<img src="/assets/horcrox/${q.asset}/icon_128.png" alt="${q.title}">`).join("")}</div></div><div class="welcome-copy"><h2>Due minuti.<br>Poi esci.</h2><p>Una porta chiusa, tre HorcRox e una casa che ha sempre un’altra cosa da chiederti.</p><button class="primary" id="new-game">Entra nella Oikia</button><button id="resume">Riprendi una partita</button><div class="welcome-links"><button id="welcome-settings">Impostazioni</button><button id="credits">Crediti e fonti</button></div><p class="small">Esplora, ascolta, collega gli indizi.<br>Puoi giocare anche senza audio e senza prove a tempo.</p></div>`;
+    el.innerHTML = `
+      <div class="welcome-copy">
+        <h2>Due minuti.<br>Poi esci.</h2>
+        <p>Ritrova i tre HorcRox, decifra le loro parole e apri il portone della Oikia.</p>
+        <button class="primary" id="new-game">Entra nella Oikia <span aria-hidden="true">→</span></button>
+        <button id="resume">Riprendi una partita</button>
+        <div class="welcome-links">
+          <button id="welcome-guide">Come si gioca</button>
+          <button id="welcome-settings">Impostazioni</button>
+          <button id="credits">Crediti e fonti</button>
+        </div>
+      </div>
+      <figure class="welcome-scene">
+        <div class="welcome-art">
+          <img src="/assets/world/menu-oikia.png" alt="Il portone, il ficus e gli arredi della Oikia">
+          <div id="menu-ambience"></div><span class="menu-character" aria-hidden="true"></span>
+        </div>
+        <figcaption><span>Oikia <small>Bovolone</small></span><div class="welcome-relics">
+          ${quests.map(q => `<img src="/assets/horcrox/${q.asset}/icon_128.png" alt="${esc(q.title)}">`).join("")}
+        </div></figcaption>
+      </figure>`;
+
     el.querySelector("#new-game")!.addEventListener("click", () =>
       this.selectHero(),
     );
@@ -217,14 +251,19 @@ export class App {
     el.querySelector("#welcome-settings")!.addEventListener("click", () =>
       this.options(),
     );
+    el.querySelector("#welcome-guide")!.addEventListener("click", () => this.instructions());
     el.querySelector("#credits")!.addEventListener("click", () =>
       this.credits(),
     );
     document.querySelector("#clock")!.textContent = "";
     document.querySelector("#belt")!.innerHTML = "";
     this.beltMarkup = "";
+    document.querySelector<HTMLElement>("#footer")!.hidden = false;
     void mountMenuAmbience(el.querySelector<HTMLElement>("#menu-ambience")!, this.settings.reduced).then(cleanup => { if(this.started) cleanup(); else this.menuCleanup = cleanup; }).catch(() => {});
     void this.mixer.play("01_due_minuti");
+  }
+  private instructions() {
+    this.panel("Come si gioca", fieldGuide(), [{ label: "Ho capito", run: () => this.dismiss() }]);
   }
   async selectHero() {
     await this.mixer.unlock();
@@ -243,17 +282,20 @@ export class App {
           this.start();
           this.panel(
             "Due minuti e poi esci",
-            `<p>${esc(dialogues.intro.text)}</p><p>WASD o frecce per muoverti. E per interagire. Il menu <strong>Esplora</strong> ti accompagna fino a oggetti e porte. Le schermate fermano l’orologio.</p>`,
+            `<p>Sei davanti al portone. Apri <strong>Esplora</strong> e scegli «Esamina il poster» per iniziare. Puoi anche camminare con WASD o le frecce e premere E quando sei vicino. Ritrovi la guida in <strong>Pausa → Come si gioca</strong>.</p>`,
             [
               { label: "Ascolta Leati", run: () => this.talk("leati") },
               { label: "Salta intro e gioca", run: () => this.close() },
             ],
           );
+          this.speakLeati("intro", () => this.close());
         }),
     );
   }
   start() {
     this.menuCleanup();
+    this.guide = new LeatiGuide();
+    this.mixer.silenceDialogue();
     if (location.protocol !== "oikia:") enterFullscreen(() => this.toast("Schermo intero non disponibile: la partita continua nella finestra."));
     this.started = true;
     this.route = [];
@@ -279,10 +321,16 @@ export class App {
           tick(this.state, dt, moving);
           if (this.state.room !== previousRoom) {
             this.scene?.loadRoom(); this.persist();
-            this.toast("Leati ti rimette in piedi. Salute recuperata, oggetti conservati.");
+            this.guide.roomChanged();
+            this.mixer.silenceDialogue();
+            this.speakLeati("recovery");
           } else if (hearts(this.state) < previousHearts) {
             this.persist(); void this.mixer.effect("aura_hit");
             this.toast("Esposizione alta: −1 cuore. Torna alla ventola o riposa da Leati.");
+          }
+          if (!this.panelOpen && !this.mixer.speaking) {
+            const line = this.guide.step(this.state, dt);
+            if (line) this.speakLeati(line);
           }
           this.auto += dt;
           this.hudClock += dt;
@@ -352,13 +400,8 @@ export class App {
       ? "08_bro_apparecchia"
       : this.state.bossRound > 0
         ? "07_pulizie_finali"
-        : ["bagno1", "bagno2", "bagno3", "bagno4", "magazzino"].includes(
-              this.state.room,
-            )
-          ? "03_cornice_in_fuga"
-          : this.state.room === "camera2"
-            ? "06_ancora_un_pushup"
-            : "02_oikia_in_giro";
+        : audio.music.explore;
+    if (this.mixer.inPauseMenu) return;
     if (this.mixer.track === track && this.mixer.paused)
       void this.mixer.resume();
     else void this.mixer.play(track);
@@ -366,7 +409,10 @@ export class App {
   hud() {
     if (!this.started) return;
     document.querySelector("#clock")!.textContent = clockLabel(this.state);
-    document.querySelector("#token-count")!.textContent = `${tokens(this.state)} token`;
+    const balance = tokens(this.state);
+    const tokenCount = document.querySelector<HTMLElement>("#token-count")!;
+    tokenCount.hidden = balance === 0;
+    tokenCount.textContent = `${balance} token`;
     const health = hearts(this.state);
     const heartEl = document.querySelector("#hearts")!;
     heartEl.setAttribute("aria-label", `Salute ${health} su ${MAX_HEARTS}`);
@@ -416,6 +462,24 @@ export class App {
       this.toast("Salvataggio non riuscito. Esporta una copia dal menu Pausa.");
     }
   }
+  speakLeati(id: string, finished?: () => void) {
+    const body = document.querySelector(".panel-body");
+    const showText = () => {
+      if (!body) { this.toast("Leati · " + voiceLines[id]); return; }
+      if (!body.isConnected) return;
+      let caption = body.querySelector(".leati-caption");
+      if (!caption) {
+        caption = document.createElement("p");
+        caption.className = "leati-caption";
+        caption.setAttribute("role", "status");
+        body.append(caption);
+      }
+      caption.textContent = voiceLines[id];
+    };
+    if (this.settings.subtitles) showText();
+    void this.mixer.speak(id, this.settings.subtitles ? undefined : finished,
+      this.settings.subtitles ? undefined : showText);
+  }
   toast(text: string) {
     const el = document.querySelector("#toast")!;
     el.textContent = text;
@@ -424,7 +488,6 @@ export class App {
       if (el.textContent === text) el.classList.remove("show");
     }, 5500);
   }
-  private lastEscape = -Infinity;
   private parents: {title:string, show:()=>void, focus:string}[] = [];
   nested(show:()=>void, back:()=>void) {
     const focus = document.activeElement?.textContent ?? "";
@@ -452,6 +515,7 @@ export class App {
     else this.close();
   }
   panel(title: string, body: string, actions: Action[]) {
+    this.mixer.silenceDialogue();
     const openingChild = this.panelOpen && this.parents.at(-1)?.title === this.currentPanel;
     const trigger = title === this.currentPanel && this.opener ? this.opener : document.activeElement;
     this.restoreOpener();
@@ -499,14 +563,13 @@ export class App {
           }
         }),
     );
-    (
-      root.querySelector(
-        ".actions button, .panel-body button, input, #close-panel",
-      ) as HTMLElement
-    )?.focus();
+    const initialFocus = root.querySelector<HTMLElement>(".pause-location")
+      ? root.querySelector<HTMLButtonElement>(".actions .primary")
+      : root.querySelector<HTMLElement>(".actions button, .panel-body button, input, #close-panel");
+    initialFocus?.focus();
     if (
       this.started &&
-      this.state.hero === "mef" &&
+      this.state.hero === "mef" && title !== dialogues.leati.speaker &&
       (Object.values(dialogues).some((d) => title.startsWith(d.speaker)) ||
         title.startsWith("JB ·"))
     ) {
@@ -521,6 +584,8 @@ export class App {
     }
   }
   close() {
+    this.mixer.silenceDialogue();
+    this.mixer.leavePauseMenu(audio.music.explore);
     this.restoreOpener();
     this.parents = [];
     this.pendingCleanup();
@@ -550,7 +615,6 @@ export class App {
     }
   }
   key(e: KeyboardEvent) {
-    if (e.key === "Escape") this.lastEscape = performance.now();
     const target = e.target as HTMLElement;
     if (e.isComposing || this.inputContexts.composing) return;
     if (isTextEntry(target) && e.key !== "Tab" && e.key !== "Escape") return;
@@ -606,10 +670,12 @@ export class App {
       this.scene?.interactPartner();
     }
     if (key === "e" || key === " ") this.scene?.interact();
-    if (key === "i") this.inventory();
-    if (key === "r" || key === "j") this.journal();
-    if (key === "m") this.map();
-    if (key === "escape") this.pause();
+    const shortcuts: Record<string, string> = { i: "inventory", r: "journal", j: "journal", m: "map", escape: "pause" };
+    const screen = shortcuts[key];
+    if (screen) {
+      document.querySelector<HTMLElement>("#game")?.focus({ preventScroll: true });
+      this.nav(screen);
+    }
   }
   nav(name: string) {
     if (this.panelOpen) { this.dismiss(); return; }
@@ -627,8 +693,12 @@ export class App {
     if (error) {
       this.route = [];
       this.toast(error);
+      const line = to === "piacere" || to === "bagno4" ? this.guide.failure(to === "piacere" ? "club" : "shower") : undefined;
+      if (line && !this.mixer.speaking) this.speakLeati(line);
       return;
     }
+    this.guide.roomChanged();
+    this.mixer.silenceDialogue();
     discoverExits(this.state);
     void this.mixer.effect("door_open");
     this.scene?.loadRoom();
@@ -655,6 +725,7 @@ export class App {
   }
   map = map.bind(this);
   interact(p: Point) {
+    if (this.panelOpen) return;
     this.route = [];
     const s = this.state;
     flag(s, `seen:${s.room}:${p.id}`);
@@ -781,9 +852,11 @@ export class App {
         void this.mixer.effect("ventilation_start");
         break;
       case "call":
-        if (!has(s, "goat-open"))
+        if (!has(s, "goat-open")) {
           this.toast("Prima parla con Tommaso: Goat ti farà chiamare JB.");
-        else {
+          const line = this.guide.failure("club");
+          if (line && !this.mixer.speaking) this.speakLeati(line);
+        } else {
           if (shower(s)) {
             s.minutes += 10;
             flag(s, `called-${day(s)}`);
@@ -1253,9 +1326,10 @@ export class App {
         this.persist();
         this.panel(
           dialogues.revelation.speaker,
-          `<p>${esc(dialogues.revelation.text)}</p><p>I malus degli HorcRox si dissolvono. Spugna e Ventaglio sono già nel kit.</p>`,
+          `<p>I malus degli HorcRox si dissolvono. Spugna e Ventaglio sono già nel kit.</p>`,
           [{ label: "Comincia la gara", run: () => this.boss() }],
         );
+        this.speakLeati("revelation");
       } else {
         document.querySelector("#lock-result")!.textContent =
           s.relics.length < 3 || Object.keys(s.words).length < 3
@@ -1279,6 +1353,7 @@ export class App {
     });
   }
   boss() {
+    this.music();
     const s = this.state;
     if (s.bossRound === 1) {
       const names = [
@@ -1326,7 +1401,7 @@ export class App {
     this.music();
     this.panel(
       "Fuori. Finalmente.",
-      `<div class="ending-art"><img src="/assets/rooms/ingresso.png" alt="Il portone della Oikia"></div><p class="ending-line">«Bro, apparecchia».</p><p>${esc(dialogues.ending.text)}</p><p><strong>Grado ${grade(this.state)}</strong> · ${this.state.secrets.length} segreti · ${this.state.assisted ? "Assistenze utilizzate" : "Prove standard"} · ${clockLabel(this.state)}</p><p>Tre HorcRox, una verità e un portone aperto.</p>`,
+      `<div class="ending-art"><img src="/assets/world/studies/ingresso.webp" alt="Il portone della Oikia"></div><p class="ending-line">«Bro, apparecchia».</p><p><strong>Grado ${grade(this.state)}</strong> · ${this.state.secrets.length} segreti · ${this.state.assisted ? "Assistenze utilizzate" : "Prove standard"} · ${clockLabel(this.state)}</p><p>Tre HorcRox, una verità e un portone aperto.</p>`,
       [
         {
           label: "Rientra per la cena",
@@ -1348,14 +1423,17 @@ export class App {
         { label: "Resta fuori · Crediti", run: () => this.credits() },
       ],
     );
+    this.speakLeati("ending");
   }
   pause() {
+    this.mixer.enterPauseMenu(audio.music.pause);
     this.panel(
       "Un momento di pausa",
-      `<p>L’orologio, gli spostamenti e i malus sono fermi. Gli indizi ti aspettano.</p><details><summary>Comandi</summary><p>WASD o frecce per camminare, E o Spazio per interagire. Clic per raggiungere un punto. I apre lo zaino, M la mappa, R o J il diario. Maiusc attiva lo scatto di Orfy. In cooperativa P2 usa frecce e Invio. Tab cambia controllo, Invio conferma, Esc chiude.</p></details><details><summary>Cuori e checkpoint · [PROPOSTA]</summary><p>${MAX_HEARTS} cuori di salute, separati dall’Aura e dai tentativi delle sfide. A esposizione 100 perdi un cuore e torni alla soglia. A zero Leati ti riporta all’Ingresso e recuperi tutta la salute, senza perdere oggetti. Riposare all’Ingresso cura gratis.</p></details>`,
+      `<div class="pause-location"><img src="/assets/world/studies/${this.state.room}.webp" alt=""><div><strong>${esc(rooms[this.state.room].name)}</strong><span>${esc(clockLabel(this.state))}</span></div></div><p>L’orologio, gli spostamenti e i malus sono fermi. Gli indizi ti aspettano.</p><details><summary>Comandi</summary><p>WASD o frecce per camminare, E o Spazio per interagire. Clic per raggiungere un punto. I apre lo zaino, M la mappa, R o J il diario. Maiusc attiva lo scatto di Orfy. In cooperativa P2 usa frecce e Invio. Tab cambia controllo, Invio conferma, Esc chiude.</p></details><details><summary>Cuori e checkpoint · [PROPOSTA]</summary><p>${MAX_HEARTS} cuori di salute, separati dall’Aura e dai tentativi delle sfide. A esposizione 100 perdi un cuore e torni alla soglia. A zero Leati ti riporta all’Ingresso e recuperi tutta la salute, senza perdere oggetti. Riposare all’Ingresso cura gratis.</p></details>`,
       [
         { label: "Riprendi", run: () => this.close() },
         ...(this.state.room === "ingresso" ? [{ label: "Riposa da Leati · recupera salute", run: () => { recoverHealth(this.state); this.persist(); this.hud(); this.close(); this.toast("Salute recuperata."); } }] : []),
+        { label: "Come si gioca", run: () => this.nested(() => this.instructions(), () => this.pause()) },
         { label: "Salva o carica", run: () => this.nested(() => this.saves(true), () => this.pause()) },
         { label: "Impostazioni", run: () => this.nested(() => this.options(), () => this.pause()) },
         {

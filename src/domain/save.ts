@@ -1,4 +1,4 @@
-import { migrateWorld } from "./worldVersion";
+import { migrateWorld, currentWorld } from "./worldVersion";
 import { validateState, type State } from "./engine";
 export const PREFIX = "kjb-oikia-v1-";
 export type Slot = "auto" | "1" | "2" | "3";
@@ -35,7 +35,7 @@ export function save(storage: Storage, slot: Slot, s: State, replace = false) {
   if (previous.error && !replace) return false;
   const raw = JSON.stringify(s);
   if (previous.raw === raw) return true;
-  if (previous.raw && (replace || previous.state?.run !== s.run || !JSON.parse(previous.raw).flags?.includes("world-v2")))
+  if (previous.raw && (replace || previous.state?.run !== s.run || !JSON.parse(previous.raw).flags?.includes(currentWorld)))
     storage.setItem(
       PREFIX +
         "recovery-" +

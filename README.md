@@ -43,7 +43,7 @@ La build statica è in `build/web/`. Commit e sorgenti sono sul repository GitHu
 | Esc | Chiudi il pannello / pausa |
 | Tab / Invio; 1–4 | Naviga e conferma le scelte visibili |
 
-Il mondo mantiene il rapporto **16:9**, viewport logica **640 × 360**. Tutti gli ambienti scorrono mantenendo la scala del protagonista: aree maggiori 1920×720, stanze minori 960×540. Sotto 800 px compaiono comandi touch; su telefono è più comodo l’orientamento orizzontale.
+Il mondo mantiene il rapporto **16:9**, viewport logica **640 × 360**. Tutti gli ambienti scorrono mantenendo la scala del protagonista: aree maggiori 1632×612, stanze minori 816×459. Sotto 800 px compaiono comandi touch; su telefono è più comodo l’orientamento orizzontale.
 
 Le schermate fermano l’orologio della storia. Le prove hanno pausa e varianti assistite senza rapidità obbligatoria. Testo grande, contrasto, movimento ridotto, mute, volumi separati e calibrazione ritmica sono nelle Impostazioni. Gli effetti visivi dei malus sono attivabili separatamente e disattivati inizialmente.
 
@@ -57,7 +57,7 @@ Le schermate fermano l’orologio della storia. Le prove hanno pausa e varianti 
 - Quiz di Baldi, favori di Creams, incoraggiamenti di Pera, Rebecca, scatole, piatti facoltativi, aiuti di Leati e 12 segreti.
 - Orologio da lunedì 16:00, attesa esplicita, doccia di JB, visite serali e cena; oltre domenica la partita continua.
 - Finale: tributi, schivate, memoria/slalom/battute, pulizie con i tre poteri degli HorcRox; retry dal round e riepilogo finale.
-- Atlanti e durate JSON del pacchetto; 14 illustrazioni del DOCX conservate come fonti; 8 brani e 18 effetti, OGG con fallback WAV.
+- Atlanti e durate JSON del pacchetto; 14 illustrazioni del DOCX conservate come fonti; 10 brani, 18 effetti, 10 stacchi NPC e 24 clip di Leati, in OGG con alternativa WAV.
 - Un autosave e tre slot manuali, import/export JSON e copie di recupero.
 
 ## Salvataggi
@@ -129,7 +129,7 @@ public/assets/
   characters/               Atlanti e JSON originali dei personaggi
   rooms/                    Fondali estratti dal DOCX e piantina
   horcrox/                  Icone delle tre reliquie
-  audio/                    music/, sfx/, manifest e cue ritmici
+  audio/                    music/, sfx/, npc/, voice/leati/, manifest e cue ritmici
   easter-eggs/               Illustrazioni nuove, separate dagli originali
 scripts/
   content/                  Validazione ed esportazione copioni/matrice
@@ -198,14 +198,14 @@ Una seconda copia prima della revisione è in `../KJB_review_backup_20261119_064
 
 ## Elementi ancora da rifinire
 
-La progressione principale e il finale sono implementati. Mancano gli sprite definitivi di **Baldi e Rebecca**: hanno sagome provvisorie distinte. Goat usa l’atlante di Samuele Gobbi, anche quando è presente come P2. Leati usa il ficus dell’illustrazione e pronuncia la battuta iniziale con una voce italiana provvisoria. Tutti i 14 ambienti usano ora terreno raster modulare, pareti e atlante di arredi separati. Il risultato mantiene moduli ripetuti e non riproduce ogni dettaglio pittorico del concept; alcune animazioni ambientali restano da rifinire. Il doppiaggio completo, le ambienze lunghe, costumi sbloccabili e controller non sono inclusi. Il bilanciamento lungo e la durata proposta di 90–150 minuti richiedono playtest con persone; non sono certificati dai test automatici. Dettagli e adattamenti sono nelle [decisioni](docs/planning/DECISIONS.md).
+La progressione principale e il finale sono implementati. Mancano gli sprite definitivi di **Baldi e Rebecca**: hanno sagome provvisorie distinte. Goat usa l’atlante di Samuele Gobbi, anche quando è presente come P2. Leati usa il ficus dell’illustrazione e parla in italiano negli interventi di scena e negli aiuti. I copioni, gli abbinamenti NPC e le licenze musicali sono nella [scheda audio](docs/assets/AUDIO.md). I 14 ambienti hanno fondali originali ispirati ai panorami della Oikia, con arredi interattivi e personaggi su livelli separati. Le ante frontali e laterali condividono la destinazione con il menu Esplora e il comando da tastiera. Il doppiaggio completo, le ambienze lunghe, costumi sbloccabili e controller non sono inclusi. Il bilanciamento lungo e la durata proposta di 90–150 minuti richiedono playtest con persone; non sono certificati dai test automatici. Dettagli e adattamenti sono nelle [decisioni](docs/planning/DECISIONS.md).
 
 
 ## Evoluzione del 22 novembre 2026 · [PROPOSTA]
 
 Le parti nuove sono integrate nel gioco, non mockup. La storia e i tre HorcRox rimangono invariati.
 
-- **Esplorazione:** nuova composizione modulare in tutti i 14 ambienti, atlante trasparente di 16 arredi, otto materiali di pavimento, nicchie, collisioni separate, camera parziale e quota esplicita del pianerottolo. Gli originali del DOCX restano conservati.
+- **Esplorazione:** 14 ambienti illustrati, arredi con collisioni, soglie integrate nelle pareti, zoom 1,075 e pianerottolo con dislivello calpestabile. Gli originali del DOCX restano conservati.
 - **Interfacce:** cuori in alto a sinistra, icone con comandi a destra, cornici coerenti, nuova scena animata del menu. Il fullscreen viene richiesto dal gesto di avvio; rifiuto o API assente lasciano giocare in finestra. Input, textarea, contenteditable e composizione sospendono le scorciatoie Phaser.
 - **Mappa:** miniature originali soltanto dei luoghi scoperti; stati sbloccato, visitato, esplorato. Nessun nome, miniatura o collegamento della zona bloccata compare nella mappa. Le selezioni percorrono realmente le porte; resta soltanto la scorciatoia di Orfy prevista dalle regole precedenti.
 - **Fuori programma:** sei enigmi con risposte equivalenti e tre livelli di aiuto, quattro favori a più tappe e due meccanismi cooperativi. Apri il comando sotto la scena, il Diario oppure lo scaffale della stanza. Testi e soluzioni in `content/expansion.json`, copione esportato in `narrative/scripts/it/expansion.txt`.

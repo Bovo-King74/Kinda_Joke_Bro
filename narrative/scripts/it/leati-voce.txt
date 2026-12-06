@@ -1,0 +1,73 @@
+[PROPOSTA] Regia e guida vocale
+
+intro.ogg
+Due minuti e poi esci. O almeno così ti hanno detto. Il portone si chiude. Leati lascia cadere tre foglie: un quadro, un libro, una pentola. Recupera i tre HorcRox e scopri chi comanda davvero il KJB.
+
+leati.ogg
+Un quadro. Un libro. Una pentola. Puoi cominciare da dove vuoi. Se ti fermi, una foglia può indicarti la strada.
+
+revelation.ogg
+Il verbale racconta una società potentissima, finita fra snack, rotonde di cartone e pulizie evitate. JB è il portavoce. Fosca controlla il registro dei debiti e l’unica chiave. Il ritratto porta la firma, il libro il verbale e la pentola l’ultima parola. Fosca accetta la Gara di Pulizie della Domenica. Anche se oggi non è domenica.
+
+ending.ogg
+Il portone si apre. Sei fuori, finalmente. Dal salotto arriva una voce: «Bro, apparecchia». Stavolta puoi scegliere se rientrare.
+
+portrait-1.ogg
+Una cornice ha lasciato un vuoto sulle Scale.
+
+portrait-2.ogg
+Esamina il chiodo; segui il filo dorato nei bagni.
+
+portrait-3.ogg
+Trova il bordo dorato. Sul retro: «Tu ___ qui», tessere S T A I.
+
+book-1.ogg
+Le porte si aprono con le persone giuste.
+
+book-2.ogg
+Leggi la lavagnetta Minecraft accanto a Tommaso. Lui può convincere Goat.
+
+book-3.ogg
+JB premia Ascolta, Ribalta, Ricorda, due volte. Le iniziali del libro formano CHILL.
+
+pot-1.ogg
+Ori vuole un panino senza verdure.
+
+pot-2.ogg
+Prepara prima Base, poi Cima al banco. Pane e mortadella in Cucina, Nutella in Camera 2, formaggio in Camera 1, pesce nel Magazzino.
+
+pot-3.ogg
+Unisci Base e Cima. Consegna il panino a Ori, balla e leggi 2–1–12–4–9 con A=1: BALDI.
+
+club.ogg
+La porta ha un portiere. Il portiere ha un parente. Tommaso è in salotto.
+
+shower.ogg
+Il bagno è occupato. Prova il campanello, oppure la panca.
+
+opened.ogg
+Goat ha ricevuto la raccomandazione. Dal corridoio puoi entrare nella stanza del piacere.
+
+frame.ogg
+Sulle scale c’è qualcosa che brilla per la sua assenza.
+
+nail.ogg
+Esamina il chiodo vuoto sulle scale. Una cornice non si allontana senza lasciare polvere.
+
+chalk.ogg
+In salotto, qualcuno ha lasciato un messaggio scritto col gesso.
+
+board.ogg
+Leggi la lavagnetta di Minecraft, accanto a Tommaso. Poi chiedigli del club.
+
+kitchen.ogg
+In cucina si prende molto sul serio anche un panino.
+
+recipe.ogg
+Chiedi la ricetta a Ori. Il banco ti servirà per preparare le due metà.
+
+recovery.ogg
+Di nuovo all’ingresso. La salute è tornata. Anche lo zaino, con tutto il suo contenuto.
+
+sandwich.ogg
+Al banco unisci la base e la cima. Ori accetta il panino intero, non il progetto.

@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 root = Path(__file__).resolve().parents[2]
-sources = root / "public/assets/rooms"
+from oikia_sources import illustration
 output = root / "public/assets/world"
 frames = {}
 pictures = []
@@ -16,7 +16,7 @@ pictures = []
 
 def cut(name, room, contour, *, quad=False):
     points = [tuple(map(int, pair.split(","))) for pair in contour.split()]
-    with Image.open(sources / (room + ".png")) as master:
+    with Image.open(illustration(room)) as master:
         # Sample at double the working resolution before the final reduction.
         sample = master.convert("RGB").resize((1280, 720), Image.Resampling.LANCZOS)
     coords = [(2 * x, 2 * y) for x, y in points]
@@ -371,6 +371,18 @@ cut(
     "31,89 40,81 44,83 44,74 52,70 61,79 69,72 75,74 73,87 82,86 87,92 80,104 87,109 84,114 76,114 73,121 66,122 73,132 68,153 63,158 49,158 45,153 40,135 45,128 39,126 33,129 29,121 36,112 28,114 30,105 37,99",
 )
 
+# Furnishings and textiles unique to the northern elevation and floor of each model.
+cut("range-hood", "cucina", "194,54 193,34 212,14 240,14 240,0 299,0 299,14 326,14 343,33 343,53 338,62 198,62")
+cut("glazed-mugs", "cucina", "355,42 360,42 360,31 364,29 375,29 376,34 379,32 388,32 389,25 393,22 404,22 405,28 409,27 417,27 420,31 420,47 355,47")
+cut("club-crest", "piacere", "277,0 354,0 353,96 318,116 278,99")
+cut("salon-sideboard", "salotto", "41,87 54,85 48,76 44,68 49,63 61,60 77,59 91,63 103,53 105,54 97,67 98,72 92,82 85,86 105,85 105,78 110,75 122,75 129,78 129,86 138,87 137,142 41,142")
+cut("workshop-fan", "magazzino", "97,13 104,7 116,5 126,9 134,20 134,30 126,41 122,43 122,58 116,58 115,43 109,42 98,35 94,24")
+cut("bedroom-moon", "camera1", "54,18 49,20 46,26 46,30 48,34 53,37 58,37 54,40 47,40 42,37 39,32 39,26 42,21 47,18")
+cut("rug-ivory", "camera2", "279,212 276,261 483,261 479,212", quad=True)
+cut("rug-blue-bath", "bagno2", "201,210 198,276 352,276 350,210", quad=True)
+cut("rug-store", "magazzino", "528,284 540,342 602,342 589,284", quad=True)
+cut("rug-steam", "bagno4", "401,239 403,271 506,271 500,239", quad=True)
+
 # A compact variable-size atlas keeps all interiors in one texture.
 width = 1024
 x = y = row = 1
@@ -546,7 +558,7 @@ def wall_for(name):
 
 
 wall_sheet = Image.new(
-    "RGB", (1920, sum(round(r["height"] * 75 / 360) + 2 for r in rooms.values()))
+    "RGB", (max(r["width"] for r in rooms.values()), sum(round(r["height"] * 75 / 360) + 2 for r in rooms.values()))
 )
 wall_frames = {}
 y = 0
@@ -591,7 +603,7 @@ light.save(output / "window-light.png")
 shade_atlas = Image.new(
     "RGBA",
     (
-        480,
+        max(r["width"] for r in rooms.values()) // 4,
         sum(
             (r["height"] - round(r["height"] * 75 / 360)) // 4 + 2
             for r in rooms.values()
@@ -659,7 +671,7 @@ studies = {
 }
 (out_studies := output / "studies").mkdir(exist_ok=True)
 for room, (left, top, right, bottom) in studies.items():
-    with Image.open(sources / (room + ".png")) as master:
+    with Image.open(illustration(room)) as master:
         sw, sh = master.size
         bounds = (
             round(left * sw / 640),

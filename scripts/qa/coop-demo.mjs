@@ -8,7 +8,7 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const state=JSON.parse(fs.readFileSync('tests/fixtures/fresh.json'));
 const room=JSON.parse(fs.readFileSync('content/rooms.json')).salotto;
 Object.assign(state,{room:'salotto',x:room.width/2,y:room.height*.85,visited:['ingresso','salotto']});
-state.flags.push('world-v2');
+state.flags.push('world-v4');
 await page.goto('http://127.0.0.1:5173');
 await page.evaluate(s=>localStorage.setItem('kjb-oikia-v1-auto',JSON.stringify(s)),state);
 await page.locator('#resume').click();await page.locator('[data-load="auto"]').click();await page.locator('#loading').waitFor({state:'hidden'});

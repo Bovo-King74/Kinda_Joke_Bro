@@ -1,0 +1,550 @@
+percorso	impiego
+.github/workflows/ci.yml	verifiche automatiche del repository
+.gitignore	configurazione di progetto
+.taste-skill/direction.json	materiale di progettazione
+.taste-skill/inspect/desktop-fold.jpg	materiale di progettazione
+.taste-skill/inspect/desktop-page-01.jpg	materiale di progettazione
+.taste-skill/inspect/mobile-fold.jpg	materiale di progettazione
+.taste-skill/inspect/mobile-page-01.jpg	materiale di progettazione
+.taste-skill/inspect/report.json	materiale di progettazione
+.taste-skill/inspect/tablet-fold.jpg	materiale di progettazione
+.taste-skill/inspect/tablet-page-01.jpg	materiale di progettazione
+AGENTS.md	documentazione o licenza
+LICENSE	documentazione o licenza
+Modifiche_videogioco.md	documentazione o licenza
+README.md	documentazione o licenza
+content/audio.json	contenuti italiani e regole letti dal gioco o dall’export
+content/challenges.json	contenuti italiani e regole letti dal gioco o dall’export
+content/characters.json	contenuti italiani e regole letti dal gioco o dall’export
+content/clues.json	contenuti italiani e regole letti dal gioco o dall’export
+content/dialogues/it/story.json	contenuti italiani e regole letti dal gioco o dall’export
+content/easter-eggs.json	contenuti italiani e regole letti dal gioco o dall’export
+content/elevation.json	contenuti italiani e regole letti dal gioco o dall’export
+content/expansion.json	contenuti italiani e regole letti dal gioco o dall’export
+content/interiors.json	contenuti italiani e regole letti dal gioco o dall’export
+content/items.json	contenuti italiani e regole letti dal gioco o dall’export
+content/objectives.json	contenuti italiani e regole letti dal gioco o dall’export
+content/quests.json	contenuti italiani e regole letti dal gioco o dall’export
+content/rooms.json	contenuti italiani e regole letti dal gioco o dall’export
+content/secrets.json	contenuti italiani e regole letti dal gioco o dall’export
+content/vitality.json	contenuti italiani e regole letti dal gioco o dall’export
+desktop/Oikia.icns	avvio e confezionamento Electron
+desktop/main.cjs	avvio e confezionamento Electron
+desktop/package.mjs	avvio e confezionamento Electron
+docs/COVERAGE.md	documentazione di progetto
+docs/QA.md	documentazione di progetto
+docs/archive/README-v0.1.md	cronologia
+docs/assets/AUDIO.md	fonti e attribuzioni grafiche o audio
+docs/assets/EVOLUTION.md	fonti e attribuzioni grafiche o audio
+docs/assets/GENERATED.md	fonti e attribuzioni grafiche o audio
+docs/assets/sources/icons8/audio.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/icons8/controller.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/icons8/dialog.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/icons8/keyboard.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/icons8/lock.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/icons8/manifest-completo.json	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/icons8/settings.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/icons8/token.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/jb_lettura/icon_128.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/jb_lettura/icon_256.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/jb_lettura/icon_32.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/map-miniatures.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/atlas.json	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/bagno1.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/bagno2.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/bagno3.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/bagno4.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/camera1.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/camera2.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/corridoio.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/cucina.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/ingresso.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/magazzino.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/notte.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/piacere.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/salotto.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/miniature/scale.png	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/world/drawers.svg	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/world/fixtures.svg	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/sources/world/objects.svg	master o risorsa archiviata, esclusa dalla distribuzione
+docs/assets/world/source-atlas.png	fonti e attribuzioni grafiche o audio
+docs/design/AMBIENTI.md	documentazione di progetto
+docs/design/PLAYABILITY.md	documentazione di progetto
+docs/design/REHEARSAL.md	documentazione di progetto
+docs/design/SOLUZIONE.md	documentazione di progetto
+docs/planning/DECISIONS.md	documentazione di progetto
+docs/planning/PLAN.md	documentazione di progetto
+docs/qa/EVOLUTION.md	prove e rapporti di verifica
+docs/qa/expansion/asset-check.json	prove e rapporti di verifica
+docs/qa/expansion/checks.txt	prove e rapporti di verifica
+docs/qa/expansion/coop-completed.png	prove e rapporti di verifica
+docs/qa/expansion/coop-demo.mp4	prove e rapporti di verifica
+docs/qa/expansion/coop-walking.png	prove e rapporti di verifica
+docs/qa/expansion/demo.mp4	prove e rapporti di verifica
+docs/qa/expansion/expansion.png	prove e rapporti di verifica
+docs/qa/expansion/game-1024.png	prove e rapporti di verifica
+docs/qa/expansion/game-390.png	prove e rapporti di verifica
+docs/qa/expansion/game-768.png	prove e rapporti di verifica
+docs/qa/expansion/ingresso.png	prove e rapporti di verifica
+docs/qa/expansion/inventory.png	prove e rapporti di verifica
+docs/qa/expansion/journal.png	prove e rapporti di verifica
+docs/qa/expansion/map.png	prove e rapporti di verifica
+docs/qa/expansion/menu.png	prove e rapporti di verifica
+docs/qa/expansion/pause.png	prove e rapporti di verifica
+docs/qa/expansion/performance.json	prove e rapporti di verifica
+docs/qa/expansion/room-bagno1.png	prove e rapporti di verifica
+docs/qa/expansion/room-bagno2.png	prove e rapporti di verifica
+docs/qa/expansion/room-bagno3.png	prove e rapporti di verifica
+docs/qa/expansion/room-bagno4.png	prove e rapporti di verifica
+docs/qa/expansion/room-camera1.png	prove e rapporti di verifica
+docs/qa/expansion/room-camera2.png	prove e rapporti di verifica
+docs/qa/expansion/room-corridoio.png	prove e rapporti di verifica
+docs/qa/expansion/room-cucina.png	prove e rapporti di verifica
+docs/qa/expansion/room-ingresso.png	prove e rapporti di verifica
+docs/qa/expansion/room-magazzino.png	prove e rapporti di verifica
+docs/qa/expansion/room-notte.png	prove e rapporti di verifica
+docs/qa/expansion/room-piacere.png	prove e rapporti di verifica
+docs/qa/expansion/room-salotto.png	prove e rapporti di verifica
+docs/qa/expansion/room-scale.png	prove e rapporti di verifica
+docs/qa/interfaccia/dialogo.jpg	prove e rapporti di verifica
+docs/qa/interfaccia/diario.jpg	prove e rapporti di verifica
+docs/qa/interfaccia/guida-1440.jpg	prove e rapporti di verifica
+docs/qa/interfaccia/guida-390.jpg	prove e rapporti di verifica
+docs/qa/interfaccia/guida-768.jpg	prove e rapporti di verifica
+docs/qa/interfaccia/menu-1280.jpg	prove e rapporti di verifica
+docs/qa/interfaccia/menu-390.jpg	prove e rapporti di verifica
+docs/qa/interfaccia/pausa.jpg	prove e rapporti di verifica
+docs/qa/interfaccia/richiamo.jpg	prove e rapporti di verifica
+docs/qa/interfaccia/zaino-con-pane.jpg	prove e rapporti di verifica
+docs/qa/interni/cassetti.jpg	prove e rapporti di verifica
+docs/qa/interni/cucina.jpg	prove e rapporti di verifica
+docs/qa/interni/esplora-mobile.jpg	prove e rapporti di verifica
+docs/qa/interni/goat.jpg	prove e rapporti di verifica
+docs/qa/interni/ingresso.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/bagno1.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/bagno2.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/bagno3.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/bagno4.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/camera1.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/camera2.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/corridoio.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/cucina.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/ingresso.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/magazzino.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/notte.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/piacere.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/salotto.jpg	prove e rapporti di verifica
+docs/qa/interni/stanze/scale.jpg	prove e rapporti di verifica
+docs/qa/interni/zaino-mobile.jpg	prove e rapporti di verifica
+docs/qa/interni/zaino.jpg	prove e rapporti di verifica
+docs/qa/inventario.tsv	prove e rapporti di verifica
+docs/qa/reports/asset-integrity.json	prove e rapporti di verifica
+docs/qa/reports/audio-browser.json	prove e rapporti di verifica
+docs/qa/reports/dependency-audit.json	prove e rapporti di verifica
+docs/qa/reports/playwright-before-audio-sink-fix.json	prove e rapporti di verifica
+docs/qa/reports/playwright.json	prove e rapporti di verifica
+docs/qa/reports/production-smoke.json	prove e rapporti di verifica
+docs/qa/revisione/RIPRESA.md	prove e rapporti di verifica
+docs/qa/revisione/ambienti.jpg	prove e rapporti di verifica
+docs/qa/revisione/confronto.jpg	prove e rapporti di verifica
+docs/qa/revisione/desktop.jpg	prove e rapporti di verifica
+docs/qa/revisione/dopo-cassetti.jpg	prove e rapporti di verifica
+docs/qa/revisione/dopo-cucina.jpg	prove e rapporti di verifica
+docs/qa/revisione/dopo-ingresso.jpg	prove e rapporti di verifica
+docs/qa/revisione/dopo-mappa.jpg	prove e rapporti di verifica
+docs/qa/revisione/dopo-menu-mobile.jpg	prove e rapporti di verifica
+docs/qa/revisione/dopo-menu.jpg	prove e rapporti di verifica
+docs/qa/revisione/dopo-ridotta.jpg	prove e rapporti di verifica
+docs/qa/revisione/prima-cassetti.jpg	prove e rapporti di verifica
+docs/qa/revisione/prima-cucina.jpg	prove e rapporti di verifica
+docs/qa/revisione/prima-ingresso.jpg	prove e rapporti di verifica
+docs/qa/revisione/prima-mappa.jpg	prove e rapporti di verifica
+docs/qa/revisione/prima-menu-mobile.jpg	prove e rapporti di verifica
+docs/qa/revisione/prima-menu.jpg	prove e rapporti di verifica
+docs/qa/revisione/prima-ridotta.jpg	prove e rapporti di verifica
+docs/qa/revisione/zaino-oggetti.jpg	prove e rapporti di verifica
+docs/qa/screenshots/diario-large-ultrawide.png	prove e rapporti di verifica
+docs/qa/screenshots/e2e-start.png	prove e rapporti di verifica
+docs/qa/screenshots/easter-egg-390.png	prove e rapporti di verifica
+docs/qa/screenshots/easter-egg.png	prove e rapporti di verifica
+docs/qa/screenshots/finale-1440.png	prove e rapporti di verifica
+docs/qa/screenshots/game-1440.png	prove e rapporti di verifica
+docs/qa/screenshots/game-1920.png	prove e rapporti di verifica
+docs/qa/screenshots/game-2560.png	prove e rapporti di verifica
+docs/qa/screenshots/game-390.png	prove e rapporti di verifica
+docs/qa/screenshots/game-768.png	prove e rapporti di verifica
+docs/qa/screenshots/ingresso-1440.png	prove e rapporti di verifica
+docs/qa/screenshots/inventory-1440.png	prove e rapporti di verifica
+docs/qa/screenshots/inventory-390.png	prove e rapporti di verifica
+docs/qa/screenshots/inventory-768.png	prove e rapporti di verifica
+docs/qa/screenshots/leati-1440.png	prove e rapporti di verifica
+docs/qa/screenshots/menu-1440.png	prove e rapporti di verifica
+docs/qa/screenshots/menu-390.png	prove e rapporti di verifica
+docs/qa/screenshots/menu-768.png	prove e rapporti di verifica
+docs/qa/screenshots/production-smoke.png	prove e rapporti di verifica
+docs/reviews/2026-11-19.md	documentazione di progetto
+docs/source/KJB_Murder_Mistery (1).docx	fonte primaria Oikia
+docs/source/KJB_Oikia_Documento_Illustrato.docx	fonte primaria Oikia
+docs/source/contact-0.jpg	fonte primaria Oikia
+docs/source/contact-1.jpg	fonte primaria Oikia
+docs/source/contact-2.jpg	fonte primaria Oikia
+docs/source/contact-3.jpg	fonte primaria Oikia
+docs/source/estrazione.md	fonte primaria Oikia
+docs/source/immagini.md	fonte primaria Oikia
+docs/source/media/image1.png	fonte primaria Oikia
+docs/source/media/image2.jpg	fonte primaria Oikia
+docs/source/media/image3.jpg	fonte primaria Oikia
+docs/source/media/image4.png	fonte primaria Oikia
+docs/source/oikia-integrale.txt	fonte primaria Oikia
+docs/source/oikia-intestazioni.txt	fonte primaria Oikia
+docs/source/oikia-media/image1.jpeg	fonte primaria Oikia
+docs/source/oikia-media/image10.png	fonte primaria Oikia
+docs/source/oikia-media/image11.png	fonte primaria Oikia
+docs/source/oikia-media/image12.png	fonte primaria Oikia
+docs/source/oikia-media/image13.png	fonte primaria Oikia
+docs/source/oikia-media/image14.png	fonte primaria Oikia
+docs/source/oikia-media/image15.png	fonte primaria Oikia
+docs/source/oikia-media/image16.png	fonte primaria Oikia
+docs/source/oikia-media/image17.png	fonte primaria Oikia
+docs/source/oikia-media/image18.png	fonte primaria Oikia
+docs/source/oikia-media/image19.png	fonte primaria Oikia
+docs/source/oikia-media/image2.png	fonte primaria Oikia
+docs/source/oikia-media/image20.png	fonte primaria Oikia
+docs/source/oikia-media/image3.png	fonte primaria Oikia
+docs/source/oikia-media/image4.png	fonte primaria Oikia
+docs/source/oikia-media/image5.png	fonte primaria Oikia
+docs/source/oikia-media/image6.png	fonte primaria Oikia
+docs/source/oikia-media/image7.png	fonte primaria Oikia
+docs/source/oikia-media/image8.png	fonte primaria Oikia
+docs/source/oikia-media/image9.png	fonte primaria Oikia
+docs/source/oikia-relazioni.xml	fonte primaria Oikia
+docs/source/trascrizione.md	fonte primaria Oikia
+docs/technical/ARCHITECTURE.md	documentazione di progetto
+docs/technical/CONTENT_GUIDE.md	documentazione di progetto
+docs/technical/SKILLS.md	documentazione di progetto
+docs/technical/TOOLS.md	documentazione di progetto
+index.html	ingresso web
+narrative/scripts/it/baldi.txt	copione generato dai contenuti
+narrative/scripts/it/creams.txt	copione generato dai contenuti
+narrative/scripts/it/easter-eggs.txt	copione generato dai contenuti
+narrative/scripts/it/ending.txt	copione generato dai contenuti
+narrative/scripts/it/expansion.txt	copione generato dai contenuti
+narrative/scripts/it/fosca.txt	copione generato dai contenuti
+narrative/scripts/it/goat.txt	copione generato dai contenuti
+narrative/scripts/it/intro.txt	copione generato dai contenuti
+narrative/scripts/it/jb.txt	copione generato dai contenuti
+narrative/scripts/it/leati-voce.txt	copione generato dai contenuti
+narrative/scripts/it/leati.txt	copione generato dai contenuti
+narrative/scripts/it/ori.txt	copione generato dai contenuti
+narrative/scripts/it/pera.txt	copione generato dai contenuti
+narrative/scripts/it/rebecca.txt	copione generato dai contenuti
+narrative/scripts/it/revelation.txt	copione generato dai contenuti
+narrative/scripts/it/spirito.txt	copione generato dai contenuti
+narrative/scripts/it/tommaso.txt	copione generato dai contenuti
+package-lock.json	configurazione di progetto
+package.json	configurazione di progetto
+playwright.config.ts	configurazione di progetto
+public/assets/audio/music/01_due_minuti.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/01_due_minuti.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/02_oikia_in_giro.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/02_oikia_in_giro.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/03_cornice_in_fuga.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/03_cornice_in_fuga.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/04_aura_di_jb.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/04_aura_di_jb.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/05_borlotti_a_tempo.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/05_borlotti_a_tempo.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/06_ancora_un_pushup.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/06_ancora_un_pushup.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/07_pulizie_finali.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/07_pulizie_finali.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/08_bro_apparecchia.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/08_bro_apparecchia.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/fermata-a-soffietto.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/fermata-a-soffietto.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/passo-del-ficus.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/music/passo-del-ficus.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-baldi.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-baldi.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-creams.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-creams.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-fosca.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-fosca.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-goat.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-goat.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-jb.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-jb.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-ori.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-ori.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-pera.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-pera.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-rebecca.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-rebecca.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-spirito.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-spirito.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-tommaso.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/npc/saluto-tommaso.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/aura_hit.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/aura_hit.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/brush_sweep.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/brush_sweep.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/camera_shutter.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/camera_shutter.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/clock_tick.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/clock_tick.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/clue_found.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/clue_found.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/door_open.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/door_open.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/footstep_cotto.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/footstep_cotto.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/footstep_legno.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/footstep_legno.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/horcrox_found.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/horcrox_found.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/item_pickup.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/item_pickup.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/page_turn.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/page_turn.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/quest_complete.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/quest_complete.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/retry.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/retry.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/rhythm_cue.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/rhythm_cue.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/ui_back.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/ui_back.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/ui_confirm.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/ui_confirm.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/ui_move.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/ui_move.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/ventilation_start.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/sfx/ventilation_start.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/board.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/board.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/book-1.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/book-1.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/book-2.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/book-2.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/book-3.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/book-3.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/chalk.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/chalk.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/club.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/club.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/ending.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/ending.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/frame.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/frame.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/intro.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/intro.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/kitchen.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/kitchen.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/leati.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/leati.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/nail.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/nail.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/opened.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/opened.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/portrait-1.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/portrait-1.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/portrait-2.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/portrait-2.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/portrait-3.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/portrait-3.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/pot-1.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/pot-1.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/pot-2.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/pot-2.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/pot-3.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/pot-3.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/recipe.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/recipe.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/recovery.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/recovery.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/revelation.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/revelation.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/sandwich.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/sandwich.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/shower.ogg	catalogo audio verificato da scripts/content/export.ts
+public/assets/audio/voice/leati/shower.wav	catalogo audio verificato da scripts/content/export.ts
+public/assets/characters/andrea_vignato/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/andrea_vignato/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/andrea_vignato/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/baldi/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/baldi/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/baldi/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/berlusconi/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/berlusconi/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/berlusconi/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/davide_crema/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/davide_crema/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/davide_crema/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/federico_perazzani/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/federico_perazzani/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/federico_perazzani/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/giovanni_elia_boniotto/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/giovanni_elia_boniotto/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/giovanni_elia_boniotto/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/giulio_foscarin/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/giulio_foscarin/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/giulio_foscarin/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/jb/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/jb/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/jb/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/matteo_massagrandi/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/matteo_massagrandi/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/matteo_massagrandi/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/orfeo_pozzani/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/orfeo_pozzani/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/orfeo_pozzani/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/ori_leonardo_andres/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/ori_leonardo_andres/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/ori_leonardo_andres/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/rebecca/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/rebecca/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/rebecca/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/samuele_gobbi/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/samuele_gobbi/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/samuele_gobbi/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/tommaso_bianchini/animations.json	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/tommaso_bianchini/atlas.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/characters/tommaso_bianchini/idle_preview.png	atlanti e ritratti caricati da HouseScene e dialoghi
+public/assets/easter-eggs/vaso-in-ferie.png	illustrazione richiamata dal contenuto degli easter egg
+public/assets/horcrox/borlotti/icon_128.png	icone delle tre quest, cintura, diario e favicon
+public/assets/horcrox/borlotti/icon_256.png	icone delle tre quest, cintura, diario e favicon
+public/assets/horcrox/borlotti/icon_32.png	icone delle tre quest, cintura, diario e favicon
+public/assets/horcrox/foscarinda/icon_128.png	icone delle tre quest, cintura, diario e favicon
+public/assets/horcrox/foscarinda/icon_256.png	icone delle tre quest, cintura, diario e favicon
+public/assets/horcrox/foscarinda/icon_32.png	icone delle tre quest, cintura, diario e favicon
+public/assets/horcrox/libro_del_piacere/icon_128.png	icone delle tre quest, cintura, diario e favicon
+public/assets/horcrox/libro_del_piacere/icon_256.png	icone delle tre quest, cintura, diario e favicon
+public/assets/horcrox/libro_del_piacere/icon_32.png	icone delle tre quest, cintura, diario e favicon
+public/assets/icons/icons8/backpack.png	comandi, salute e attribuzioni Icons8
+public/assets/icons/icons8/diary.png	comandi, salute e attribuzioni Icons8
+public/assets/icons/icons8/heart.png	comandi, salute e attribuzioni Icons8
+public/assets/icons/icons8/manifest.json	comandi, salute e attribuzioni Icons8
+public/assets/icons/icons8/map.png	comandi, salute e attribuzioni Icons8
+public/assets/world/ambient.json	texture di scena, ritratti e sfondo del menu
+public/assets/world/ambient.png	texture di scena, ritratti e sfondo del menu
+public/assets/world/drawers.png	texture di scena, ritratti e sfondo del menu
+public/assets/world/facades.json	texture di scena, ritratti e sfondo del menu
+public/assets/world/facades.webp	texture di scena, ritratti e sfondo del menu
+public/assets/world/ficus.png	texture di scena, ritratti e sfondo del menu
+public/assets/world/fixtures.png	texture di scena, ritratti e sfondo del menu
+public/assets/world/interiors.json	texture di scena, ritratti e sfondo del menu
+public/assets/world/interiors.png	texture di scena, ritratti e sfondo del menu
+public/assets/world/materials.png	texture di scena, ritratti e sfondo del menu
+public/assets/world/menu-oikia.png	texture di scena, ritratti e sfondo del menu
+public/assets/world/objects.png	texture di scena, ritratti e sfondo del menu
+public/assets/world/props.json	texture di scena, ritratti e sfondo del menu
+public/assets/world/props.png	texture di scena, ritratti e sfondo del menu
+public/assets/world/studies/bagno1.webp	studi di stanza nei pannelli
+public/assets/world/studies/bagno2.webp	studi di stanza nei pannelli
+public/assets/world/studies/bagno3.webp	studi di stanza nei pannelli
+public/assets/world/studies/bagno4.webp	studi di stanza nei pannelli
+public/assets/world/studies/camera1.webp	studi di stanza nei pannelli
+public/assets/world/studies/camera2.webp	studi di stanza nei pannelli
+public/assets/world/studies/corridoio.webp	studi di stanza nei pannelli
+public/assets/world/studies/cucina.webp	studi di stanza nei pannelli
+public/assets/world/studies/ingresso.webp	studi di stanza nei pannelli
+public/assets/world/studies/magazzino.webp	studi di stanza nei pannelli
+public/assets/world/studies/notte.webp	studi di stanza nei pannelli
+public/assets/world/studies/piacere.webp	studi di stanza nei pannelli
+public/assets/world/studies/salotto.webp	studi di stanza nei pannelli
+public/assets/world/studies/scale.webp	studi di stanza nei pannelli
+public/assets/world/window-light.png	texture di scena, ritratti e sfondo del menu
+public/licenze-software.txt	file pubblico distribuito da Vite
+scripts/assets/build-interiors.py	preparazione delle risorse
+scripts/assets/build-map.py	preparazione delle risorse
+scripts/assets/build-materials.py	preparazione delle risorse
+scripts/assets/build-world.py	preparazione delle risorse
+scripts/assets/compose-npc.py	preparazione delle risorse
+scripts/assets/compose-oikia.py	preparazione delle risorse
+scripts/assets/import-pack.py	preparazione delle risorse
+scripts/assets/oikia_sources.py	preparazione delle risorse
+scripts/assets/record-leati.py	preparazione delle risorse
+scripts/content/export.ts	validazione ed esportazione dei contenuti
+scripts/qa/check-audio.mjs	strumento di verifica
+scripts/qa/coop-demo.mjs	strumento di verifica
+scripts/qa/desktop.mjs	strumento di verifica
+scripts/qa/expansion-demo.mjs	strumento di verifica
+scripts/qa/fixtures.ts	strumento di verifica
+scripts/qa/interiors.mjs	strumento di verifica
+scripts/qa/inventario.py	strumento di verifica
+scripts/qa/revision.config.ts	strumento di verifica
+scripts/qa/revision.mjs	strumento di verifica
+scripts/qa/rooms.mjs	strumento di verifica
+scripts/qa/smoke.mjs	strumento di verifica
+scripts/qa/voice.mjs	strumento di verifica
+src/audio/Mixer.ts	sorgente del gioco o risorsa importata da Vite
+src/audio/audio_manifest.json	sorgente del gioco o risorsa importata da Vite
+src/audio/rhythm_cues.json	sorgente del gioco o risorsa importata da Vite
+src/domain/content.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/discovery.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/easterEggs.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/elevation.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/engine.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/expansion.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/floorPlan.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/leati.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/navigation.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/objectives.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/save.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/validation.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/vitality.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/voiceLines.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/world.ts	sorgente del gioco o risorsa importata da Vite
+src/domain/worldVersion.ts	sorgente del gioco o risorsa importata da Vite
+src/game/HouseScene.ts	sorgente del gioco o risorsa importata da Vite
+src/game/ModularWorld.ts	sorgente del gioco o risorsa importata da Vite
+src/game/objectArt.ts	sorgente del gioco o risorsa importata da Vite
+src/game/pointArt.ts	sorgente del gioco o risorsa importata da Vite
+src/main.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/App.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/challenges/clean.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/challenges/dance.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/challenges/dodge.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/challenges/index.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/challenges/micro.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/input.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/menuAmbience.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/screens/dialogues.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/screens/expansion.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/screens/fieldGuide.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/screens/inventory.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/screens/journal.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/screens/map.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/screens/saves.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/screens/settings.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/shared/html.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/shared/types.ts	sorgente del gioco o risorsa importata da Vite
+src/ui/styles.css	sorgente del gioco o risorsa importata da Vite
+tests/e2e/controls.spec.ts	suite o fixture di regressione
+tests/e2e/discovery.spec.ts	suite o fixture di regressione
+tests/e2e/expansion.spec.ts	suite o fixture di regressione
+tests/e2e/full-game.spec.ts	suite o fixture di regressione
+tests/e2e/input-v2.spec.ts	suite o fixture di regressione
+tests/e2e/review.spec.ts	suite o fixture di regressione
+tests/e2e/timed.spec.ts	suite o fixture di regressione
+tests/fixtures/boss.json	suite o fixture di regressione
+tests/fixtures/dance.json	suite o fixture di regressione
+tests/fixtures/duel.json	suite o fixture di regressione
+tests/fixtures/fresh.json	suite o fixture di regressione
+tests/fixtures/mist.json	suite o fixture di regressione
+tests/unit/discovery.test.ts	suite o fixture di regressione
+tests/unit/domain.test.ts	suite o fixture di regressione
+tests/unit/expansion.test.ts	suite o fixture di regressione
+tests/unit/interior-art.test.ts	suite o fixture di regressione
+tests/unit/review.test.ts	suite o fixture di regressione
+tests/unit/room-routes.test.ts	suite o fixture di regressione
+tests/unit/world-version.test.ts	suite o fixture di regressione
+tools/vendor/liquid-glass-js/LICENSE	sorgente esterna conservata per riferimento
+tools/vendor/liquid-glass-js/README.md	sorgente esterna conservata per riferimento
+tools/vendor/liquid-glass-js/REVISION	sorgente esterna conservata per riferimento
+tools/vendor/liquid-glass-js/button.js	sorgente esterna conservata per riferimento
+tools/vendor/liquid-glass-js/container.js	sorgente esterna conservata per riferimento
+tools/vendor/liquid-glass-js/glass.css	sorgente esterna conservata per riferimento
+tsconfig.json	configurazione di progetto
+vite.config.ts	configurazione di progetto
+vitest.config.ts	configurazione di progetto

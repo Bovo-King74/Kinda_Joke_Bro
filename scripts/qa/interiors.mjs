@@ -75,7 +75,7 @@ try {
   for (const room of Object.values(rooms)) {
     const p = room.points.find(p=>p.id===anchors[room.id]);
     const state = {...fresh,room:room.id,x:p.x*room.width/640,y:p.y*room.height/360,
-      flags:[...fresh.flags,"world-v2","goat-open"],visited:[...new Set(["ingresso",room.id])]};
+      flags:[...fresh.flags,"world-v4","goat-open"],visited:[...new Set(["ingresso",room.id])]};
     await load(state);
     await expect(page.locator("#room-label")).toHaveText(room.name);
     await photograph("stanze/"+room.id,page.locator("#game-frame"));
@@ -87,7 +87,7 @@ try {
     }
     await page.goto("about:blank");
   }
-  await load({...fresh,flags:[...fresh.flags,"world-v2"],inventory:["nutella","pasta","cola","biscotto","formaggio"],
+  await load({...fresh,flags:[...fresh.flags,"world-v4"],inventory:["nutella","pasta","cola","biscotto","formaggio"],
     keys:["aux","torcia","polaroid","pass-amico"],relics:["portrait"]});
   await page.locator('[data-nav="inventory"]').click();
   await expect(page.locator(".inventory-slots .bag-sprite")).toHaveCount(5);

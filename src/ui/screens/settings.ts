@@ -5,6 +5,7 @@ export function options(this: App) {
   this.panel(
     "Come preferisci giocare",
     `<div class="settings-grid"><div><h3>Audio</h3><p>Musica ed effetti separati. Tutti gli indizi sono anche visivi.</p></div><div><label><input id="muted" type="checkbox" ${this.settings.muted ? "checked" : ""}> Audio disattivato</label><label>Musica <input id="music" type="range" min="0" max="1" step=".05" value="${this.settings.music}"></label><label>Effetti <input id="effects" type="range" min="0" max="1" step=".05" value="${this.settings.effects}"></label><button id="sound-test">Prova un suono</button></div><div><h3>Leggibilità</h3><p>Il mondo mantiene le proporzioni. I pannelli si adattano allo schermo.</p></div><div>${[
+      ["subtitles", "Sottotitoli di Leati"],
       ["large", "Testo grande"],
       ["contrast", "Contrasto alto"],
       ["reduced", "Movimento ridotto"],
@@ -26,6 +27,7 @@ export function options(this: App) {
         run: () => {
           for (const k of [
             "muted",
+            "subtitles",
             "large",
             "contrast",
             "reduced",
@@ -100,7 +102,7 @@ export function calibrate(this: App) {
 export function credits(this: App) {
   this.panel(
     "Kinda Joking Bro",
-    `<p>Gioco creato da <strong>Samuele Gobbi (Bovo-King74)</strong>. © 2026 Samuele Gobbi. Tutti i diritti riservati sulle parti originali di sua titolarità.</p><p>Storia e ambientazione: il documento illustrato della Oikia e il materiale del gruppo. Il mistero riguarda la società segreta, senza un omicidio.</p><p>Sprite, HorcRox, illustrazioni e musica: KJB Asset Pack del 18 novembre 2026. Composizioni originali, nessuna traccia commerciale. Le immagini di stanza sono estratte dal DOCX.</p><p>Le aggiunte narrative e le regole di adattamento sono [PROPOSTA]. Samuele Gobbi interpreta Goat. Baldi e Rebecca usano sagome provvisorie. Leati è il ficus.</p><p>Icone Color Pixels: <a href="https://icons8.com/" target="_blank" rel="noopener noreferrer">Icons8</a>, licenza gratuita con attribuzione. Fonti e checksum in assets/icons/icons8/manifest.json.</p><details id="software-notices"><summary>Licenze del software</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><p>Grazie per essere passato. Dovevano essere solo due minuti.</p>`,
+    `<p>Gioco creato da <strong>Samuele Gobbi (Bovo-King74)</strong>. © 2026 Samuele Gobbi. Tutti i diritti riservati sulle parti originali di sua titolarità.</p><p>Storia e ambientazione: il documento illustrato della Oikia e il materiale del gruppo. Il mistero riguarda la società segreta, senza un omicidio.</p><p>Sprite, HorcRox, illustrazioni e musica: KJB Asset Pack del 18 novembre 2026. Le nuove musiche «Passo del ficus» e «Fermata a soffietto» sono composizioni originali del progetto, rilasciate in CC0 1.0. Voce italiana di Leati sintetizzata con Qwen3-TTS a partire dai tre vocali originali. I dieci saluti strumentali degli NPC sono sintetizzati da partiture originali della Oikia. I panorami del DOCX hanno ispirato i fondali originali delle stanze e le nuove soglie illustrate.</p><p>Le aggiunte narrative e le regole di adattamento sono [PROPOSTA]. Samuele Gobbi interpreta Goat. Baldi e Rebecca usano sagome provvisorie. Leati è il ficus.</p><p>Icone Color Pixels: <a href="https://icons8.com/" target="_blank" rel="noopener noreferrer">Icons8</a>, licenza gratuita con attribuzione. Fonti e checksum in assets/icons/icons8/manifest.json.</p><details id="software-notices"><summary>Licenze del software</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><p>Grazie per essere passato. Dovevano essere solo due minuti.</p>`,
     [
       {
         label: this.started ? "Torna alla Oikia" : "Torna al menu",

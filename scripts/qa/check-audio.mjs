@@ -11,11 +11,11 @@ const browser = await chromium.launch({
   headless: true,
 });
 const page = await browser.newPage();
-await page.goto("http://127.0.0.1:5173");
-const names = ["music", "sfx"].flatMap((dir) =>
+await page.goto(process.env.KJB_URL ?? "http://127.0.0.1:5173");
+const names = ["music", "sfx", "npc", "voice/leati"].flatMap((dir) =>
   fs
     .readdirSync(`public/assets/audio/${dir}`)
-    .filter((n) => n.endsWith(".ogg"))
+    .filter((n) => /\.(ogg|wav)$/.test(n))
     .map((n) => `${dir}/${n}`),
 );
 const report = await page.evaluate(async (names) => {

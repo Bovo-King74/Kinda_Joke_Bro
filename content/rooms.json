@@ -2,8 +2,8 @@
   "ingresso": {
     "id": "ingresso",
     "name": "Ingresso",
-    "width": 1920,
-    "height": 720,
+    "width": 1632,
+    "height": 612,
     "image": "ingresso",
     "description": "Il portone è chiuso. Un ficus, tre simboli e una cosa velocissima da sbrigare.",
     "obstacles": [
@@ -93,7 +93,7 @@
         "label": "Esamina la serratura",
         "kind": "lock",
         "x": 320,
-        "y": 105,
+        "y": 84,
         "ref": ""
       },
       {
@@ -109,9 +109,10 @@
         "id": "segreto-ingresso",
         "label": "Leggi il registro",
         "kind": "secret",
-        "x": 440,
-        "y": 280,
-        "ref": "registro"
+        "x": 540,
+        "y": 273,
+        "ref": "registro",
+        "furniture": 1
       },
       {
         "id": "egg-vaso-in-ferie",
@@ -133,23 +134,23 @@
     "doors": [
       {
         "to": "scale",
-        "x": 180,
-        "y": 190
+        "x": 174,
+        "y": 83
       },
       {
         "to": "salotto",
-        "x": 32,
-        "y": 205
+        "x": 63,
+        "y": 83
       },
       {
         "to": "cucina",
-        "x": 605,
-        "y": 205
+        "x": 577,
+        "y": 83
       },
       {
         "to": "corridoio",
-        "x": 470,
-        "y": 90
+        "x": 466,
+        "y": 83
       }
     ],
     "furnitureStart": 2,
@@ -179,8 +180,8 @@
   "scale": {
     "id": "scale",
     "name": "Scale",
-    "width": 1920,
-    "height": 720,
+    "width": 1632,
+    "height": 612,
     "image": "scale",
     "description": "Il rettangolo di polvere ha la forma esatta di una cornice.",
     "obstacles": [
@@ -191,8 +192,8 @@
         42.5
       ],
       [
-        103.333,
-        107.0,
+        98.334,
+        95.0,
         23.333,
         11.0
       ],
@@ -209,8 +210,8 @@
         14.0
       ],
       [
-        437.333,
-        158.5,
+        437.334,
+        91.0,
         21.333,
         11.0
       ]
@@ -220,16 +221,17 @@
         "id": "chiodo",
         "label": "Esamina il chiodo vuoto",
         "kind": "clue",
-        "x": 230,
-        "y": 185,
-        "ref": "chiodo"
+        "x": 228,
+        "y": 85,
+        "ref": "chiodo",
+        "mount": "north"
       },
       {
         "id": "panca-scale",
         "label": "Riposa sulla panca",
         "kind": "wait",
-        "x": 448.0,
-        "y": 177.5,
+        "x": 448.001,
+        "y": 110.0,
         "ref": "",
         "furniture": 4
       },
@@ -262,13 +264,15 @@
     "doors": [
       {
         "to": "ingresso",
-        "x": 320,
-        "y": 322
+        "x": 623,
+        "y": 295,
+        "wall": "east"
       },
       {
         "to": "notte",
-        "x": 40,
-        "y": 220
+        "x": 17,
+        "y": 175,
+        "wall": "west"
       }
     ],
     "furnitureStart": 3,
@@ -303,8 +307,8 @@
   "salotto": {
     "id": "salotto",
     "name": "Salotto",
-    "width": 1920,
-    "height": 720,
+    "width": 1632,
+    "height": 612,
     "image": "salotto",
     "description": "Divano rosso a ovest, tavolata a est. Tommaso sta finendo di mangiare.",
     "obstacles": [
@@ -312,7 +316,8 @@
         57.0,
         203.5,
         26.0,
-        15.0
+        15.0,
+        20.8
       ],
       [
         170.667,
@@ -330,7 +335,8 @@
         242.0,
         115.0,
         26.0,
-        15.0
+        15.0,
+        20.8
       ],
       [
         166.0,
@@ -422,9 +428,10 @@
         "id": "murale",
         "label": "Fotografa il murale",
         "kind": "secret",
-        "x": 310,
-        "y": 170,
-        "ref": "murale"
+        "x": 198,
+        "y": 85,
+        "ref": "murale",
+        "mount": "north"
       },
       {
         "id": "polaroid",
@@ -478,13 +485,15 @@
     "doors": [
       {
         "to": "ingresso",
-        "x": 600,
-        "y": 320
+        "x": 435,
+        "y": 84,
+        "wall": "north"
       },
       {
         "to": "cucina",
-        "x": 602,
-        "y": 245
+        "x": 623,
+        "y": 223,
+        "wall": "east"
       }
     ],
     "furnitureStart": 4,
@@ -528,14 +537,14 @@
   "cucina": {
     "id": "cucina",
     "name": "Cucina",
-    "width": 960,
-    "height": 540,
+    "width": 816,
+    "height": 459,
     "image": "cucina",
     "description": "Pane, Nutella, Mortadella. Poi Formaggio, Pesce e Ketchup. Ori non ammette verdure.",
     "obstacles": [
       [
         289.0,
-        111.667,
+        87.333,
         52.0,
         18.667
       ],
@@ -552,14 +561,14 @@
         22.667
       ],
       [
-        461.333,
-        106.0,
+        460.666,
+        89.667,
         26.667,
         17.333
       ],
       [
         544.667,
-        108.0,
+        93.667,
         18.667,
         13.333
       ]
@@ -601,8 +610,8 @@
         "id": "banco",
         "label": "Prepara il panino",
         "kind": "craft",
-        "x": 474.67,
-        "y": 131.33,
+        "x": 474.003,
+        "y": 114.997,
         "ref": "",
         "furniture": 3
       },
@@ -628,7 +637,7 @@
         "label": "Esamina la Pentola",
         "kind": "relic",
         "x": 315.0,
-        "y": 138.33,
+        "y": 113.996,
         "ref": "pot",
         "furniture": 0
       },
@@ -637,7 +646,7 @@
         "label": "Lava i piatti",
         "kind": "dishes",
         "x": 554.0,
-        "y": 129.33,
+        "y": 114.997,
         "ref": "",
         "furniture": 4
       },
@@ -669,13 +678,15 @@
     "doors": [
       {
         "to": "ingresso",
-        "x": 595,
-        "y": 317
+        "x": 610,
+        "y": 304,
+        "wall": "east"
       },
       {
         "to": "salotto",
-        "x": 50,
-        "y": 310
+        "x": 30,
+        "y": 265,
+        "wall": "west"
       }
     ],
     "furnitureStart": 3,
@@ -710,8 +721,8 @@
   "corridoio": {
     "id": "corridoio",
     "name": "Corridoio del Piacere",
-    "width": 1920,
-    "height": 720,
+    "width": 1632,
+    "height": 612,
     "image": "corridoio",
     "description": "Tre porte a est. Goat presidia soltanto la sala in fondo.",
     "obstacles": [
@@ -762,9 +773,10 @@
         "id": "campanello",
         "label": "Chiama JB dalla porta",
         "kind": "call",
-        "x": 405,
-        "y": 165,
-        "ref": ""
+        "x": 612,
+        "y": 232,
+        "ref": "",
+        "mount": "east"
       },
       {
         "id": "trofeo",
@@ -787,28 +799,33 @@
     "doors": [
       {
         "to": "ingresso",
-        "x": 322,
-        "y": 330
+        "x": 17,
+        "y": 314,
+        "wall": "west"
       },
       {
         "to": "bagno3",
-        "x": 574,
-        "y": 282
+        "x": 623,
+        "y": 287,
+        "wall": "east"
       },
       {
         "to": "bagno4",
-        "x": 574,
-        "y": 202
+        "x": 623,
+        "y": 204,
+        "wall": "east"
       },
       {
         "to": "magazzino",
-        "x": 574,
-        "y": 122
+        "x": 623,
+        "y": 121,
+        "wall": "east"
       },
       {
         "to": "piacere",
         "x": 320,
-        "y": 78
+        "y": 84,
+        "wall": "north"
       }
     ],
     "furnitureStart": 2,
@@ -836,8 +853,8 @@
   "piacere": {
     "id": "piacere",
     "name": "Stanza del Piacere",
-    "width": 960,
-    "height": 540,
+    "width": 816,
+    "height": 459,
     "image": "piacere",
     "description": "Una stanza riservata ai verbali, ai meme e a un duello di Aura.",
     "obstacles": [
@@ -845,7 +862,8 @@
         74.0,
         105.0,
         52.0,
-        20.0
+        20.0,
+        46.829
       ],
       [
         474.0,
@@ -899,8 +917,9 @@
     "doors": [
       {
         "to": "corridoio",
-        "x": 320,
-        "y": 324
+        "x": 30,
+        "y": 287,
+        "wall": "west"
       }
     ],
     "furnitureStart": 3,
@@ -933,32 +952,33 @@
   "bagno1": {
     "id": "bagno1",
     "name": "Bagno 1 · Lo Specchio",
-    "width": 960,
-    "height": 540,
+    "width": 816,
+    "height": 459,
     "image": "bagno1",
     "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
     "obstacles": [
       [
-        84.0,
-        164.5,
+        28.0,
+        181.0,
         32.0,
         28.0
       ],
       [
-        216.0,
-        152.0,
+        139.0,
+        88.0,
         32.0,
         16.0
       ],
       [
-        534.0,
-        170.667,
+        524.0,
+        84.333,
         52.0,
-        18.667
+        18.667,
+        30.058
       ],
       [
-        135.333,
-        106.667,
+        227.666,
+        90.0,
         42.667,
         16.0
       ]
@@ -976,8 +996,8 @@
         "id": "bagno1-specchio",
         "label": "Esamina specchio",
         "kind": "inspect",
-        "x": 232.0,
-        "y": 176.0,
+        "x": 155.0,
+        "y": 112.0,
         "ref": "specchio",
         "furniture": 1
       },
@@ -985,8 +1005,8 @@
         "id": "bagno1-mobile",
         "label": "Esamina mobile",
         "kind": "inspect",
-        "x": 156.67,
-        "y": 130.67,
+        "x": 249.003,
+        "y": 114.003,
         "ref": "mobile",
         "furniture": 3
       },
@@ -994,8 +1014,8 @@
         "id": "bagno1-cassetta",
         "label": "Esamina cassetta",
         "kind": "inspect",
-        "x": 560.0,
-        "y": 197.33,
+        "x": 550.0,
+        "y": 110.996,
         "ref": "cassetta",
         "furniture": 2
       },
@@ -1020,7 +1040,8 @@
       {
         "to": "notte",
         "x": 320,
-        "y": 326
+        "y": 85,
+        "wall": "north"
       }
     ],
     "furnitureStart": 3,
@@ -1054,34 +1075,36 @@
   "bagno2": {
     "id": "bagno2",
     "name": "Bagno 2 · Il Retroletto",
-    "width": 960,
-    "height": 540,
+    "width": 816,
+    "height": 459,
     "image": "bagno2",
     "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
     "obstacles": [
       [
-        179.0,
-        154.667,
+        128.0,
+        85.333,
         52.0,
         18.667
       ],
       [
-        493.5,
-        142.0,
+        510.0,
+        76.0,
         32.0,
-        28.0
+        28.0,
+        30.058
       ],
       [
-        582.5,
-        251.0,
+        575.0,
+        132.0,
         32.0,
         16.0
       ],
       [
-        378.0,
-        122.0,
+        377.0,
+        92.333,
         44.0,
-        14.667
+        14.667,
+        43.974
       ]
     ],
     "points": [
@@ -1097,8 +1120,8 @@
         "id": "bagno2-specchio",
         "label": "Esamina specchio",
         "kind": "inspect",
-        "x": 205.0,
-        "y": 181.33,
+        "x": 154.0,
+        "y": 111.996,
         "ref": "specchio",
         "furniture": 0
       },
@@ -1106,8 +1129,8 @@
         "id": "bagno2-nicchia",
         "label": "Esamina nicchia",
         "kind": "inspect",
-        "x": 400.0,
-        "y": 144.67,
+        "x": 399.0,
+        "y": 115.003,
         "ref": "nicchia",
         "furniture": 3
       },
@@ -1115,8 +1138,8 @@
         "id": "bagno2-cassetta",
         "label": "Esamina cassetta",
         "kind": "inspect",
-        "x": 509.5,
-        "y": 178.0,
+        "x": 526.0,
+        "y": 112.0,
         "ref": "cassetta",
         "furniture": 1
       },
@@ -1140,8 +1163,9 @@
     "doors": [
       {
         "to": "camera2",
-        "x": 320,
-        "y": 326
+        "x": 30,
+        "y": 282,
+        "wall": "west"
       }
     ],
     "furnitureStart": 3,
@@ -1175,32 +1199,33 @@
   "bagno3": {
     "id": "bagno3",
     "name": "Bagno 3 · La Foschia",
-    "width": 960,
-    "height": 540,
+    "width": 816,
+    "height": 459,
     "image": "bagno3",
     "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
     "obstacles": [
       [
-        262.0,
-        145.0,
+        251.0,
+        88.0,
         32.0,
         16.0
       ],
       [
-        389.0,
-        125.0,
+        402.0,
+        80.0,
         32.0,
         28.0
       ],
       [
-        509.0,
-        145.667,
+        525.0,
+        85.333,
         52.0,
-        18.667
+        18.667,
+        30.204
       ],
       [
-        437.333,
-        185.333,
+        54.666,
+        89.0,
         42.667,
         16.0
       ]
@@ -1218,8 +1243,8 @@
         "id": "bagno3-specchio",
         "label": "Esamina specchio",
         "kind": "inspect",
-        "x": 278.0,
-        "y": 169.0,
+        "x": 267.0,
+        "y": 112.0,
         "ref": "specchio",
         "furniture": 0
       },
@@ -1227,8 +1252,8 @@
         "id": "bagno3-mobile",
         "label": "Esamina mobile",
         "kind": "inspect",
-        "x": 458.67,
-        "y": 209.33,
+        "x": 76.003,
+        "y": 112.997,
         "ref": "mobile",
         "furniture": 3
       },
@@ -1236,8 +1261,8 @@
         "id": "bagno3-cassetta",
         "label": "Esamina cassetta",
         "kind": "inspect",
-        "x": 535.0,
-        "y": 172.33,
+        "x": 551.0,
+        "y": 111.996,
         "ref": "cassetta",
         "furniture": 2
       },
@@ -1245,7 +1270,7 @@
         "id": "bagno3-ventola",
         "label": "Attiva l’aspiratore",
         "kind": "vent",
-        "x": 250,
+        "x": 64,
         "y": 294,
         "ref": ""
       },
@@ -1253,16 +1278,18 @@
         "id": "crepa",
         "label": "Osserva la crepa",
         "kind": "secret",
-        "x": 450,
-        "y": 245,
-        "ref": "crepa"
+        "x": 339,
+        "y": 85,
+        "ref": "crepa",
+        "mount": "north"
       }
     ],
     "doors": [
       {
         "to": "corridoio",
-        "x": 320,
-        "y": 326
+        "x": 30,
+        "y": 319,
+        "wall": "west"
       }
     ],
     "furnitureStart": 3,
@@ -1296,32 +1323,33 @@
   "bagno4": {
     "id": "bagno4",
     "name": "Bagno 4 · La Doccia infinita",
-    "width": 960,
-    "height": 540,
+    "width": 816,
+    "height": 459,
     "image": "bagno4",
     "description": "Tre nascondigli. Cerca il bordo dorato, senza inseguire un’immagine già svanita.",
     "obstacles": [
       [
-        89.0,
-        174.0,
+        84.0,
+        88.0,
         32.0,
         16.0
       ],
       [
-        445.5,
-        156.0,
+        442.0,
+        82.0,
         32.0,
         28.0
       ],
       [
-        564.0,
-        227.667,
+        548.0,
+        88.333,
         52.0,
-        18.667
+        18.667,
+        42.323
       ],
       [
-        370.0,
-        186.667,
+        313.666,
+        91.667,
         18.667,
         13.333
       ]
@@ -1339,8 +1367,8 @@
         "id": "bagno4-specchio",
         "label": "Esamina specchio",
         "kind": "inspect",
-        "x": 105.0,
-        "y": 198.0,
+        "x": 100.0,
+        "y": 112.0,
         "ref": "specchio",
         "furniture": 0
       },
@@ -1348,8 +1376,8 @@
         "id": "bagno4-vano asciutto",
         "label": "Esamina vano asciutto",
         "kind": "inspect",
-        "x": 379.33,
-        "y": 208.0,
+        "x": 322.996,
+        "y": 113.0,
         "ref": "vano asciutto",
         "furniture": 3
       },
@@ -1357,8 +1385,8 @@
         "id": "bagno4-panca",
         "label": "Esamina panca",
         "kind": "inspect",
-        "x": 590.0,
-        "y": 254.33,
+        "x": 574.0,
+        "y": 114.996,
         "ref": "panca",
         "furniture": 2
       },
@@ -1366,7 +1394,7 @@
         "id": "bagno4-ventola",
         "label": "Attiva l’aspiratore",
         "kind": "vent",
-        "x": 250,
+        "x": 64,
         "y": 294,
         "ref": ""
       }
@@ -1374,8 +1402,9 @@
     "doors": [
       {
         "to": "corridoio",
-        "x": 320,
-        "y": 326
+        "x": 30,
+        "y": 319,
+        "wall": "west"
       }
     ],
     "furnitureStart": 3,
@@ -1409,8 +1438,8 @@
   "magazzino": {
     "id": "magazzino",
     "name": "Magazzino",
-    "width": 960,
-    "height": 540,
+    "width": 816,
+    "height": 459,
     "image": "magazzino",
     "description": "Il vecchio televisore ha qualcosa da dire. La ventola è accanto all’ingresso.",
     "obstacles": [
@@ -1421,10 +1450,11 @@
         14.667
       ],
       [
-        251.167,
-        169.167,
+        247.666,
+        88.333,
         46.667,
-        14.667
+        14.667,
+        36.962
       ],
       [
         385.833,
@@ -1439,8 +1469,8 @@
         14.667
       ],
       [
-        77.833,
-        304.667,
+        79.334,
+        107.333,
         29.333,
         18.667
       ]
@@ -1458,8 +1488,8 @@
         "id": "pesce",
         "label": "Prendi il pesce",
         "kind": "item",
-        "x": 92.5,
-        "y": 331.33,
+        "x": 94.001,
+        "y": 133.996,
         "ref": "pesce",
         "furniture": 4
       },
@@ -1509,8 +1539,9 @@
     "doors": [
       {
         "to": "corridoio",
-        "x": 578,
-        "y": 316
+        "x": 610,
+        "y": 319,
+        "wall": "east"
       }
     ],
     "furnitureStart": 5,
@@ -1557,8 +1588,8 @@
   "notte": {
     "id": "notte",
     "name": "Corridoio notte",
-    "width": 1920,
-    "height": 720,
+    "width": 1632,
+    "height": 612,
     "image": "notte",
     "description": "Camera 1 vicino alle Scale, Camera 2 al centro e Bagno 1 verso ovest.",
     "obstacles": [
@@ -1624,23 +1655,27 @@
     "doors": [
       {
         "to": "scale",
-        "x": 606,
-        "y": 210
+        "x": 623,
+        "y": 196,
+        "wall": "east"
       },
       {
         "to": "camera1",
-        "x": 475,
-        "y": 270
+        "x": 474,
+        "y": 84,
+        "wall": "north"
       },
       {
         "to": "camera2",
         "x": 323,
-        "y": 270
+        "y": 84,
+        "wall": "north"
       },
       {
         "to": "bagno1",
         "x": 131,
-        "y": 270
+        "y": 84,
+        "wall": "north"
       }
     ],
     "furnitureStart": 3,
@@ -1675,8 +1710,8 @@
   "camera1": {
     "id": "camera1",
     "name": "Camera 1",
-    "width": 960,
-    "height": 540,
+    "width": 816,
+    "height": 459,
     "image": "camera1",
     "description": "Creams conosce il bagno giusto. Ma anche le soglie raccontano qualcosa.",
     "obstacles": [
@@ -1687,8 +1722,8 @@
         41.333
       ],
       [
-        260.833,
-        132.167,
+        176.334,
+        87.333,
         41.333,
         22.667
       ],
@@ -1699,8 +1734,8 @@
         14.667
       ],
       [
-        385.333,
-        120.0,
+        383.334,
+        87.333,
         29.333,
         18.667
       ]
@@ -1726,8 +1761,8 @@
         "id": "nutella-alt",
         "label": "Chiedi la Nutella",
         "kind": "item",
-        "x": 281.5,
-        "y": 162.83,
+        "x": 197.001,
+        "y": 117.996,
         "ref": "nutella",
         "furniture": 1
       },
@@ -1744,8 +1779,8 @@
         "id": "orari",
         "label": "Leggi il taccuino",
         "kind": "secret",
-        "x": 400.0,
-        "y": 146.67,
+        "x": 398.001,
+        "y": 114.003,
         "ref": "orari",
         "furniture": 3
       },
@@ -1761,8 +1796,9 @@
     "doors": [
       {
         "to": "notte",
-        "x": 352,
-        "y": 322
+        "x": 610,
+        "y": 281,
+        "wall": "east"
       }
     ],
     "furnitureStart": 3,
@@ -1796,8 +1832,8 @@
   "camera2": {
     "id": "camera2",
     "name": "Camera 2",
-    "width": 1920,
-    "height": 720,
+    "width": 1632,
+    "height": 612,
     "image": "camera2",
     "description": "Pera continua l’allenamento. L’armadio contiene un ingrediente improbabile.",
     "obstacles": [
@@ -1922,13 +1958,15 @@
     "doors": [
       {
         "to": "notte",
-        "x": 570,
-        "y": 204
+        "x": 563,
+        "y": 84,
+        "wall": "north"
       },
       {
         "to": "bagno2",
-        "x": 30,
-        "y": 212
+        "x": 17,
+        "y": 205,
+        "wall": "west"
       }
     ],
     "furnitureStart": 9,

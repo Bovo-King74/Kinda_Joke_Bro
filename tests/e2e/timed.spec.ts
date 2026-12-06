@@ -38,6 +38,13 @@ test("ritmo audio: 12 cue, pausa coerente, vittoria e panino conservato", async 
       { polling: "raf", timeout: 6000 },
     );
     await page.getByRole("button", { name: names[i % 4], exact: true }).click();
+    if (i === 5) {
+      await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+      const before = await page.locator("#rhythm-score").textContent();
+      await page.waitForTimeout(500);
+      expect(await page.locator("#rhythm-score").textContent()).toBe(before);
+      await page.getByRole("button", {name: "Riprendi prova"}).click();
+    }
     if (i === 2) {
       await page
         .getByRole("button", { name: "Metti in pausa", exact: true })
@@ -45,6 +52,13 @@ test("ritmo audio: 12 cue, pausa coerente, vittoria e panino conservato", async 
       const before = await page.locator("#rhythm-score").textContent();
       await page.waitForTimeout(700);
       expect(await page.locator("#rhythm-score").textContent()).toBe(before);
+      await page.evaluate(() => {
+        Object.defineProperty(document, "hidden", {configurable: true, value: true});
+        document.dispatchEvent(new Event("visibilitychange"));
+        Reflect.deleteProperty(document, "hidden");
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+      await expect(page.getByRole("button", {name: "Riprendi prova"})).toBeVisible();
       await page.getByRole("button", { name: "Riprendi prova" }).click();
     }
   }

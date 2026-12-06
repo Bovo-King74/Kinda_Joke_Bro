@@ -7,7 +7,21 @@
     "ok": true
   },
   {
+    "name": "music/01_due_minuti.wav",
+    "duration": 40,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "music/02_oikia_in_giro.ogg",
+    "duration": 43.636371882086166,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/02_oikia_in_giro.wav",
     "duration": 43.636371882086166,
     "channels": 2,
     "sampleRate": 44100,
@@ -21,7 +35,21 @@
     "ok": true
   },
   {
+    "name": "music/03_cornice_in_fuga.wav",
+    "duration": 53.333333333333336,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "music/04_aura_di_jb.ogg",
+    "duration": 35.55555555555556,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/04_aura_di_jb.wav",
     "duration": 35.55555555555556,
     "channels": 2,
     "sampleRate": 44100,
@@ -35,7 +63,21 @@
     "ok": true
   },
   {
+    "name": "music/05_borlotti_a_tempo.wav",
+    "duration": 30,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "music/06_ancora_un_pushup.ogg",
+    "duration": 34.285714285714285,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/06_ancora_un_pushup.wav",
     "duration": 34.285714285714285,
     "channels": 2,
     "sampleRate": 44100,
@@ -49,6 +91,13 @@
     "ok": true
   },
   {
+    "name": "music/07_pulizie_finali.wav",
+    "duration": 32,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "music/08_bro_apparecchia.ogg",
     "duration": 40,
     "channels": 2,
@@ -56,8 +105,50 @@
     "ok": true
   },
   {
+    "name": "music/08_bro_apparecchia.wav",
+    "duration": 40,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/fermata-a-soffietto.ogg",
+    "duration": 8.64,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/fermata-a-soffietto.wav",
+    "duration": 8.64,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/passo-del-ficus.ogg",
+    "duration": 13.92,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "music/passo-del-ficus.wav",
+    "duration": 13.92,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/aura_hit.ogg",
     "duration": 0.23709750566893423,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/aura_hit.wav",
+    "duration": 0.24,
     "channels": 2,
     "sampleRate": 44100,
     "ok": true
@@ -70,8 +161,22 @@
     "ok": true
   },
   {
+    "name": "sfx/brush_sweep.wav",
+    "duration": 0.36,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/camera_shutter.ogg",
     "duration": 0.15709750566893424,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/camera_shutter.wav",
+    "duration": 0.16,
     "channels": 2,
     "sampleRate": 44100,
     "ok": true
@@ -84,8 +189,22 @@
     "ok": true
   },
   {
+    "name": "sfx/clock_tick.wav",
+    "duration": 0.06,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/clue_found.ogg",
     "duration": 0.6470975056689342,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/clue_found.wav",
+    "duration": 0.65,
     "channels": 2,
     "sampleRate": 44100,
     "ok": true
@@ -98,8 +217,22 @@
     "ok": true
   },
   {
+    "name": "sfx/door_open.wav",
+    "duration": 0.5,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/footstep_cotto.ogg",
     "duration": 0.11709750566893425,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/footstep_cotto.wav",
+    "duration": 0.12,
     "channels": 2,
     "sampleRate": 44100,
     "ok": true
@@ -112,7 +245,21 @@
     "ok": true
   },
   {
+    "name": "sfx/footstep_legno.wav",
+    "duration": 0.15,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/horcrox_found.ogg",
+    "duration": 1.6,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/horcrox_found.wav",
     "duration": 1.6,
     "channels": 2,
     "sampleRate": 44100,
@@ -126,6 +273,13 @@
     "ok": true
   },
   {
+    "name": "sfx/item_pickup.wav",
+    "duration": 0.38,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/page_turn.ogg",
     "duration": 0.338140589569161,
     "channels": 2,
@@ -133,7 +287,21 @@
     "ok": true
   },
   {
+    "name": "sfx/page_turn.wav",
+    "duration": 0.34,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/quest_complete.ogg",
+    "duration": 1.2,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/quest_complete.wav",
     "duration": 1.2,
     "channels": 2,
     "sampleRate": 44100,
@@ -147,8 +315,22 @@
     "ok": true
   },
   {
+    "name": "sfx/retry.wav",
+    "duration": 0.5,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/rhythm_cue.ogg",
     "duration": 0.1581859410430839,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/rhythm_cue.wav",
+    "duration": 0.16,
     "channels": 2,
     "sampleRate": 44100,
     "ok": true
@@ -161,8 +343,22 @@
     "ok": true
   },
   {
+    "name": "sfx/ui_back.wav",
+    "duration": 0.2,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/ui_confirm.ogg",
     "duration": 0.22709750566893425,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/ui_confirm.wav",
+    "duration": 0.23,
     "channels": 2,
     "sampleRate": 44100,
     "ok": true
@@ -175,9 +371,499 @@
     "ok": true
   },
   {
+    "name": "sfx/ui_move.wav",
+    "duration": 0.1,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "sfx/ventilation_start.ogg",
     "duration": 0.9970975056689343,
     "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "sfx/ventilation_start.wav",
+    "duration": 1,
+    "channels": 2,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-baldi.ogg",
+    "duration": 0.7946485260770975,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-baldi.wav",
+    "duration": 0.7989795918367347,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-creams.ogg",
+    "duration": 0.9013151927437641,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-creams.wav",
+    "duration": 0.9119954648526077,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-fosca.ogg",
+    "duration": 1.127981859410431,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-fosca.wav",
+    "duration": 1.127981859410431,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-goat.ogg",
+    "duration": 0.7663265306122449,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-goat.wav",
+    "duration": 0.776984126984127,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-jb.ogg",
+    "duration": 1.1399773242630384,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-jb.wav",
+    "duration": 1.1399773242630384,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-ori.ogg",
+    "duration": 0.8533333333333334,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-ori.wav",
+    "duration": 0.8549886621315193,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-pera.ogg",
+    "duration": 0.9333106575963719,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-pera.wav",
+    "duration": 0.9399773242630386,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-rebecca.ogg",
+    "duration": 0.8373242630385488,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-rebecca.wav",
+    "duration": 0.8459863945578231,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-spirito.ogg",
+    "duration": 1.0259863945578231,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-spirito.wav",
+    "duration": 1.0259863945578231,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-tommaso.ogg",
+    "duration": 0.6943310657596372,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/saluto-tommaso.wav",
+    "duration": 0.7049886621315192,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/board.ogg",
+    "duration": 7.28,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/board.wav",
+    "duration": 7.28,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/book-1.ogg",
+    "duration": 8.23997732426304,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/book-1.wav",
+    "duration": 8.23997732426304,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/book-2.ogg",
+    "duration": 8.079977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/book-2.wav",
+    "duration": 8.079977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/book-3.ogg",
+    "duration": 14.32,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/book-3.wav",
+    "duration": 14.32,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/chalk.ogg",
+    "duration": 5.599977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/chalk.wav",
+    "duration": 5.599977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/club.ogg",
+    "duration": 6.56,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/club.wav",
+    "duration": 6.56,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/ending.ogg",
+    "duration": 10.23997732426304,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/ending.wav",
+    "duration": 10.23997732426304,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/frame.ogg",
+    "duration": 7.999977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/frame.wav",
+    "duration": 7.999977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/intro.ogg",
+    "duration": 28.46,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/intro.wav",
+    "duration": 28.46,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/kitchen.ogg",
+    "duration": 5.119977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/kitchen.wav",
+    "duration": 5.119977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/leati.ogg",
+    "duration": 7.919977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/leati.wav",
+    "duration": 7.919977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/nail.ogg",
+    "duration": 9.039977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/nail.wav",
+    "duration": 9.039977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/opened.ogg",
+    "duration": 8.959977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/opened.wav",
+    "duration": 8.959977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/portrait-1.ogg",
+    "duration": 5.039977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/portrait-1.wav",
+    "duration": 5.039977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/portrait-2.ogg",
+    "duration": 5.679977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/portrait-2.wav",
+    "duration": 5.679977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/portrait-3.ogg",
+    "duration": 8.959977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/portrait-3.wav",
+    "duration": 8.959977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/pot-1.ogg",
+    "duration": 2.7999773242630384,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/pot-1.wav",
+    "duration": 2.7999773242630384,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/pot-2.ogg",
+    "duration": 9.999977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/pot-2.wav",
+    "duration": 9.999977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/pot-3.ogg",
+    "duration": 15.119977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/pot-3.wav",
+    "duration": 15.119977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/recipe.ogg",
+    "duration": 7.759977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/recipe.wav",
+    "duration": 7.759977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/recovery.ogg",
+    "duration": 7.999977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/recovery.wav",
+    "duration": 7.999977324263039,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/revelation.ogg",
+    "duration": 31.24997732426304,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/revelation.wav",
+    "duration": 31.24997732426304,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/sandwich.ogg",
+    "duration": 10.639977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/sandwich.wav",
+    "duration": 10.639977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/shower.ogg",
+    "duration": 4.239977324263038,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "voice/leati/shower.wav",
+    "duration": 4.239977324263038,
+    "channels": 1,
     "sampleRate": 44100,
     "ok": true
   }

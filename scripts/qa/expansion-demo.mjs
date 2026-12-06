@@ -12,7 +12,7 @@ const sample=()=>page.evaluate(()=>new Promise(resolve=>{let previous=performanc
 const performanceResult={normal:await sample()};
 const rooms=JSON.parse(fs.readFileSync('content/rooms.json'));const fresh=JSON.parse(fs.readFileSync('tests/fixtures/fresh.json'));
 for(const [id,r] of Object.entries(rooms)) {
- const state=structuredClone(fresh);Object.assign(state,{room:id,x:r.doors[0].x*r.width/640,y:r.doors[0].y*r.height/360,visited:['ingresso',id].filter((v,i,a)=>a.indexOf(v)===i)});state.flags.push('world-v2','goat-open');
+ const state=structuredClone(fresh);Object.assign(state,{room:id,x:r.doors[0].x*r.width/640,y:r.doors[0].y*r.height/360,visited:['ingresso',id].filter((v,i,a)=>a.indexOf(v)===i)});state.flags.push('world-v4','goat-open');
  await page.goto('about:blank');await page.goto('http://127.0.0.1:5173');await page.evaluate(s=>localStorage.setItem('kjb-oikia-v1-auto',JSON.stringify(s)),state);await page.locator('#resume').click();await page.locator('[data-load="auto"]').click();await page.locator('#loading').waitFor({state:'hidden'});await page.waitForFunction(name=>document.querySelector('#room-label')?.textContent===name,r.name);await page.waitForTimeout(300);await page.screenshot({path:out+'/room-'+id+'.png'});
 }
 await page.locator('[data-nav="pause"]').click();await page.getByRole('button',{name:'Impostazioni',exact:true}).click();await page.locator('#reduced').check();await page.getByRole('button',{name:'Salva preferenze'}).click();performanceResult.reduced=await sample();

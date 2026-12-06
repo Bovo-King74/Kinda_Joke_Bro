@@ -1,5 +1,13 @@
 # Asset modulari Oikia · [PROPOSTA]
 
+## Ambienti giocabili del 6 dicembre 2026
+
+Il riferimento è la galleria dell’ingresso in `public/assets/world/ingresso-galleria.webp`. In `public/assets/world/ambienti/` ogni altra stanza ha un fondale WebP identificato dall’ID in `content/rooms.json`. Le immagini sono state generate con ImageGen a partire dai tredici panorami corrispondenti del DOCX Oikia. In fase di composizione parete e pavimento sono stati dimensionati separatamente per allineare il battiscopa al limite calpestabile. Arredi, personaggi, indizi, foschia e luci sono livelli Phaser indipendenti.
+
+La stessa cartella contiene l’atlante delle soglie frontali e laterali in legno, ceramica, pietra e viola, e la rampa illustrata delle Scale. In `content/rooms.json` il campo `wall` di un’uscita indica la parete e le coordinate indicano il punto sul pavimento raggiunto a piedi. Il campo `mount` sposta l’immagine di un punto ispezionabile sulla parete. I vecchi salvataggi vengono letti con le impronte della loro versione prima di ricollocare, quando serve, il personaggio.
+
+## Versione modulare precedente
+
 Le fonti originali DOCX/ZIP restano intatte. I 14 fondali del DOCX sono conservati, ma la scena giocabile usa ora terreno modulare, pareti, atlante di arredi e livelli separati. Il concept allegato orienta materiali e atmosfera; non è usato come mappa di collisione.
 
 ## Produzione
@@ -26,3 +34,5 @@ Aree maggiori 1920×720 (3×2 viewport 640×360), stanze minori 960×540. Tutte 
 ## Limiti artistici dichiarati
 
 È un sistema modulare giocabile, non una riproduzione pittorica identica al concept. Restano sagome provvisorie di Baldi, Rebecca e Goat. Ogni impronta ha un solo mobile, senza riempire i vecchi ingombri con file di copie. La disposizione usa moduli ripetuti; mancano varianti artigianali per ogni singolo mobile, animazioni disegnate a frame di ciascun rubinetto/tenda e ritratti espressivi completi. L’angolo è una convenzione grafica obliqua, non una camera 3D sulla simulazione Phaser.
+
+Aggiornamento del 5 dicembre 2026. La piantina in gioco è disegnata da `src/ui/screens/map.ts`. I quattordici ritagli e il loro manifest sono conservati in `docs/assets/sources/miniature/`.

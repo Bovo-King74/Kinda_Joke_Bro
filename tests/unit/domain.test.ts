@@ -23,7 +23,7 @@ import {
   type Hero,
   type Relic,
 } from "../../src/domain/engine";
-import { rooms, challenges, heroes } from "../../src/domain/content";
+import { rooms, challenges, heroes, npcAssets } from "../../src/domain/content";
 import { roomRoute, blocked, pathTo } from "../../src/domain/navigation";
 import { save, readSave, PREFIX } from "../../src/domain/save";
 import fs from "node:fs";
@@ -191,7 +191,9 @@ describe("orari, sicurezza e movimento", () => {
     s.y = 240;
     tick(s, 13, true);
     expect(s.exposure).toBe(0);
-    expect(s.y).toBe(rooms[s.room].height * 320 / 360);
+    const room = rooms[s.room];
+    expect(s.x).toBe(room.doors[0].x * room.width / 640);
+    expect(s.y).toBe(room.doors[0].y * room.height / 360);
     s.minutes = 10000;
     expect(grade(s)).toBe("Bronzo");
     expect(validateState(s)).toBe(true);
@@ -239,7 +241,11 @@ describe("orari, sicurezza e movimento", () => {
 describe("asset consegnati", () => {
   it("12 atlanti, 64 pose e durate individuali per ogni personaggio", () => {
     const root = "public/assets/characters";
-    for (const dir of fs.readdirSync(root)) {
+    // Le due sagome provvisorie sono verificate separatamente nel test successivo.
+    const pack = fs.readdirSync(root, { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && !["baldi", "rebecca"].includes(entry.name));
+    expect(pack).toHaveLength(12);
+    for (const { name: dir } of pack) {
       const json = JSON.parse(
         fs.readFileSync(`${root}/${dir}/animations.json`, "utf8"),
       );
@@ -254,14 +260,30 @@ describe("asset consegnati", () => {
         expect(a.durations_ms.every((d) => d > 0)).toBe(true);
       }
     }
-    expect(fs.readdirSync(root)).toHaveLength(12);
+  });
+  it("tutti gli incontri hanno uno sprite e un ritratto anche fuori dal cast animato", () => {
+    const ids = new Set(["rebecca", ...Object.values(rooms).flatMap(room =>
+      room.points.filter(p => p.kind === "npc" && p.ref !== "leati").map(p => String(p.ref))
+    )]);
+    for (const id of ids) {
+      expect(npcAssets[id], id).toBeTruthy();
+      for (const file of ["atlas.png", "idle_preview.png", "animations.json"])
+        expect(fs.existsSync(`public/assets/characters/${npcAssets[id]}/${file}`), id + "/" + file).toBe(true);
+    }
+    for (const id of ["baldi", "rebecca"]) {
+      const dir = `public/assets/characters/${npcAssets[id]}`;
+      const { animations } = JSON.parse(fs.readFileSync(dir + "/animations.json", "utf8"));
+      expect(animations.idle_down.frames).toEqual([0]);
+      const png = fs.readFileSync(dir + "/atlas.png");
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([48, 48]);
+    }
   });
   it("loop e cue ritmo hanno i file runtime", () => {
     expect(
       fs
         .readdirSync("public/assets/audio/music")
         .filter((f) => f.endsWith(".ogg")),
-    ).toHaveLength(8);
+    ).toHaveLength(10);
     expect(
       fs
         .readdirSync("public/assets/audio/sfx")
@@ -269,7 +291,7 @@ describe("asset consegnati", () => {
     ).toHaveLength(18);
     expect(
       JSON.parse(
-        fs.readFileSync("public/assets/audio/rhythm_cues.json", "utf8"),
+        fs.readFileSync("src/audio/rhythm_cues.json", "utf8"),
       ),
     ).toBeTruthy();
   });

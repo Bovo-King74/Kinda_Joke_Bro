@@ -1,0 +1,32 @@
+{
+  "npc": {
+    "goat": "saluto-goat",
+    "tommaso": "saluto-tommaso",
+    "ori": "saluto-ori",
+    "jb": "saluto-jb",
+    "rebecca": "saluto-rebecca",
+    "pera": "saluto-pera",
+    "baldi": "saluto-baldi",
+    "fosca": "saluto-fosca",
+    "spirito": "saluto-spirito",
+    "creams": "saluto-creams"
+  },
+  "music": {
+    "explore": "passo-del-ficus",
+    "pause": "fermata-a-soffietto"
+  },
+  "proposal": true,
+  "guide": {
+    "club": "La porta ha un portiere. Il portiere ha un parente. Tommaso è in salotto.",
+    "shower": "Il bagno è occupato. Prova il campanello, oppure la panca.",
+    "opened": "Goat ha ricevuto la raccomandazione. Dal corridoio puoi entrare nella stanza del piacere.",
+    "frame": "Sulle scale c’è qualcosa che brilla per la sua assenza.",
+    "nail": "Esamina il chiodo vuoto sulle scale. Una cornice non si allontana senza lasciare polvere.",
+    "chalk": "In salotto, qualcuno ha lasciato un messaggio scritto col gesso.",
+    "board": "Leggi la lavagnetta di Minecraft, accanto a Tommaso. Poi chiedigli del club.",
+    "kitchen": "In cucina si prende molto sul serio anche un panino.",
+    "recipe": "Chiedi la ricetta a Ori. Il banco ti servirà per preparare le due metà.",
+    "recovery": "Di nuovo all’ingresso. La salute è tornata. Anche lo zaino, con tutto il suo contenuto.",
+    "sandwich": "Al banco unisci la base e la cima. Ori accetta il panino intero, non il progetto."
+  }
+}

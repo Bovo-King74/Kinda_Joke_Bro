@@ -1,3 +1,4 @@
+import { currentWorld } from "./worldVersion";
 import type { State, Relic } from "./engine";
 import { heroes, rooms, items, quests } from "./content";
 import { blocked } from "./navigation";
@@ -82,6 +83,7 @@ export function validateState(value: unknown): value is State {
   )
     return false;
   if (
+    !s.flags.includes(currentWorld) ||
     s.relics.some((x) => !quests.some((q) => q.id === x)) ||
     s.visited.some((x) => !Object.hasOwn(rooms, x)) ||
     typeof s.portraitRoom !== "string" ||

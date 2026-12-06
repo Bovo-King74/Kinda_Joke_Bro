@@ -1,68 +1,76 @@
 import { rooms, type Room } from "./content";
-export function blocked(r: Room, x: number, y: number) {
-  if (
-    x < 16 ||
-    y < (75 * r.height) / 360 ||
-    x > r.width - 16 ||
-    y > r.height - 16
-  )
-    return true;
-  return r.obstacles.some(
-    ([a, b, w, h]) =>
-      x + 6 > (a * r.width) / 640 &&
-      x - 6 < ((a + w) * r.width) / 640 &&
-      y > (b * r.height) / 360 &&
-      y - 6 < ((b + h) * r.height) / 360,
-  );
-}
-export function pathTo(
-  r: Room,
-  sx: number,
-  sy: number,
-  tx: number,
-  ty: number,
-): { x: number; y: number }[] {
-  const cell = 8,
-    cols = Math.ceil(r.width / cell);
-  const key = (x: number, y: number) =>
-    Math.round(y / cell) * cols + Math.round(x / cell);
-  const pos = (k: number) => ({
-    x: (k % cols) * cell,
-    y: Math.floor(k / cols) * cell,
+
+type Position = { x: number; y: number };
+
+// The fifth value, when present, is the narrower visible base of a tall furnishing.
+// Coordinates use the 640 × 360 authoring grid; the player's feet stay 12 × 6 world pixels.
+function blockedAlongAxis(r: Room, x: number, y: number, endX: number, endY: number) {
+  const left = Math.min(x, endX), right = Math.max(x, endX);
+  const top = Math.min(y, endY), bottom = Math.max(y, endY);
+  if (left < 16 || top < 75 * r.height / 360 || right > r.width - 16 || bottom > r.height - 16) return true;
+  return r.obstacles.some(([a, b, w, h, solid = w]) => {
+    const start = a + (w - solid) / 2;
+    return right + 6 > start * r.width / 640 &&
+      left - 6 < (start + solid) * r.width / 640 &&
+      bottom > b * r.height / 360 && top - 6 < (b + h) * r.height / 360;
   });
-  const start = key(sx, sy),
-    target = key(tx, ty);
-  const queue = [start],
-    prev = new Map<number, number>();
-  prev.set(start, -1);
-  let found = -1;
-  for (let i = 0; i < queue.length && i < 30000; i++) {
-    const k = queue[i],
-      p = pos(k);
-    if (k === target || Math.hypot(p.x - tx, p.y - ty) <= 12) {
-      found = k;
-      break;
-    }
-    for (const [dx, dy] of [
-      [8, 0],
-      [-8, 0],
-      [0, 8],
-      [0, -8],
-    ]) {
-      const x = p.x + dx,
-        y = p.y + dy,
-        n = key(x, y);
-      if (!prev.has(n) && !blocked(r, x, y)) {
-        prev.set(n, k);
-        queue.push(n);
+}
+export function blocked(r: Room, x: number, y: number) {
+  return blockedAlongAxis(r, x, y, x, y);
+}
+
+export function pathTo(r: Room, sx: number, sy: number, tx: number, ty: number): Position[] {
+  if (sx === tx && sy === ty) return [];
+  if (blocked(r, sx, sy) || blocked(r, tx, ty)) return [];
+  const cell = 8, cols = Math.ceil(r.width / cell), rows = Math.ceil(r.height / cell);
+  const pos = (k: number) => ({ x: (k % cols) * cell, y: Math.floor(k / cols) * cell });
+
+  // Attach each exact endpoint by valid horizontal/vertical steps. Rounding the start
+  // directly to a grid cell can put it inside furniture or on the other side of a corner.
+  const connectors = (x: number, y: number) => {
+    const links = new Map<number, Position[]>();
+    for (const gx of new Set([Math.floor(x / cell), Math.ceil(x / cell)])) {
+      for (const gy of new Set([Math.floor(y / cell), Math.ceil(y / cell)])) {
+        const node = { x: gx * cell, y: gy * cell };
+        for (const bend of [{ x: node.x, y }, { x, y: node.y }]) {
+          if (blockedAlongAxis(r, x, y, bend.x, bend.y) ||
+              blockedAlongAxis(r, bend.x, bend.y, node.x, node.y)) continue;
+          links.set(gy * cols + gx, [bend, node]);
+          break;
+        }
       }
     }
+    return links;
+  };
+  const starts = connectors(sx, sy), ends = connectors(tx, ty);
+  if (!starts.size || !ends.size) return [];
+  const parent = new Int32Array(cols * rows).fill(-2);
+  const queue = [...starts.keys()];
+  for (const k of queue) parent[k] = -1;
+  for (let i = 0; i < queue.length; i++) {
+    const k = queue[i], p = pos(k);
+    if (ends.has(k)) {
+      const grid = [];
+      let root = k;
+      while (parent[root] !== -1) {
+        grid.push(pos(root));
+        root = parent[root];
+      }
+      const path = [...starts.get(root)!, ...grid.reverse(), ends.get(k)![0], { x: tx, y: ty }];
+      return path.filter((point, index) => {
+        const previous = index ? path[index - 1] : { x: sx, y: sy };
+        return point.x !== previous.x || point.y !== previous.y;
+      });
+    }
+    for (const next of [k + 1, k - 1, k + cols, k - cols]) {
+      if (parent[next] !== -2) continue;
+      const n = pos(next);
+      if (blockedAlongAxis(r, p.x, p.y, n.x, n.y)) continue;
+      queue.push(next);
+      parent[next] = k;
+    }
   }
-  if (found < 0) return [];
-  const path = [];
-  for (let k = found; k !== start && k !== -1; k = prev.get(k) ?? -1)
-    path.push(pos(k));
-  return path.reverse();
+  return [];
 }
 export function roomRoute(from: string, to: string) {
   const queue = [[from]];

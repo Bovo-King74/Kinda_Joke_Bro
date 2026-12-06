@@ -1,0 +1,9 @@
+{
+  "animations": {
+    "idle_down": {
+      "frames": [0],
+      "durations_ms": [800],
+      "loop": true
+    }
+  }
+}

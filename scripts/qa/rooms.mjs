@@ -10,7 +10,7 @@ try {
   const page=await browser.newPage({viewport:{width:1080,height:700}});
   for(const r of Object.values(rooms)){
     const target=r.points.find(p=>p.furniture!==undefined);
-    const state={...fresh,room:r.id,x:target.x*r.width/640,y:target.y*r.height/360,visited:[...new Set(['ingresso',r.id])],flags:[...fresh.flags,'world-v2','goat-open']};
+    const state={...fresh,room:r.id,x:target.x*r.width/640,y:target.y*r.height/360,visited:[...new Set(['ingresso',r.id])],flags:[...fresh.flags,'world-v4','goat-open']};
     await page.goto(process.env.KJB_URL ?? 'http://127.0.0.1:5173');
     await page.evaluate(s=>localStorage.setItem('kjb-oikia-v1-auto',JSON.stringify(s)),state);
     await page.locator('#resume').click();

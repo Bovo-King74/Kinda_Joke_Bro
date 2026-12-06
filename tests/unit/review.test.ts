@@ -33,7 +33,7 @@ describe("revisione: confine dei salvataggi", () => {
     { daily: [] },
     { hintLevels: [] },
     { x: 0, y: 0 },
-    { x: 80, y: 130 },
+    { x: 80, y: rooms.ingresso.height * 75 / 360 - 1 },
     { portraitClock: 1e30 },
     { minutes: 1e30 },
     { portraitLocked: true },
@@ -116,7 +116,9 @@ describe("esplorazione e contenuti facoltativi", () => {
     s.x = rooms.bagno1.width / 2;
     s.y = rooms.bagno1.height * 295 / 360;
     expect(nearestInteraction(s)?.kind).toBe("point");
-    s.y = rooms.bagno1.height * 315 / 360;
+    const door = rooms.bagno1.doors[0];
+    s.x = door.x * rooms.bagno1.width / 640;
+    s.y = door.y * rooms.bagno1.height / 360 + 5;
     expect(nearestInteraction(s)?.kind).toBe("door");
   });
   it("propone passi diversi dopo indizio, accesso al club e premio", () => {
@@ -160,6 +162,9 @@ function mixer() {
   }[] = [];
   m.ctx = {
     currentTime: 0,
+    createGain: () => ({ connect: vi.fn(), gain: {
+      setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), cancelScheduledValues: vi.fn(),
+    } }),
     createBufferSource: () => {
       const n = { start: vi.fn(), stop: vi.fn(), connect: vi.fn() };
       nodes.push(n);

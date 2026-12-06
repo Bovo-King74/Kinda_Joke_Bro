@@ -88,12 +88,15 @@ export class Challenge {
     const vis = () => {
       if (document.hidden && !paused) toggle();
     };
+    const blur = () => { if (!paused) toggle(); };
+    window.addEventListener("blur", blur);
     document.addEventListener("visibilitychange", vis);
     const old = this.cleanup;
     this.cleanup = () => {
       alive = false;
       old();
       cancelAnimationFrame(raf);
+      window.removeEventListener("blur", blur);
       document.removeEventListener("visibilitychange", vis);
     };
     return () => paused;

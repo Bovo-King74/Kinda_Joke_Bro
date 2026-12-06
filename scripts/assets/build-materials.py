@@ -1,5 +1,6 @@
 """Regenerate the Oikia material atlas. Optional authoring dependency: Pillow."""
 
+from oikia_sources import illustration
 from pathlib import Path
 import math
 import random
@@ -104,9 +105,7 @@ for i, (name, typ, b, light, dark) in enumerate(profiles):
         "bagno3": (420, 215, 493, 263),
         "ingresso": (144, 228, 203, 280),
     }[source]
-    source_path = (
-        Path(__file__).resolve().parents[2] / "public/assets/rooms" / (source + ".png")
-    )
+    source_path = illustration(source)
     with Image.open(source_path) as concept:
         grain = (
             concept.convert("L").resize((640, 360), Image.Resampling.LANCZOS).crop(rect)

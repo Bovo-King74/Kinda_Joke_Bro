@@ -1,3 +1,4 @@
+import audio from "../../../content/audio.json";
 import type { App } from "../App";
 import { escapeHtml as esc } from "../shared/html";
 import { dialogues, npcAssets, quests, rooms } from "../../domain/content";
@@ -17,12 +18,12 @@ export function talk(this: App, id: string) {
   const d = dialogues[id as keyof typeof dialogues];
   if (!d) return;
   const s = this.state;
-  if (s.hero === "mef" && !s.album.includes(d.speaker + ": " + d.text))
+  if (id !== "leati" && s.hero === "mef" && !s.album.includes(d.speaker + ": " + d.text))
     s.album.push(d.speaker + ": " + d.text);
   const sprite = id === "leati" ? "/assets/world/ficus.png"
     : npcAssets[id] ? `/assets/characters/${npcAssets[id]}/idle_preview.png` : undefined;
   const portrait = sprite ? `<div class="speaker-portrait" style="background-image:linear-gradient(0deg,#29251ddc,#29251d72),url('/assets/world/studies/${s.room}.webp')"><img src="${sprite}" alt=""></div>` : "";
-  let body = `<div class="dialogue"><div class="speaker-line">${portrait}<p>${esc(d.text)}</p></div></div><p class="small">Fiducia ${s.trust} · Pazienza ${s.patience}/3. Puoi sempre tornare e riprovare.</p>`;
+  let body = `<div class="dialogue"><div class="speaker-line">${portrait}${id === "leati" ? '<button id="listen-leati">Riascolta Leati</button>' : `<p>${esc(d.text)}</p>`}</div></div><p class="small">Fiducia ${s.trust} · Pazienza ${s.patience}/3. Puoi sempre tornare e riprovare.</p>`;
   const actions: Action[] = [];
   if (id === "fosca") {
     if (s.finished)
@@ -52,7 +53,10 @@ export function talk(this: App, id: string) {
           if (submitSandwich(s)) {
             this.persist();
             this.runChallenge("dance");
-          } else this.toast("Prepara Base e Cima, poi uniscile al banco.");
+          } else {
+            this.guide.sandwichRefused();
+            this.toast("Prepara Base e Cima, poi uniscile al banco.");
+          }
         },
       },
       { label: "Ricorda la ricetta", run: () => this.recipeInfo() },
@@ -61,6 +65,7 @@ export function talk(this: App, id: string) {
   }
   if (id === "tommaso") {
     const convince = () => {
+      if (!has(s, "goat-open")) this.guide.pathOpened(s.room);
       flag(s, "goat-open");
       flag(s, "tommaso-help");
       s.trust++;
@@ -302,19 +307,13 @@ export function talk(this: App, id: string) {
   this.pendingCleanup = () => {};
   this.panel(d.speaker, body, actions);
   this.pendingCleanup = cleanup;
-  if (id === "leati" && !this.settings.muted && this.settings.effects > 0) {
-    const voice = new Audio("/assets/audio/voice/leati.wav");
-    voice.volume = this.settings.effects;
-    const replay = document.createElement("button");
-    replay.textContent = "Riascolta Leati";
-    const play = () => {
-      voice.currentTime = 0;
-      void voice.play().catch(() => {});
-    };
-    replay.onclick = play;
-    document.querySelector(".dialogue")?.append(replay);
+  if (id === "leati") {
+    const play = () => this.speakLeati("leati");
+    document.querySelector("#listen-leati")?.addEventListener("click", play);
     play();
-    this.pendingCleanup = () => { voice.pause(); cleanup(); };
+  } else {
+    const sound = audio.npc[id as keyof typeof audio.npc];
+    if (sound) void this.mixer.npcSound(sound);
   }
   this.persist();
 }
@@ -342,10 +341,11 @@ export function hintMenu(this: App, id: string) {
 }
 
 export function showHint(this: App, id: string, pay: boolean) {
-  const text = hint(this.state, id, pay);
-  this.panel("Leati indica la strada", `<p>${esc(text)}</p>`, [
+  hint(this.state, id, pay);
+  this.panel("Leati indica la strada", "", [
     { label: "Annota e continua", run: () => this.close() },
   ]);
+  this.speakLeati(`${id}-${this.state.hintLevels[id]}`, () => this.close());
   this.persist();
 }
 

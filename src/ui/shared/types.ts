@@ -1,5 +1,6 @@
 export type Action = { label: string; run: () => void };
 export interface Settings {
+  subtitles: boolean;
   muted: boolean;
   music: number;
   effects: number;

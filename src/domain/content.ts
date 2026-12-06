@@ -15,6 +15,7 @@ export interface Point {
   y: number;
   ref: string | number;
   furniture?: number;
+  mount?: "north" | "east";
 }
 export interface Room {
   id: string;
@@ -28,7 +29,7 @@ export interface Room {
   furnitureKinds?: string[];
   legacyObstacles?: number[][];
   points: Point[];
-  doors: { to: string; x: number; y: number }[];
+  doors: { to: string; x: number; y: number; wall?: "north" | "east" | "west" }[];
 }
 export const rooms = roomData as Record<string, Room>;
 export const heroes = heroData;
@@ -39,6 +40,8 @@ export const clues: Record<string, string> = clueData;
 export const secrets: Record<string, string> = secretData;
 export const challenges = challengeData;
 export const npcAssets: Record<string, string> = {
+  baldi: "baldi",
+  rebecca: "rebecca",
   goat: "samuele_gobbi",
   fosca: "giulio_foscarin",
   ori: "ori_leonardo_andres",

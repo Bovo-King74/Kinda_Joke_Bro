@@ -1,5 +1,9 @@
+import { voiceLines } from "../../src/domain/voiceLines";
+import audio from "../../content/audio.json" with { type: "json" };
 import expansion from "../../content/expansion.json" with { type: "json" };
 import fs from "node:fs";
+import manifest from "../../src/audio/audio_manifest.json" with { type: "json" };
+import rhythm from "../../src/audio/rhythm_cues.json" with { type: "json" };
 import {
   rooms,
   heroes,
@@ -17,7 +21,7 @@ const errors: string[] = [];
 for (const r of Object.values(rooms)) {
   if (new Set(r.points.map((p) => p.id)).size !== r.points.length)
     errors.push("Duplicate point in " + r.id);
-  if (!fs.existsSync(`public/assets/rooms/${r.image}.png`))
+  if (!fs.existsSync(`public/assets/world/studies/${r.image}.webp`))
     errors.push("Missing image " + r.id);
   for (const d of r.doors) {
     if (!rooms[d.to]?.doors.some((back) => back.to === r.id))
@@ -90,11 +94,40 @@ for(const q of expansion.riddles) {
 }
 for(const q of expansion.sidequests) if(!q.proposal || q.steps.some(st=>!rooms[st.room])) errors.push("Invalid sidequest " + q.id);
 for(const c of expansion.characters) if(!fs.existsSync(`public/assets/characters/${c.asset}/atlas.png`)) errors.push("Missing unlock asset " + c.id);
+const audioPaths = new Set([
+  ...Object.keys(voiceLines).map(id => "voice/leati/" + id),
+  ...Object.values(audio.npc).map(id => "npc/" + id),
+  ...Object.values(audio.music).map(id => "music/" + id),
+  ...manifest.music.map(track => "music/" + track.id),
+  ...manifest.sfx.map(effect => "sfx/" + effect.id),
+]);
+if (!manifest.music.some(track => track.id === rhythm.track))
+  errors.push("Unknown rhythm track " + rhythm.track);
+for (const id of Object.keys(audio.npc))
+  if (!Object.hasOwn(dialogues, id)) errors.push("Unknown audio NPC " + id);
+
+for (const path of audioPaths) {
+  for (const ext of ["ogg", "wav"]) {
+    const asset = `assets/audio/${path}.${ext}`;
+    const source = `public/${asset}`;
+    if (!fs.statSync(source, { throwIfNoEntry: false })?.size) {
+      errors.push("Missing or empty audio " + source);
+      continue;
+    }
+    if (mode === "distribution") {
+      const output = `build/web/${asset}`;
+      if (!fs.existsSync(output) || !fs.readFileSync(output).equals(fs.readFileSync(source)))
+        errors.push("Missing or different distributed audio " + output);
+    }
+  }
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
 const outputs: Record<string, string> = {};
+outputs["narrative/scripts/it/leati-voce.txt"] = "[PROPOSTA] Regia e guida vocale\n\n" +
+  Object.entries(voiceLines).map(([id,line]) => id + ".ogg\n" + line + "\n").join("\n");
 for (const [id, d] of Object.entries(dialogues))
   outputs[`narrative/scripts/it/${id}.txt`] =
     `${d.speaker}\n${d.proposal ? "[PROPOSTA]" : "[BASE]"} ${d.source}\n\n${d.text}\n`;
@@ -135,3 +168,5 @@ if (mode === "check")
 console.log(
   `Contenuti verificati: ${Object.keys(rooms).length} stanze, ${Object.keys(dialogues).length} dialoghi, 3 archi, 4 protagonisti.`,
 );
+
+if (mode === "distribution") console.log(`Distribuzione audio verificata: ${audioPaths.size} coppie OGG/WAV.`);
