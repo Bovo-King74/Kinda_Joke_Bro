@@ -50,7 +50,7 @@ export function pointsFor(s: State): Point[] {
         ref: "rebecca",
       });
   }
-  return p;
+  return p.map(point => point.container && !has(s,"open-"+point.id) ? {...point,label:"Ispeziona "+point.container} : point);
 }
 
 /** One spatial selection drives both the prompt and E, so the advertised action always wins. */
@@ -97,9 +97,9 @@ export function nearestInteraction(s: State, facing?: string, points = pointsFor
 export function pointStatus(s: State, p: Point) {
   const ref = String(p.ref);
   if (p.kind === "expansion") return s.flags.filter(f=>f.startsWith("exp-done-")).length + " completati";
-  if (p.kind === "item" && (hasItem(s, ref) || has(s, "used-" + ref)))
+  if (p.kind === "item" && (has(s,"found-"+ref) || hasItem(s, ref) || has(s, "used-" + ref)))
     return "Raccolto";
-  if (p.kind === "key" && s.keys.includes(ref)) return "Raccolto";
+  if (p.kind === "key" && (s.keys.includes(ref) || has(s,"found-"+ref))) return "Raccolto";
   if (p.kind === "coins" && has(s, p.id)) return "Vuoto";
   if (p.kind === "clue" && has(s, ref)) return "Annotato";
   if (p.kind === "secret" && s.secrets.includes(ref)) return "Scoperto";

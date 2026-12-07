@@ -86,7 +86,8 @@
         "x": 138.0,
         "y": 120.5,
         "ref": 2,
-        "furniture": 3
+        "furniture": 3,
+        "container": "il cassetto"
       },
       {
         "id": "serratura",
@@ -129,6 +130,15 @@
         "ref": "ingresso",
         "x": 320,
         "y": 260
+      },
+      {
+        "id": "tool-balsamo",
+        "label": "Prendi Balsamo di Leati",
+        "kind": "key",
+        "ref": "balsamo",
+        "container": "il cassetto dei rimedi",
+        "x": 146.0,
+        "y": 124.5
       }
     ],
     "doors": [
@@ -242,7 +252,8 @@
         "x": 200.0,
         "y": 144.5,
         "ref": "torcia",
-        "furniture": 3
+        "furniture": 3,
+        "container": "il comodino"
       },
       {
         "id": "segreto-scale",
@@ -259,6 +270,24 @@
         "ref": "scale",
         "x": 320,
         "y": 260
+      },
+      {
+        "id": "tool-bussola",
+        "label": "Prendi Bussola tascabile",
+        "kind": "key",
+        "ref": "bussola",
+        "container": "la mensola del pianerottolo",
+        "x": 456.001,
+        "y": 114.0
+      },
+      {
+        "id": "tool-lanterna",
+        "label": "Prendi Lanterna di servizio",
+        "kind": "key",
+        "ref": "lanterna",
+        "container": "il ripostiglio delle pulizie",
+        "x": 208.0,
+        "y": 148.5
       }
     ],
     "doors": [
@@ -480,6 +509,15 @@
         "ref": "salotto",
         "x": 320,
         "y": 290
+      },
+      {
+        "id": "tool-medaglia",
+        "label": "Prendi Medaglia della casa",
+        "kind": "key",
+        "ref": "medaglia",
+        "container": "la credenza",
+        "x": 344.67,
+        "y": 122.5
       }
     ],
     "doors": [
@@ -596,7 +634,8 @@
         "kind": "item",
         "x": 581,
         "y": 185,
-        "ref": "mortadella"
+        "ref": "mortadella",
+        "container": "il frigorifero"
       },
       {
         "id": "ketchup",
@@ -604,7 +643,8 @@
         "kind": "item",
         "x": 102,
         "y": 184,
-        "ref": "ketchup"
+        "ref": "ketchup",
+        "container": "la dispensa"
       },
       {
         "id": "banco",
@@ -673,6 +713,33 @@
         "ref": "cucina",
         "x": 400,
         "y": 260
+      },
+      {
+        "id": "tool-infuso",
+        "label": "Prendi Infuso alla menta",
+        "kind": "key",
+        "ref": "infuso",
+        "container": "la dispensa",
+        "x": 110,
+        "y": 188
+      },
+      {
+        "id": "tool-fusibile",
+        "label": "Prendi Fusibile di ricambio",
+        "kind": "key",
+        "ref": "fusibile",
+        "container": "il cassetto degli attrezzi",
+        "x": 484.5,
+        "y": 210.83
+      },
+      {
+        "id": "svelto",
+        "kind": "item",
+        "ref": "svelto",
+        "label": "Prendi lo Svelto",
+        "container": "il mobile del lavello",
+        "x": 546,
+        "y": 123
       }
     ],
     "doors": [
@@ -912,6 +979,15 @@
         "x": 190,
         "y": 210,
         "ref": "rotonde"
+      },
+      {
+        "id": "tool-lente",
+        "label": "Prendi Lente da lettura",
+        "kind": "key",
+        "ref": "lente",
+        "container": "la custodia del leggìo",
+        "x": 332.0,
+        "y": 209.33
       }
     ],
     "doors": [
@@ -1158,6 +1234,15 @@
         "ref": "bagno2",
         "x": 240,
         "y": 260
+      },
+      {
+        "id": "tool-chiavetta",
+        "label": "Prendi Chiave della nicchia",
+        "kind": "key",
+        "ref": "chiavetta",
+        "container": "la nicchia",
+        "x": 407.0,
+        "y": 119.003
       }
     ],
     "doors": [
@@ -1397,6 +1482,15 @@
         "x": 64,
         "y": 294,
         "ref": ""
+      },
+      {
+        "id": "tool-stivali",
+        "label": "Prendi Stivali di gomma",
+        "kind": "key",
+        "ref": "stivali",
+        "container": "sotto la panca",
+        "x": 582.0,
+        "y": 118.996
       }
     ],
     "doors": [
@@ -1491,7 +1585,8 @@
         "x": 94.001,
         "y": 133.996,
         "ref": "pesce",
-        "furniture": 4
+        "furniture": 4,
+        "container": "il congelatore"
       },
       {
         "id": "ventola",
@@ -1534,6 +1629,32 @@
         "ref": "magazzino",
         "x": 400,
         "y": 260
+      },
+      {
+        "id": "tool-olio",
+        "label": "Prendi Olio per lampade",
+        "kind": "key",
+        "ref": "olio",
+        "container": "lo scaffale",
+        "x": 526.0,
+        "y": 230.33
+      },
+      {
+        "id": "tool-guanti",
+        "label": "Prendi Guanti da lavoro",
+        "kind": "key",
+        "ref": "guanti",
+        "container": "nelle scatole",
+        "x": 133.0,
+        "y": 226.83
+      },
+      {
+        "id": "sotterranei",
+        "kind": "maze",
+        "label": "Scendi nei sotterranei",
+        "ref": "maze",
+        "x": 390,
+        "y": 247
       }
     ],
     "doors": [
@@ -1650,6 +1771,24 @@
         "ref": "notte",
         "x": 320,
         "y": 260
+      },
+      {
+        "id": "tool-piantina",
+        "label": "Prendi Pianta dei sotterranei",
+        "kind": "key",
+        "ref": "piantina",
+        "container": "il carrello della biancheria",
+        "x": 507.67,
+        "y": 240.0
+      },
+      {
+        "id": "tool-gesso",
+        "label": "Prendi Gesso da sarta",
+        "kind": "key",
+        "ref": "gesso",
+        "container": "il carrello",
+        "x": 336.67,
+        "y": 182.5
       }
     ],
     "doors": [
@@ -1755,7 +1894,8 @@
         "kind": "item",
         "x": 139,
         "y": 240,
-        "ref": "formaggio"
+        "ref": "formaggio",
+        "container": "il comodino"
       },
       {
         "id": "nutella-alt",
@@ -1764,7 +1904,8 @@
         "x": 197.001,
         "y": 117.996,
         "ref": "nutella",
-        "furniture": 1
+        "furniture": 1,
+        "container": "il cassetto di Creams"
       },
       {
         "id": "letto1",
@@ -1791,6 +1932,15 @@
         "ref": "camera1",
         "x": 320,
         "y": 260
+      },
+      {
+        "id": "tool-talismano",
+        "label": "Prendi Ciondolo fosforescente",
+        "kind": "key",
+        "ref": "talismano",
+        "container": "la custodia alla scrivania",
+        "x": 406.001,
+        "y": 118.003
       }
     ],
     "doors": [
@@ -1926,7 +2076,8 @@
         "x": 130.0,
         "y": 177.0,
         "ref": "nutella",
-        "furniture": 9
+        "furniture": 9,
+        "container": "l’armadio"
       },
       {
         "id": "letto2",
@@ -1953,6 +2104,24 @@
         "ref": "camera2",
         "x": 400,
         "y": 260
+      },
+      {
+        "id": "tool-sali",
+        "label": "Prendi Sali minerali",
+        "kind": "key",
+        "ref": "sali",
+        "container": "la sacca da allenamento",
+        "x": 495.67,
+        "y": 183.5
+      },
+      {
+        "id": "tool-borraccia",
+        "label": "Prendi Borraccia di Pera",
+        "kind": "key",
+        "ref": "borraccia",
+        "container": "la sacca da allenamento",
+        "x": 388.33,
+        "y": 242.0
       }
     ],
     "doors": [

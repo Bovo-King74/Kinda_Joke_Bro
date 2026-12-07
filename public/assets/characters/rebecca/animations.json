@@ -1,8 +1,99 @@
 {
   "animations": {
     "idle_down": {
-      "frames": [0],
-      "durations_ms": [800],
+      "frames": [
+        0
+      ],
+      "durations_ms": [
+        600
+      ],
+      "loop": true
+    },
+    "walk_down": {
+      "frames": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "idle_left": {
+      "frames": [
+        3
+      ],
+      "durations_ms": [
+        600
+      ],
+      "loop": true
+    },
+    "walk_left": {
+      "frames": [
+        4,
+        3,
+        5,
+        3
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "idle_right": {
+      "frames": [
+        6
+      ],
+      "durations_ms": [
+        600
+      ],
+      "loop": true
+    },
+    "walk_right": {
+      "frames": [
+        7,
+        6,
+        8,
+        6
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "idle_up": {
+      "frames": [
+        9
+      ],
+      "durations_ms": [
+        600
+      ],
+      "loop": true
+    },
+    "walk_up": {
+      "frames": [
+        10,
+        9,
+        11,
+        9
+      ],
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
       "loop": true
     }
   }

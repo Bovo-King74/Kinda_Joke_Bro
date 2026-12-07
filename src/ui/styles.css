@@ -1236,3 +1236,17 @@ button:disabled, button:disabled:hover {cursor:not-allowed;opacity:.55;transform
 .field-guide ol { padding-left: 1.6rem; }
 .field-guide li { padding-left: .3rem; margin-bottom: .7rem; }
 .field-guide li::marker { font-weight: bold; color: var(--accent); }
+
+#maze-grid {display:grid;grid-template-columns:repeat(15,1fr);aspect-ratio:15/11;width:min(100%,46vh);margin:auto;background:#111917;line-height:1;text-align:center;font-family:monospace}
+#maze-grid span {display:grid;place-items:center;overflow:hidden}
+#maze-grid .hero {color:#ffd876;background:#674525}
+#maze-grid .wall {color:#78857b}
+#maze-grid .floor {color:#9bc4b2}
+.maze-controls {display:flex;justify-content:center;gap:.4em}
+.aura-crystal {display:inline-grid}
+.aura-crystal img {grid-area:1/1}
+.film-window {height:min(53vh,480px);position:relative;overflow:hidden;background:#0b100f;color:#faf3df;text-align:center}
+.film-roll {will-change:transform;padding:1rem}
+.film-roll section {margin:3rem auto}
+.film-roll img {width:100%;height:min(30vh,285px);object-fit:contain}
+.film-roll h3 {color:#ebc77f;margin:.35rem auto 1rem}

@@ -15,6 +15,7 @@ export interface Point {
   y: number;
   ref: string | number;
   furniture?: number;
+  container?: string;
   mount?: "north" | "east";
 }
 export interface Room {

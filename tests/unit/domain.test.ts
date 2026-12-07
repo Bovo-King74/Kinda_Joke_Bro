@@ -202,8 +202,8 @@ describe("orari, sicurezza e movimento", () => {
     const s = fresh("orfy");
     s.relics = ["pot"];
     s.inventory = ["pane", "nutella", "mortadella", "formaggio", "pesce"];
-    expect(speed(s)).toBe(85);
-    expect(speed(s, true)).toBe(136);
+    expect(speed(s)).toBeCloseTo(100.3);
+    expect(speed(s, true)).toBeCloseTo(160.48);
   });
   it("tutte le porte e tutti i punti sono raggiungibili senza collisione", () => {
     for (const r of Object.values(rooms)) {
@@ -275,7 +275,11 @@ describe("asset consegnati", () => {
       const { animations } = JSON.parse(fs.readFileSync(dir + "/animations.json", "utf8"));
       expect(animations.idle_down.frames).toEqual([0]);
       const png = fs.readFileSync(dir + "/atlas.png");
-      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([48, 48]);
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([12*48,48]);
+      for(const dir of ["up","down","left","right"]){
+        expect(animations["idle_"+dir].frames).toHaveLength(1);
+        expect(new Set(animations["walk_"+dir].frames).size).toBe(3);
+      }
     }
   });
   it("loop e cue ritmo hanno i file runtime", () => {

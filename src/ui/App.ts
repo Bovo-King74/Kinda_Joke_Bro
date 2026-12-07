@@ -1,8 +1,11 @@
+import { film,soundtrack } from "./screens/film";
+import {lightRadius,pointsAura} from "../domain/equipment";
+import { maze } from "./screens/maze";
 import { fieldGuide } from "./screens/fieldGuide";
 import { mountMenuAmbience } from "./menuAmbience";
 import { expansion } from "./screens/expansion";
 import { tokens, coopSession } from "../domain/expansion";
-import { hearts, MAX_HEARTS, recoverHealth } from "../domain/vitality";
+import { hearts, MAX_HEARTS, hurt, retry, recoverHealth } from "../domain/vitality";
 import { discoverExits } from "../domain/discovery";
 import { InputContexts, isTextEntry, enterFullscreen } from "./input";
 import { saves, download, exportRecovery } from "./screens/saves";
@@ -104,7 +107,7 @@ export class App {
     } catch {}
     this.applySettings();
     document.querySelector("#app")!.innerHTML =
-      `<header class="topbar"><h1>KJB Escape Room</h1><div id="belt" class="belt"></div><span id="clock"></span><button id="fullscreen" aria-label="Schermo intero">Schermo intero</button></header><main><div id="welcome"></div><div id="play" hidden><div id="game-frame"><div id="game" tabindex="0" role="img" aria-label="Oikia, esplorazione in pixel art. Usa WASD o frecce, E per interagire, oppure il menu Esplora."></div><div id="loading">Caricamento della Oikia…</div><div id="room-label"></div><div id="world-hud"><div class="vitality"><div id="hearts" aria-label="Salute"></div><span id="token-count"></span></div></div></div><div class="game-bottom"><p id="near"></p><nav aria-label="Comandi del gioco"><button data-nav="explore">Esplora</button><button data-nav="inventory">Zaino · I</button><button data-nav="journal">Diario · R</button><button data-nav="map">Mappa · M</button><button data-nav="expansion">Fuori programma</button><button data-nav="pause">Pausa · Esc</button></nav><div id="status"></div></div><div class="touch-controls" aria-label="Controlli touch"><div class="dpad"><button data-move="0,-1" aria-label="Muovi su">↑</button><button data-move="-1,0" aria-label="Muovi a sinistra">←</button><button data-move="0,1" aria-label="Muovi giù">↓</button><button data-move="1,0" aria-label="Muovi a destra">→</button></div><button id="touch-interact">Interagisci</button></div></div></main><div id="modal-root"></div><div id="toast" role="status" aria-live="polite"></div><footer id="footer">Kinda Joking Bro · Oikia, Bovolone · Un’avventura del gruppo</footer>`;
+      `<header class="topbar"><h1>KJB Escape Room</h1><div id="belt" class="belt"></div><span id="clock"></span><button id="fullscreen" aria-label="Schermo intero">Schermo intero</button></header><main><div id="welcome"></div><div id="play" hidden><div id="game-frame"><div id="game" tabindex="0" role="img" aria-label="Oikia, esplorazione in pixel art. Usa WASD o frecce, E per interagire, oppure il menu Esplora."></div><div id="loading">Caricamento della Oikia…</div><div id="room-label"></div><div id="world-hud"><div class="vitality"><div id="hearts" aria-label="Punti Aura"></div><span id="token-count"></span></div></div></div><div class="game-bottom"><p id="near"></p><nav aria-label="Comandi del gioco"><button data-nav="explore">Esplora</button><button data-nav="inventory">Zaino · I</button><button data-nav="journal">Diario · R</button><button data-nav="map">Mappa · M</button><button data-nav="expansion">Fuori programma</button><button data-nav="pause">Pausa · Esc</button></nav><div id="status"></div></div><div class="touch-controls" aria-label="Controlli touch"><div class="dpad"><button data-move="0,-1" aria-label="Muovi su">↑</button><button data-move="-1,0" aria-label="Muovi a sinistra">←</button><button data-move="0,1" aria-label="Muovi giù">↓</button><button data-move="1,0" aria-label="Muovi a destra">→</button></div><button id="touch-interact">Interagisci</button></div></div></main><div id="modal-root"></div><div id="toast" role="status" aria-live="polite"></div><footer id="footer">Kinda Joking Bro · Oikia, Bovolone · Un’avventura del gruppo</footer>`;
     this.inputContexts = new InputContexts(this);
     this.challenge = new Challenge({
       panel: (t, b, a) => this.panel(t, b, a),
@@ -316,6 +319,7 @@ export class App {
         onInteract: (p) => this.interact(p),
         onDoor: (to) => this.door(to),
         onStep: (dt, moving) => {
+          if(!hearts(this.state)){this.gameOver();return;}
           const previousRoom = this.state.room;
           const previousHearts = hearts(this.state);
           tick(this.state, dt, moving);
@@ -326,7 +330,17 @@ export class App {
             this.speakLeati("recovery");
           } else if (hearts(this.state) < previousHearts) {
             this.persist(); void this.mixer.effect("aura_hit");
-            this.toast("Esposizione alta: −1 cuore. Torna alla ventola o riposa da Leati.");
+            this.toast("Esposizione alta · −20 Punti Aura.");
+            if(!hearts(this.state)){this.gameOver();return;}
+          }
+          const s=this.state;
+          if(s.room==="magazzino"&&!lightRadius(s)&&!has(s,"fused")&&!s.daily.talismano){
+            s.daily.darkSeconds=(s.daily.darkSeconds??0)+dt;
+            if(s.daily.darkSeconds>=18){s.daily.darkSeconds=0;this.hazard(10,"Buio prolungato");}
+          }else s.daily.darkSeconds=0;
+          if(s.room==="bagno4"&&moving&&!s.daily.stivali&&!s.daily.svelto&&
+            Math.abs(s.x/rooms.bagno4.width-.5)<.055&&Math.abs(s.y/rooms.bagno4.height-.64)<.035){
+            this.hazard(10,"Piastrelle bagnate");
           }
           if (!this.panelOpen && !this.mixer.speaking) {
             const line = this.guide.step(this.state, dt);
@@ -415,9 +429,15 @@ export class App {
     tokenCount.textContent = `${balance} token`;
     const health = hearts(this.state);
     const heartEl = document.querySelector("#hearts")!;
-    heartEl.setAttribute("aria-label", `Salute ${health} su ${MAX_HEARTS}`);
-    const healthMarkup = Array.from({length: MAX_HEARTS}, (_,i) => `<img src="/assets/icons/icons8/heart.png" class="${i < health ? "" : "empty"}" alt="">`).join("");
-    if (heartEl.innerHTML !== healthMarkup) heartEl.innerHTML = healthMarkup;
+    const amount=pointsAura(this.state);
+    heartEl.setAttribute("aria-label",`Punti Aura ${amount} su 100`);
+    heartEl.setAttribute("title",`Punti Aura · ${amount}/100`);
+    if(heartEl.getAttribute("data-amount")!==String(amount)){
+      const previous=heartEl.getAttribute("data-amount");
+      heartEl.setAttribute("data-amount",String(amount));
+      heartEl.innerHTML=Array.from({length:MAX_HEARTS},(_,i)=>`<span class="aura-crystal"><img src="/assets/icons/aura.png" class="empty" alt=""><img src="/assets/icons/aura.png" alt="" style="clip-path:inset(0 ${100-Math.max(0,Math.min(1,health-i))*100}% 0 0)"></span>`).join("");
+      if(previous!==null&&!this.settings.reduced)heartEl.animate([{filter:amount<Number(previous)?"drop-shadow(0 0 8px #f66)":"brightness(1.9)",transform:"scale(1.08)"},{filter:"none",transform:"scale(1)"}],420);
+    }
     document.querySelector("#room-label")!.textContent =
       rooms[this.state.room].name;
     const beltMarkup = quests
@@ -505,6 +525,7 @@ export class App {
     this.openerPlace = undefined;
   }
   private dismiss() {
+    if(this.currentPanel==="Punti Aura esauriti")return;
     this.challenge.stop();
     const parent = this.parents.pop();
     if (parent) {
@@ -731,7 +752,22 @@ export class App {
     flag(s, `seen:${s.room}:${p.id}`);
     this.persist();
     void this.mixer.effect("ui_confirm");
+    if (p.container && !has(s,"open-"+p.id)) {
+      if (p.id === "nutella-alt" && !has(s,"creams-help")) {
+        this.toast("Il cassetto è chiuso. Parla con Creams.");
+        return;
+      }
+      flag(s,"open-"+p.id);
+      this.scene?.loadRoom();
+      this.persist();
+      const original = rooms[s.room].points.find(q=>q.id===p.id) ?? p;
+      this.panel("Contenitore aperto", `<p>Hai ispezionato ${esc(p.container)}.</p><p>${esc(original.label)}</p>`, [
+        {label:"Raccogli",run:()=>{this.close();this.interact(original);}}
+      ]);
+      return;
+    }
     switch (p.kind) {
+      case "maze": maze(this);return;
       case "expansion": this.expansion(); return;
       case "easter-egg": {
         const found = discoverEasterEgg(s, String(p.ref));
@@ -747,6 +783,11 @@ export class App {
         return;
       }
       case "npc":
+        if(p.ref==="fosca" && s.keys.includes("medaglia")){
+          this.panel("La medaglia della casa","<p>Fosca riconosce il sigillo.</p>",[
+            {label:"Consegna la medaglia",run:()=>{s.keys=s.keys.filter(k=>k!=="medaglia");flag(s,"found-medaglia");s.coins++;note(s,"Fosca: il passaggio sotterraneo è nel magazzino. Segui i muri fino alla grata.");this.close();this.toast("Indizio nel diario e una moneta.");}},
+            {label:"Parla con Fosca",run:()=>this.talk("fosca")}]);return;
+        }
         this.talk(String(p.ref));
         return;
       case "item":
@@ -778,8 +819,9 @@ export class App {
         } else this.toast("Foto di oggi già conservata.");
         break;
       case "key":
-        if (!s.keys.includes(String(p.ref))) {
+        if (!has(s,"found-"+p.ref) && !s.keys.includes(String(p.ref))) {
           s.keys.push(String(p.ref));
+          flag(s,"found-"+p.ref);
           this.toast("Recuperato: " + p.ref);
           void this.mixer.effect("item_pickup");
         } else this.toast("È già fra i tuoi oggetti chiave.");
@@ -1065,8 +1107,8 @@ export class App {
             run: () => {
               answers.push(a);
               if (a !== q.answer) {
-                void this.mixer.effect("aura_hit");
-                this.toast("La risposta non segue la battuta. −15 Aura.");
+                this.hazard(5,"Risposta sbagliata · −15 Aura duello");
+                if(!hearts(this.state))return;
               }
               if (++i === 6) {
                 if (finishDuel(this.state, answers)) {
@@ -1397,6 +1439,21 @@ export class App {
     else if (s.bossRound === 4) this.runChallenge("clean");
     else if (s.finished) this.ending();
   }
+  hazard(amount:number,source:string){
+    const lost=hurt(this.state,amount);
+    if(!lost)return;
+    this.toast(source+" · −"+lost+" Punti Aura");void this.mixer.effect("aura_hit");this.hud();this.persist();
+    if(!hearts(this.state))this.gameOver();
+  }
+  gameOver(){
+    this.persist();
+    this.panel("Punti Aura esauriti","<p>La Oikia si spegne. Leati ti aspetta all’ingresso con gli oggetti e gli indizi raccolti.</p>",[{label:"Riprova dall’ingresso",run:()=>{retry(this.state);this.scene?.loadRoom();this.close();}}]);
+    document.querySelector<HTMLButtonElement>("#close-panel")!.hidden=true;
+  }
+  mazeReward(){
+    this.panel("Sala delle registrazioni","<p>Hai trovato l’uscita dei sotterranei e il registratore della casa.</p><button id=\"music-control\">Ascolta il nastro</button>",[{label:"Risali nel magazzino",run:()=>this.close()}]);
+    soundtrack(this,"nastro.ogg",()=>{},()=>{document.querySelector("#music-control")!.textContent="Riascolta";});
+  }
   ending() {
     this.music();
     this.panel(
@@ -1420,7 +1477,7 @@ export class App {
             );
           },
         },
-        { label: "Resta fuori · Crediti", run: () => this.credits() },
+        { label: "Resta fuori · Crediti", run: () => film(this) },
       ],
     );
     this.speakLeati("ending");
@@ -1429,10 +1486,10 @@ export class App {
     this.mixer.enterPauseMenu(audio.music.pause);
     this.panel(
       "Un momento di pausa",
-      `<div class="pause-location"><img src="/assets/world/studies/${this.state.room}.webp" alt=""><div><strong>${esc(rooms[this.state.room].name)}</strong><span>${esc(clockLabel(this.state))}</span></div></div><p>L’orologio, gli spostamenti e i malus sono fermi. Gli indizi ti aspettano.</p><details><summary>Comandi</summary><p>WASD o frecce per camminare, E o Spazio per interagire. Clic per raggiungere un punto. I apre lo zaino, M la mappa, R o J il diario. Maiusc attiva lo scatto di Orfy. In cooperativa P2 usa frecce e Invio. Tab cambia controllo, Invio conferma, Esc chiude.</p></details><details><summary>Cuori e checkpoint · [PROPOSTA]</summary><p>${MAX_HEARTS} cuori di salute, separati dall’Aura e dai tentativi delle sfide. A esposizione 100 perdi un cuore e torni alla soglia. A zero Leati ti riporta all’Ingresso e recuperi tutta la salute, senza perdere oggetti. Riposare all’Ingresso cura gratis.</p></details>`,
+      `<div class="pause-location"><img src="/assets/world/studies/${this.state.room}.webp" alt=""><div><strong>${esc(rooms[this.state.room].name)}</strong><span>${esc(clockLabel(this.state))}</span></div></div><p>L’orologio, gli spostamenti e i malus sono fermi. Gli indizi ti aspettano.</p><details><summary>Comandi</summary><p>WASD o frecce per camminare, E o Spazio per interagire. Clic per raggiungere un punto. I apre lo zaino, M la mappa, R o J il diario. Maiusc attiva lo scatto di Orfy. In cooperativa P2 usa frecce e Invio. Tab cambia controllo, Invio conferma, Esc chiude.</p></details><details><summary>Punti Aura · [PROPOSTA]</summary><p>Le cinque gemme contengono 100 Punti Aura. Vapore, oscurità e trappole consumano energia. A zero puoi riprovare dall’ingresso con gli oggetti raccolti. Riposare da Leati recupera tutti i Punti Aura.</p></details>`,
       [
         { label: "Riprendi", run: () => this.close() },
-        ...(this.state.room === "ingresso" ? [{ label: "Riposa da Leati · recupera salute", run: () => { recoverHealth(this.state); this.persist(); this.hud(); this.close(); this.toast("Salute recuperata."); } }] : []),
+        ...(this.state.room === "ingresso" ? [{ label: "Riposa da Leati · recupera Punti Aura", run: () => { recoverHealth(this.state); this.persist(); this.hud(); this.close(); this.toast("Punti Aura recuperati."); } }] : []),
         { label: "Come si gioca", run: () => this.nested(() => this.instructions(), () => this.pause()) },
         { label: "Salva o carica", run: () => this.nested(() => this.saves(true), () => this.pause()) },
         { label: "Impostazioni", run: () => this.nested(() => this.options(), () => this.pause()) },

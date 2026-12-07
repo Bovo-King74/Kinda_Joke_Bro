@@ -44,6 +44,7 @@ async function point(p: Page, id: string, dialogue?: string | RegExp) {
     await p.locator('[data-nav="explore"]').click();
   }
   await p.locator(`[data-point="${id}"]`).click();
+  if (["mortadella","nutella","formaggio","pesce","ketchup"].includes(id)) await p.getByRole("button",{name:"Raccogli",exact:true}).click({timeout:30000});
   if (dialogue)
     await expect(p.locator("#panel-title")).toHaveText(dialogue, {
       timeout: 30000,

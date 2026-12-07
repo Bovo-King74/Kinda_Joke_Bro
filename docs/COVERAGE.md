@@ -4,20 +4,20 @@ Non modificare a mano.
 
 | Stanza | Dimensioni | Uscite | Interazioni |
 |---|---|---|---|
-| Ingresso | 1632 × 612 | Scale, Salotto, Cucina, Corridoio del Piacere | 10 |
-| Scale | 1632 × 612 | Ingresso, Corridoio notte | 5 |
-| Salotto | 1632 × 612 | Ingresso, Cucina | 14 |
-| Cucina | 816 × 459 | Ingresso, Salotto | 12 |
+| Ingresso | 1632 × 612 | Scale, Salotto, Cucina, Corridoio del Piacere | 11 |
+| Scale | 1632 × 612 | Ingresso, Corridoio notte | 7 |
+| Salotto | 1632 × 612 | Ingresso, Cucina | 15 |
+| Cucina | 816 × 459 | Ingresso, Salotto | 15 |
 | Corridoio del Piacere | 1632 × 612 | Ingresso, Bagno 3 · La Foschia, Bagno 4 · La Doccia infinita, Magazzino, Stanza del Piacere | 5 |
-| Stanza del Piacere | 816 × 459 | Corridoio del Piacere | 4 |
+| Stanza del Piacere | 816 × 459 | Corridoio del Piacere | 5 |
 | Bagno 1 · Lo Specchio | 816 × 459 | Corridoio notte | 6 |
-| Bagno 2 · Il Retroletto | 816 × 459 | Camera 2 | 6 |
+| Bagno 2 · Il Retroletto | 816 × 459 | Camera 2 | 7 |
 | Bagno 3 · La Foschia | 816 × 459 | Corridoio del Piacere | 6 |
-| Bagno 4 · La Doccia infinita | 816 × 459 | Corridoio del Piacere | 5 |
-| Magazzino | 816 × 459 | Corridoio del Piacere | 7 |
-| Corridoio notte | 1632 × 612 | Scale, Camera 1, Camera 2, Bagno 1 · Lo Specchio | 3 |
-| Camera 1 | 816 × 459 | Corridoio notte | 6 |
-| Camera 2 | 1632 × 612 | Corridoio notte, Bagno 2 · Il Retroletto | 5 |
+| Bagno 4 · La Doccia infinita | 816 × 459 | Corridoio del Piacere | 6 |
+| Magazzino | 816 × 459 | Corridoio del Piacere | 10 |
+| Corridoio notte | 1632 × 612 | Scale, Camera 1, Camera 2, Bagno 1 · Lo Specchio | 5 |
+| Camera 1 | 816 × 459 | Corridoio notte | 7 |
+| Camera 2 | 1632 × 612 | Corridoio notte, Bagno 2 · Il Retroletto | 7 |
 
 | Arco | Parola | Fonte |
 |---|---|---|

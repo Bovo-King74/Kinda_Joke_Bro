@@ -175,6 +175,7 @@ export function travel(s: State, to: string): string {
     return "JB è in doccia fino alle 16:00. Puoi chiamarlo dal campanello o attendere sulla panca.";
   const from = s.room;
   s.room = to;
+  s.daily.sipped=0; s.daily.darkSeconds=0;
   const back = rooms[to].doors.find((d) => d.to === from)!;
   s.x = (back.x * rooms[to].width) / 640;
   s.y = (back.y * rooms[to].height) / 360;
@@ -192,11 +193,12 @@ export function hasItem(s: State, id: string) {
 }
 export function pickup(s: State, id: string): string {
   if (!items[id]) return "Oggetto non riconosciuto.";
-  if (hasItem(s, id) || has(s, "used-" + id))
+  if (has(s,"found-"+id) || hasItem(s, id) || has(s, "used-" + id))
     return "Hai già recuperato questo oggetto.";
   if (s.inventory.length >= 5)
     return "Zaino pieno: deposita un oggetto nei cassetti o combina Base e Cima al banco.";
   s.inventory.push(id);
+  flag(s,"found-"+id);
   return `${items[id]} nello zaino.`;
 }
 export function storeItem(
@@ -342,6 +344,7 @@ export function grade(s: State) {
       ? "Argento"
       : "Bronzo";
 }
+export const BASE_WALK_SPEED = 118;
 export function speed(s: State, dash = false) {
   const weight =
     s.relics.includes("pot") && !has(s, "truth")
@@ -349,7 +352,7 @@ export function speed(s: State, dash = false) {
       : 1;
   const nap =
     s.hero === "sbanghe" && s.moving >= 180 && s.moving % 180 < 60 ? 0.7 : 1;
-  return 100 * weight * nap * (dash && s.hero === "orfy" ? 1.6 : 1);
+  return BASE_WALK_SPEED * weight * nap * (dash && s.hero === "orfy" ? 1.6 : 1);
 }
 export function examine(s: State, id: string) {
   if (clues[id]) {

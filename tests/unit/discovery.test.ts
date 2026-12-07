@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { fresh, flag, tick } from '../../src/domain/engine';
 import { rooms } from '../../src/domain/content';
 import { discovery, discoverExits, knownRoute } from '../../src/domain/discovery';
-import { hearts, MAX_HEARTS } from '../../src/domain/vitality';
+import { hearts, MAX_HEARTS,retry } from '../../src/domain/vitality';
 it('hides undiscovered rooms and gated club, keeps unlocks across serialization', () => {
   const s = fresh(); discoverExits(s);
   expect(discovery(s, 'camera2')).toBe('blocked');
@@ -26,8 +26,9 @@ it('exposure damages health, checkpoint restores without losing key items', () =
   expect(hearts(s)).toBe(MAX_HEARTS);
   for(let i=0;i<MAX_HEARTS;i++) {
     s.room='bagno3'; s.x=rooms.bagno3.width/2; s.y=rooms.bagno3.height/2; s.exposure=99;
-    tick(s, 1, false);
+    s.daily.invincibleUntil=0;tick(s, 1, false);
   }
+  expect(hearts(s)).toBe(0);retry(s);
   expect(s.room).toBe('ingresso'); expect(hearts(s)).toBe(MAX_HEARTS);
   expect(s.inventory).toEqual(['pane']); expect(s.keys).toEqual(['torcia']);
 });

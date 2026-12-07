@@ -1,4 +1,4 @@
-/** The world and the inventory use the same 48 px cells in objects.svg. */
+/** The world and the inventory use the same 48 px cells in objects.png. */
 export const objectFrames = [
   "pane",
   "ketchup",
@@ -30,6 +30,22 @@ export const objectFrames = [
   "drain",
   "nail",
   "tag",
+  "piantina",
+  "gesso",
+  "bussola",
+  "olio",
+  "lanterna",
+  "lente",
+  "guanti",
+  "stivali",
+  "talismano",
+  "infuso",
+  "balsamo",
+  "sali",
+  "borraccia",
+  "chiavetta",
+  "medaglia",
+  "fusibile",
 ] as const;
 
 const frames = new Map<string, number>(objectFrames.map((id, index) => [id, index]));

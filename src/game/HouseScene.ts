@@ -1,3 +1,4 @@
+import { RoomVeil } from "./RoomVeil";
 import { pointArt } from "./pointArt";
 import { elevationAt } from "../domain/elevation";
 import { discovery } from "../domain/discovery";
@@ -34,6 +35,7 @@ export class HouseScene extends Phaser.Scene {
   gestureUntil = 0;
   art?: WorldArt;
   prompt?: Label;
+  veil?: RoomVeil;
   atmosphere?: Phaser.GameObjects.Graphics;
   keys!: Record<string, Phaser.Input.Keyboard.Key>;
   objects: Phaser.GameObjects.GameObject[] = [];
@@ -81,9 +83,10 @@ export class HouseScene extends Phaser.Scene {
       this.load.json("anim-" + id, `/assets/characters/${id}/animations.json`);
     }
     this.load.image("portrait", "/assets/horcrox/foscarinda/icon_128.png");
-    this.load.on("loaderror", (f: Phaser.Loader.File) =>
-      this.bridge.onError("Risorsa non caricata: " + f.key),
-    );
+    this.load.on("loaderror", (file: Phaser.Loader.File) => {
+      console.error("Risorsa non caricata", file.key, file.src);
+      this.bridge.onError("Risorsa non caricata: " + file.key);
+    });
   }
   create() {
     for (const id of new Set([
@@ -91,7 +94,21 @@ export class HouseScene extends Phaser.Scene {
       ...Object.values(npcAssets), ...expansionContent.characters.map(c => c.asset),
     ])) {
       const data = this.cache.json.get("anim-" + id);
-      for (const [name, raw] of Object.entries(data.animations)) {
+      if (!this.textures.exists(id)) {
+        const g = this.make.graphics({x:0,y:0});
+        g.fillStyle(0x282039).fillRoundedRect(12, 6, 24, 35, 6);
+        g.fillStyle(0xe4b958).fillCircle(24, 16, 7).fillRect(20, 27, 8, 8);
+        g.generateTexture(id,48,48); g.destroy();
+        this.textures.get(id).add(0,0,0,0,48,48);
+      }
+      const texture = this.textures.get(id);
+      const animations = {...data?.animations};
+      const required = ["pickup","sweep","cook","pushup","read","eat","guitar","speech",
+        ...["idle","walk","run"].flatMap(kind=>["down","left","right","up"].map(dir=>kind+"_"+dir))];
+      for (const name of required) {
+        if (!animations[name]) animations[name] = {frames:[0],durations_ms:[600],loop:true};
+      }
+      for (const [name, raw] of Object.entries(animations)) {
         const a = raw as {
           frames: number[];
           durations_ms: number[];
@@ -99,10 +116,10 @@ export class HouseScene extends Phaser.Scene {
         };
         this.anims.create({
           key: id + "-" + name,
-          frames: a.frames.map((frame, i) => ({
+          frames: (a.frames?.length ? a.frames : [0]).map((frame, i) => ({
             key: id,
-            frame,
-            duration: a.durations_ms[i] - 1,
+            frame: texture.has(String(frame)) ? frame : 0,
+            duration: (a.durations_ms?.[i] || 200) - 1,
           })),
           frameRate: 1000,
           repeat: a.loop ? -1 : 0,
@@ -180,6 +197,7 @@ export class HouseScene extends Phaser.Scene {
     this.player?.destroy();
     this.partner?.destroy(); this.partner = undefined;
     this.prompt?.destroy(); this.atmosphere?.destroy(); this.ground?.destroy();
+    this.veil?.destroy(); this.veil=undefined;
     this.fog?.destroy();
     this.shadow?.destroy();
     this.path = [];
@@ -199,6 +217,7 @@ export class HouseScene extends Phaser.Scene {
     });
     this.add.existing(this.prompt);
     this.prompt.setOrigin(.5, 1).layout().setDepth(20000).setScrollFactor(0).setVisible(false);
+    if (["bagno4","magazzino"].includes(r.id)) this.veil=new RoomVeil(this,r.id);
     this.atmosphere = this.add.graphics().setDepth(9000);
     this.ground = this.add.graphics().setDepth(-700);
     for (const d of r.doors) {
@@ -261,6 +280,7 @@ export class HouseScene extends Phaser.Scene {
       const x = (p.x * r.width) / 640,
         y = (p.y * r.height) / 360;
       if (["item", "key", "coins"].includes(p.kind) && pointStatus(this.bridge.state, p)) continue;
+      if (p.container && !has(this.bridge.state,"open-"+p.id)) continue;
       if (p.kind === "npc" && p.ref !== "leati") {
         const id = npcAssets[p.ref];
         const a = this.add
@@ -476,7 +496,9 @@ export class HouseScene extends Phaser.Scene {
   drawAtmosphere(time:number) {
     const g=this.atmosphere; if(!g)return;g.clear();
     const r=rooms[this.roomId],s=this.bridge.state,c=this.cameras.main;
-    const mist=['bagno3','bagno4','magazzino'].includes(r.id) && !has(s,'vent-'+r.id);
+    this.veil?.draw(time,s);
+    if (!["scale","bagno3","salotto"].includes(r.id)) return;
+    const mist=r.id==="bagno3" && !has(s,'vent-'+r.id);
     for(let i=0;i<(mist?12:5);i++){
       const x=c.scrollX+(i*137+(this.bridge.reduced?0:time/100*(i%2?1:-1))+640)%640;
       const y=c.scrollY+110+(i*47)%230;
@@ -555,8 +577,11 @@ export class HouseScene extends Phaser.Scene {
     if (len) {
       dx = (dx / len) * v;
       dy = (dy / len) * v;
-      if (!blocked(r, ox + dx, oy)) this.player.x += dx;
-      if (!blocked(r, this.player.x, oy + dy)) this.player.y += dy;
+      const slices=Math.ceil(v/3);
+      for(let i=0;i<slices;i++){
+        if(!blocked(r,this.player.x+dx/slices,this.player.y))this.player.x+=dx/slices;
+        if(!blocked(r,this.player.x,this.player.y+dy/slices))this.player.y+=dy/slices;
+      }
       this.direction =
         Math.abs(dx) > Math.abs(dy)
           ? dx > 0
@@ -580,6 +605,7 @@ export class HouseScene extends Phaser.Scene {
         this.direction,
       true,
     );
+    this.player.anims.timeScale=moving?speed(s)/100:1;
     const elevation=elevationAt(s.room,this.player.x,this.player.y);
     this.player.setOrigin(.5,(42+elevation)/48).setDepth(this.player.y + elevation + 1);
     s.x = this.player.x;

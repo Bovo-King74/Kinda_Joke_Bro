@@ -1,3 +1,6 @@
+import { describe,itemName,useGear } from "../../domain/equipment";
+import { pointsFor } from "../../domain/world";
+import descriptions from "../../../content/descriptions.json";
 import type { App } from "../App";
 import { escapeHtml as esc } from "../shared/html";
 import { objectFrame,objectFrames } from "../../game/objectArt";
@@ -14,13 +17,14 @@ function itemIcon(id:string) {
   return `<span aria-hidden="true" class="bag-sprite" style="--bag-cell:${frame};--bag-columns:${objectFrames.length}"></span>`;
 }
 function itemLabel(id:string) {
-  return `<span class="item-label">${itemIcon(id)}<span>${esc(items[id] ?? keyNames[id] ?? id)}</span></span>`;
+  const description = descriptions[id as keyof typeof descriptions] ?? "";
+  return `<span class="item-label" title="${esc(description)}">${itemIcon(id)}<span>${esc(keyNames[id] ?? itemName(id))}</span></span>`;
 }
 export function inventory(this: App) {
   const s = this.state;
   this.panel(
     "Lo zaino",
-    `<div class="bag-capacity"><strong>Spazio occupato</strong><span>${s.inventory.length} / 5</span></div><p>Chiavi e HorcRox viaggiano separati. ${s.relics.includes("pot") && !has(s, "truth") ? `Peso della Pentola: −${s.inventory.length * 3}% velocità.` : ""}</p><div class="inventory-slots">${Array.from({ length: 5 }, (_, i) => `<div>${s.inventory[i] ? itemLabel(s.inventory[i]) : "Vuoto"}</div>`).join("")}</div>${s.inventory.includes("cola") ? '<button id="use-cola">Bevi Coca-Cola · Mef, una volta al giorno</button>' : ""}<h3>Oggetti chiave</h3><p>${s.keys.length ? s.keys.map(itemLabel).join(" ") : "Nessuno, per ora."}</p>${s.relics.length ? `<h3>HorcRox raccolti</h3><div class="bag-relics">${quests.filter(q=>s.relics.some(id=>id===q.id)).map(q=>`<span class="item-label"><img src="/assets/horcrox/${q.asset}/icon_128.png" alt="">${esc(q.title)}</span>`).join("")}</div>` : ""}<h3>Al sicuro</h3><p>Cassetti della Cucina: ${s.kitchen.map(itemLabel).join(" ") || "vuoti"}.</p><p>Deposito dello Spirito: ${s.spirit.map(itemLabel).join(" ") || "vuoto"}.</p>`,
+    `<div class="bag-capacity"><strong>Spazio occupato</strong><span>${s.inventory.length} / 5</span></div><p>Chiavi e HorcRox viaggiano separati. ${s.relics.includes("pot") && !has(s, "truth") ? `Peso della Pentola: −${s.inventory.length * 3}% velocità.` : ""}</p><div class="inventory-slots">${Array.from({ length: 5 }, (_, i) => `<div>${s.inventory[i] ? itemLabel(s.inventory[i]) : "Vuoto"}</div>`).join("")}</div>${s.inventory.includes("cola") ? '<button id="use-cola">Bevi Coca-Cola · Mef, una volta al giorno</button>' : ""}<h3>Oggetti chiave</h3><p>${s.keys.length ? s.keys.map(itemLabel).join(" ") : "Nessuno, per ora."}</p>${s.relics.length ? `<h3>HorcRox raccolti</h3><div class="bag-relics">${quests.filter(q=>s.relics.some(id=>id===q.id)).map(q=>`<span class="item-label"><img src="/assets/horcrox/${q.asset}/icon_128.png" alt="">${esc(q.title)}</span>`).join("")}</div>` : ""}${[...s.keys,...s.inventory].length?`<fieldset><legend>Usa un oggetto</legend><select aria-label="Oggetto da utilizzare" id="gear">${[...s.inventory,...s.keys].map(id=>`<option value="${esc(id)}">${esc(itemName(id))}</option>`).join("")}</select><p id="gear-description"></p><button id="activate">Usa · U</button></fieldset>`:""}<h3>Al sicuro</h3><p>Cassetti della Cucina: ${s.kitchen.map(itemLabel).join(" ") || "vuoti"}.</p><p>Deposito dello Spirito: ${s.spirit.map(itemLabel).join(" ") || "vuoto"}.</p>`,
     s.room === "cucina"
       ? [
           { label: "Apri i cassetti", run: () => this.nested(() => this.storage("kitchen"), () => this.inventory()) },
@@ -30,6 +34,26 @@ export function inventory(this: App) {
         ? [{ label: "Apri il deposito", run: () => this.nested(() => this.storage("spirit"), () => this.inventory()) }]
         : [],
   );
+  const select=document.querySelector<HTMLSelectElement>("#gear");
+  if(select){
+    const show=()=>{document.querySelector("#gear-description")!.textContent=describe(select.value);};
+    select.onchange=show;show();
+    const activate=()=>{
+      const id=select.value;
+      if(id==="cola"){document.querySelector<HTMLButtonElement>("#use-cola")?.click();return;}
+      const target:Record<string,string>={panino:"ori",pasta:"tommaso",biscotto:"pera",programma:"rebecca",silenzio:"rebecca",medaglia:"fosca"};
+      if(target[id]){
+        const npc=pointsFor(s).find(p=>p.kind==="npc"&&p.ref===target[id]);
+        if(!npc){this.toast("Cerca "+target[id]+" nella Oikia.");return;}
+        this.close();this.scene?.go(npc);return;
+      }
+      if(["pane","nutella","mortadella","formaggio","pesce","ketchup","cima","base"].includes(id)&&s.room==="cucina"){this.crafting();return;}
+      this.toast(useGear(s,id));this.persist();this.hud();this.inventory();
+    };
+    document.querySelector<HTMLButtonElement>("#activate")!.onclick=activate;
+    const shortcut=(event:KeyboardEvent)=>{if(event.key.toLowerCase()==="u"){event.preventDefault();activate();}};
+    document.addEventListener("keydown",shortcut);this.pendingCleanup=()=>document.removeEventListener("keydown",shortcut);
+  }
   document.querySelector("#use-cola")?.addEventListener("click", () => {
     if (s.hero !== "mef") {
       this.toast("Questo bonus è di Mef.");

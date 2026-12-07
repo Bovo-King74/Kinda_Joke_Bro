@@ -1,0 +1,82 @@
+{
+  "piantina": {
+    "name": "Pianta dei sotterranei",
+    "room": "notte",
+    "inspect": "Sfoglia il carrello della biancheria"
+  },
+  "gesso": {
+    "name": "Gesso da sarta",
+    "room": "notte",
+    "inspect": "Ispeziona il carrello"
+  },
+  "bussola": {
+    "name": "Bussola tascabile",
+    "room": "scale",
+    "inspect": "Controlla la mensola del pianerottolo"
+  },
+  "olio": {
+    "name": "Olio per lampade",
+    "room": "magazzino",
+    "inspect": "Ispeziona lo scaffale"
+  },
+  "lanterna": {
+    "name": "Lanterna di servizio",
+    "room": "scale",
+    "inspect": "Apri il ripostiglio delle pulizie"
+  },
+  "lente": {
+    "name": "Lente da lettura",
+    "room": "piacere",
+    "inspect": "Ispeziona la custodia del leggìo"
+  },
+  "guanti": {
+    "name": "Guanti da lavoro",
+    "room": "magazzino",
+    "inspect": "Cerca nelle scatole"
+  },
+  "stivali": {
+    "name": "Stivali di gomma",
+    "room": "bagno4",
+    "inspect": "Ispeziona sotto la panca"
+  },
+  "talismano": {
+    "name": "Ciondolo fosforescente",
+    "room": "camera1",
+    "inspect": "Apri la custodia alla scrivania"
+  },
+  "infuso": {
+    "name": "Infuso alla menta",
+    "room": "cucina",
+    "inspect": "Ispeziona la dispensa"
+  },
+  "balsamo": {
+    "name": "Balsamo di Leati",
+    "room": "ingresso",
+    "inspect": "Ispeziona il cassetto dei rimedi"
+  },
+  "sali": {
+    "name": "Sali minerali",
+    "room": "camera2",
+    "inspect": "Apri la sacca da allenamento"
+  },
+  "borraccia": {
+    "name": "Borraccia di Pera",
+    "room": "camera2",
+    "inspect": "Controlla la sacca da allenamento"
+  },
+  "chiavetta": {
+    "name": "Chiave della nicchia",
+    "room": "bagno2",
+    "inspect": "Ispeziona la nicchia"
+  },
+  "medaglia": {
+    "name": "Medaglia della casa",
+    "room": "salotto",
+    "inspect": "Ispeziona la credenza"
+  },
+  "fusibile": {
+    "name": "Fusibile di ricambio",
+    "room": "cucina",
+    "inspect": "Controlla il cassetto degli attrezzi"
+  }
+}
