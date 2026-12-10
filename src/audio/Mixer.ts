@@ -21,6 +21,7 @@ export class Mixer {
   private voiceToken = 0;
   private loadingVoice = false;
   private npcToken = 0;
+  private voiceEnvelope?: GainNode;
   private voice?: AudioBufferSourceNode;
   private npc?: AudioBufferSourceNode;
   private npcLevel?: GainNode;
@@ -33,7 +34,13 @@ export class Mixer {
   private stopSpeech() {
     this.voiceToken++;
     this.loadingVoice = false;
-    this.voice?.stop();
+    if (this.voice && this.ctx && this.voiceEnvelope) {
+      const now = this.ctx.currentTime;
+      this.voiceEnvelope.gain.cancelAndHoldAtTime(now);
+      this.voiceEnvelope.gain.linearRampToValueAtTime(0, now + .025);
+      this.voice.stop(now + .026);
+    }
+    this.voiceEnvelope = undefined;
     this.voice = undefined;
     this.apply(this.panelDuck);
   }
@@ -54,12 +61,20 @@ export class Mixer {
       if (this.muted || !this.effects) { unavailable?.(); return; }
       const source = this.ctx.createBufferSource();
       source.buffer = buffer;
-      source.connect(this.sfxGain!);
+      const envelope = this.ctx.createGain();
+      const now = this.ctx.currentTime;
+      envelope.gain.setValueAtTime(0, now);
+      envelope.gain.linearRampToValueAtTime(1, now + .012);
+      source.connect(envelope);
+      envelope.connect(this.sfxGain!);
+      this.voiceEnvelope = envelope;
       this.voice = source;
       this.apply(this.panelDuck);
       source.onended = () => {
         source.disconnect();
+        envelope.disconnect();
         if (token !== this.voiceToken) return;
+        this.voiceEnvelope = undefined;
         this.voice = undefined;
         this.apply(this.panelDuck);
         finished?.();

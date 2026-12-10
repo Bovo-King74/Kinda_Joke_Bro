@@ -1,15 +1,15 @@
 {
   "npc": {
-    "goat": "saluto-goat",
-    "tommaso": "saluto-tommaso",
-    "ori": "saluto-ori",
-    "jb": "saluto-jb",
-    "rebecca": "saluto-rebecca",
-    "pera": "saluto-pera",
-    "baldi": "saluto-baldi",
-    "fosca": "saluto-fosca",
-    "spirito": "saluto-spirito",
-    "creams": "saluto-creams"
+    "goat": "nico-paz",
+    "tommaso": "n-di-nero",
+    "ori": "patrizio-official",
+    "jb": "10k-per-il-tonno",
+    "rebecca": "ciao-sono-enrico-papi",
+    "pera": "e-facciamo-calcio",
+    "baldi": "ha-segnato-mussolini",
+    "fosca": "berlusconi",
+    "spirito": "tarantella",
+    "creams": "bastavrdo"
   },
   "music": {
     "explore": "passo-del-ficus",
@@ -28,5 +28,47 @@
     "recipe": "Chiedi la ricetta a Ori. Il banco ti servirà per preparare le due metà.",
     "recovery": "Di nuovo all’ingresso. La salute è tornata. Anche lo zaino, con tutto il suo contenuto.",
     "sandwich": "Al banco unisci la base e la cima. Ori accetta il panino intero, non il progetto."
+  },
+  "npcCredits": {
+    "goat": {
+      "personaggio": "Samuele Gobbi (Goat)",
+      "originale": "nico-paz.mp3"
+    },
+    "tommaso": {
+      "personaggio": "Tommaso Bianchini",
+      "originale": "n-di-nero.mp3"
+    },
+    "ori": {
+      "personaggio": "Ori",
+      "originale": "patrizio-official.mp3"
+    },
+    "jb": {
+      "personaggio": "JB",
+      "originale": "10k-per-il-tonno.mp3"
+    },
+    "rebecca": {
+      "personaggio": "Rebecca Portulano",
+      "originale": "ciao-sono-enrico-papi.mp3"
+    },
+    "pera": {
+      "personaggio": "Federico Perazzani",
+      "originale": "e-facciamo-calcio.mp3"
+    },
+    "baldi": {
+      "personaggio": "Baldi",
+      "originale": "ha-segnato-mussolini.mp3"
+    },
+    "fosca": {
+      "personaggio": "Fosca",
+      "originale": "berlusconi-poveri-comunisti (1).mp3"
+    },
+    "spirito": {
+      "personaggio": "Spirito",
+      "originale": "ibuttons-tarantella-napolitana.mp3"
+    },
+    "creams": {
+      "personaggio": "Crema",
+      "originale": "bastavrdo_psjKcIl.mp3"
+    }
   }
 }

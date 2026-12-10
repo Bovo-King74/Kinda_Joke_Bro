@@ -15,7 +15,7 @@
 
 Gli estratti ricevuti durano circa 1–4 secondi, con dissolvenze ai bordi e normalizzazione a circa −21 LUFS prima del mixer. I diritti dei campioni restano dei rispettivi titolari. Fra i file forniti manca una licenza di ridistribuzione per questi estratti.
 
-La versione distribuita usa dieci brevi saluti strumentali originali, uno per personaggio. Le partiture e la sintesi sono in `scripts/assets/compose-npc.py`; nessuna registrazione di terzi entra in queste tracce. Per rigenerarle eseguire `python3 scripts/assets/compose-npc.py public/assets/audio/npc`. Gli abbinamenti sono in `content/audio.json`. I dieci MP3 ricevuti e le precedenti coppie OGG/WAV restano nell’archivio privato `reference/audio-originali/`, fuori dalla distribuzione.
+I dialoghi riproducono gli estratti indicati nella tabella. Gli abbinamenti e i nomi degli MP3 provengono da `content/audio.json` e sono visibili in **Crediti e fonti**. Il mixer carica la versione OGG o, come riserva, quella WAV.
 
 ## Musica
 

@@ -1,3 +1,4 @@
+import { tabbable } from "tabbable";
 import { film,soundtrack } from "./screens/film";
 import {lightRadius,pointsAura} from "../domain/equipment";
 import { maze } from "./screens/maze";
@@ -270,6 +271,7 @@ export class App {
   }
   async selectHero() {
     await this.mixer.unlock();
+    if (!this.mixer.muted && this.mixer.effects) void this.mixer.buffer("voice/leati/intro").catch(() => {});
     void this.mixer.play("01_due_minuti");
     this.panel(
       "Chi entra nella Oikia?",
@@ -320,15 +322,9 @@ export class App {
         onDoor: (to) => this.door(to),
         onStep: (dt, moving) => {
           if(!hearts(this.state)){this.gameOver();return;}
-          const previousRoom = this.state.room;
           const previousHearts = hearts(this.state);
           tick(this.state, dt, moving);
-          if (this.state.room !== previousRoom) {
-            this.scene?.loadRoom(); this.persist();
-            this.guide.roomChanged();
-            this.mixer.silenceDialogue();
-            this.speakLeati("recovery");
-          } else if (hearts(this.state) < previousHearts) {
+          if (hearts(this.state) < previousHearts) {
             this.persist(); void this.mixer.effect("aura_hit");
             this.toast("Esposizione alta · −20 Punti Aura.");
             if(!hearts(this.state)){this.gameOver();return;}
@@ -648,11 +644,7 @@ export class App {
       }
       const panel = document.querySelector(".panel")!;
       if (e.key === "Tab") {
-        const focus = [
-          ...panel.querySelectorAll<HTMLElement>(
-            "button:not(:disabled),input,textarea,select,a[href],[contenteditable=\"true\"],[tabindex=\"0\"]",
-          ),
-        ];
+        const focus = tabbable(panel);
         const first = focus[0],
           last = focus.at(-1);
         if (e.shiftKey && document.activeElement === first) {
@@ -1447,7 +1439,13 @@ export class App {
   }
   gameOver(){
     this.persist();
-    this.panel("Punti Aura esauriti","<p>La Oikia si spegne. Leati ti aspetta all’ingresso con gli oggetti e gli indizi raccolti.</p>",[{label:"Riprova dall’ingresso",run:()=>{retry(this.state);this.scene?.loadRoom();this.close();}}]);
+    this.panel("Punti Aura esauriti","<p>La Oikia si spegne. Leati ti aspetta all’ingresso con gli oggetti e gli indizi raccolti.</p>",[{label:"Riprova dall’ingresso",run:()=>{
+      retry(this.state);
+      this.guide.roomChanged();
+      this.scene?.loadRoom();
+      this.close();
+      this.speakLeati("recovery");
+    }}]);
     document.querySelector<HTMLButtonElement>("#close-panel")!.hidden=true;
   }
   mazeReward(){

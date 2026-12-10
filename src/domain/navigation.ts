@@ -1,3 +1,4 @@
+import TinyQueue from "tinyqueue";
 import { rooms, type Room } from "./content";
 
 type Position = { x: number; y: number };
@@ -45,10 +46,26 @@ export function pathTo(r: Room, sx: number, sy: number, tx: number, ty: number):
   const starts = connectors(sx, sy), ends = connectors(tx, ty);
   if (!starts.size || !ends.size) return [];
   const parent = new Int32Array(cols * rows).fill(-2);
-  const queue = [...starts.keys()];
-  for (const k of queue) parent[k] = -1;
-  for (let i = 0; i < queue.length; i++) {
-    const k = queue[i], p = pos(k);
+  // Manhattan distance is a lower bound for four-direction movement. At an
+  // end connector it equals the remaining distance to the exact click.
+  const distance = new Float64Array(parent.length).fill(Infinity);
+  type Candidate = { key: number; cost: number; estimate: number; order: number };
+  const frontier = new TinyQueue<Candidate>([], (a, b) =>
+    a.estimate - b.estimate || b.cost - a.cost || a.order - b.order);
+  let order = 0;
+  function enqueue(key: number, previous: number, cost: number, p: Position) {
+    distance[key] = cost;
+    parent[key] = previous;
+    frontier.push({ key, cost, estimate: cost + Math.abs(tx - p.x) + Math.abs(ty - p.y), order: order++ });
+  }
+  for (const key of starts.keys()) {
+    const p = pos(key);
+    enqueue(key, -1, Math.abs(sx - p.x) + Math.abs(sy - p.y), p);
+  }
+  while (frontier.length) {
+    const { key: k, cost } = frontier.pop()!;
+    if (cost !== distance[k]) continue;
+    const p = pos(k);
     if (ends.has(k)) {
       const grid = [];
       let root = k;
@@ -63,11 +80,10 @@ export function pathTo(r: Room, sx: number, sy: number, tx: number, ty: number):
       });
     }
     for (const next of [k + 1, k - 1, k + cols, k - cols]) {
-      if (parent[next] !== -2) continue;
+      if (next < 0 || next >= distance.length || cost + cell >= distance[next]) continue;
       const n = pos(next);
       if (blockedAlongAxis(r, p.x, p.y, n.x, n.y)) continue;
-      queue.push(next);
-      parent[next] = k;
+      enqueue(next, k, cost + cell, n);
     }
   }
   return [];

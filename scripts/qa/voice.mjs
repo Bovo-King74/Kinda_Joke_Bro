@@ -66,9 +66,16 @@ async function load(room,point,additional={}) {
 }
 try {
   await page.goto(url);
+  const introPath = "/assets/audio/voice/leati/intro.ogg";
+  const introRequests = [];
+  page.on("request", request => {
+    if (new URL(request.url()).pathname === introPath) introRequests.push(request);
+  });
   await page.locator("#new-game").click();
+  await expect.poll(() => introRequests.length).toBe(1);
   await page.locator('[data-hero="mef"]').click();
   await heard("/voice/leati/intro.ogg");
+  expect(introRequests).toHaveLength(1);
   await expect(page.locator(".panel-body")).not.toContainText(story.intro.text);
   await page.getByText("Salta intro e gioca",{exact:true}).click();
   await heard("/music/passo-del-ficus.ogg");
@@ -153,6 +160,7 @@ try {
   }
   const mist=read("tests/fixtures/mist.json");
   await load(rooms.bagno3,{x:400,y:240},{...mist,daily:{...mist.daily,health:1}});
+  await page.getByRole("button",{name:"Riprova dall’ingresso"}).click();
   await heard("/voice/leati/recovery.ogg");
   await expect(page.locator("#room-label")).toHaveText("Ingresso");
   console.log("Nove foglie vocali e ritorno al checkpoint.");

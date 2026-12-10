@@ -77,4 +77,8 @@ Il test confronta le risorse dell’app con la build web e verifica avvio, salva
 
 Il documento illustrato della Oikia è la fonte primaria per storia e ambienti. Le aggiunte narrative e le nuove regole sono contrassegnate **[PROPOSTA]**. [Documento illustrato](docs/source/KJB_Oikia_Documento_Illustrato.docx) · [Schede delle stanze](docs/design/AMBIENTI.md) · [Soluzione con spoiler](docs/design/SOLUZIONE.md) · [Registro delle verifiche e dei problemi](Modifiche_videogioco.md).
 
-I crediti del gioco raccolgono le attribuzioni. I diritti sulle parti originali di Samuele Gobbi e i riferimenti per i materiali di terzi sono indicati nella [licenza](LICENSE) e nella [scheda audio](docs/assets/AUDIO.md).
+## Autore e licenze
+
+**Kinda Joke Bro è stato creato da Samuele Gobbi (Bovo-King74).** Il codice originale del progetto è disponibile con [licenza MIT](LICENSE). Puoi usarlo, modificarlo e ridistribuirlo, anche commercialmente. Le copie e le porzioni sostanziali devono conservare l’avviso di copyright del creatore e il testo della licenza.
+
+La licenza MIT si applica al codice originale. Fotografie, voci, campioni audio, illustrazioni, contenuti narrativi e materiali di terzi conservano i rispettivi diritti. Le due composizioni originali «Passo del ficus» e «Fermata a soffietto» sono pubblicate in CC0. Per gli asset consulta i crediti nel gioco e la [scheda audio](docs/assets/AUDIO.md).

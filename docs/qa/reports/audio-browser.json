@@ -392,6 +392,132 @@
     "ok": true
   },
   {
+    "name": "npc/10k-per-il-tonno.ogg",
+    "duration": 3.4500226757369616,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/10k-per-il-tonno.wav",
+    "duration": 3.4500226757369616,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/bastavrdo.ogg",
+    "duration": 1.52,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/bastavrdo.wav",
+    "duration": 1.52,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/berlusconi.ogg",
+    "duration": 3.6,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/berlusconi.wav",
+    "duration": 3.6,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/ciao-sono-enrico-papi.ogg",
+    "duration": 1.6,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/ciao-sono-enrico-papi.wav",
+    "duration": 1.6,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/e-facciamo-calcio.ogg",
+    "duration": 1.283310657596372,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/e-facciamo-calcio.wav",
+    "duration": 1.283310657596372,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/ha-segnato-mussolini.ogg",
+    "duration": 1.9799773242630385,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/ha-segnato-mussolini.wav",
+    "duration": 1.9799773242630385,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/n-di-nero.ogg",
+    "duration": 2.0999773242630386,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/n-di-nero.wav",
+    "duration": 2.0999773242630386,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/nico-paz.ogg",
+    "duration": 3.55,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/nico-paz.wav",
+    "duration": 3.55,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/patrizio-official.ogg",
+    "duration": 1.1999773242630385,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/patrizio-official.wav",
+    "duration": 1.1999773242630385,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "npc/saluto-baldi.ogg",
     "duration": 0.7946485260770975,
     "channels": 1,
@@ -532,6 +658,20 @@
     "ok": true
   },
   {
+    "name": "npc/tarantella.ogg",
+    "duration": 3.6,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
+    "name": "npc/tarantella.wav",
+    "duration": 3.6,
+    "channels": 1,
+    "sampleRate": 44100,
+    "ok": true
+  },
+  {
     "name": "voice/leati/board.ogg",
     "duration": 7.28,
     "channels": 1,
@@ -547,14 +687,14 @@
   },
   {
     "name": "voice/leati/book-1.ogg",
-    "duration": 8.23997732426304,
+    "duration": 7.686530612244898,
     "channels": 1,
     "sampleRate": 44100,
     "ok": true
   },
   {
     "name": "voice/leati/book-1.wav",
-    "duration": 8.23997732426304,
+    "duration": 7.686530612244898,
     "channels": 1,
     "sampleRate": 44100,
     "ok": true
@@ -589,14 +729,14 @@
   },
   {
     "name": "voice/leati/chalk.ogg",
-    "duration": 5.599977324263039,
+    "duration": 5.364104308390023,
     "channels": 1,
     "sampleRate": 44100,
     "ok": true
   },
   {
     "name": "voice/leati/chalk.wav",
-    "duration": 5.599977324263039,
+    "duration": 5.364104308390023,
     "channels": 1,
     "sampleRate": 44100,
     "ok": true
@@ -645,14 +785,14 @@
   },
   {
     "name": "voice/leati/intro.ogg",
-    "duration": 28.46,
+    "duration": 27.39249433106576,
     "channels": 1,
     "sampleRate": 44100,
     "ok": true
   },
   {
     "name": "voice/leati/intro.wav",
-    "duration": 28.46,
+    "duration": 27.39249433106576,
     "channels": 1,
     "sampleRate": 44100,
     "ok": true
@@ -827,14 +967,14 @@
   },
   {
     "name": "voice/leati/revelation.ogg",
-    "duration": 31.24997732426304,
+    "duration": 31.050566893424037,
     "channels": 1,
     "sampleRate": 44100,
     "ok": true
   },
   {
     "name": "voice/leati/revelation.wav",
-    "duration": 31.24997732426304,
+    "duration": 31.050566893424037,
     "channels": 1,
     "sampleRate": 44100,
     "ok": true

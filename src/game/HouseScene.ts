@@ -1,3 +1,4 @@
+import { RoomMotion } from "./RoomMotion";
 import { RoomVeil } from "./RoomVeil";
 import { pointArt } from "./pointArt";
 import { elevationAt } from "../domain/elevation";
@@ -36,6 +37,7 @@ export class HouseScene extends Phaser.Scene {
   art?: WorldArt;
   prompt?: Label;
   veil?: RoomVeil;
+  roomMotion?: RoomMotion;
   atmosphere?: Phaser.GameObjects.Graphics;
   keys!: Record<string, Phaser.Input.Keyboard.Key>;
   objects: Phaser.GameObjects.GameObject[] = [];
@@ -219,6 +221,9 @@ export class HouseScene extends Phaser.Scene {
     this.prompt.setOrigin(.5, 1).layout().setDepth(20000).setScrollFactor(0).setVisible(false);
     if (["bagno4","magazzino"].includes(r.id)) this.veil=new RoomVeil(this,r.id);
     this.atmosphere = this.add.graphics().setDepth(9000);
+    const motionLayer = this.add.graphics().setDepth(8800);
+    this.objects.push(motionLayer);
+    this.roomMotion = new RoomMotion(motionLayer, r, this.art);
     this.ground = this.add.graphics().setDepth(-700);
     for (const d of r.doors) {
       const x = (d.x * r.width) / 640,
@@ -682,6 +687,7 @@ export class HouseScene extends Phaser.Scene {
     const target = nearestInteraction(s, this.direction,this.interactionPoints());
     this.drawGround();
     this.drawAtmosphere(_time);
+    this.roomMotion?.update(dt, this.bridge.reduced, this.cameras.main.worldView);
     const solar = (1-Math.cos((s.minutes%1440)*Math.PI/720))/2;
     this.art?.daylight.forEach(light=>light.setAlpha(light.getData("moon") ? .35+.6*(1-solar) : .22+.73*solar));
     this.art?.animated.forEach((p,i)=>{if(this.cameras.main.worldView.contains(p.x,p.y))p.setAngle(this.bridge.reduced?0:p.getData("fan") && has(s,"vent-"+s.room)?_time*.3:Math.sin(_time/1400+i)*.8);});

@@ -24,13 +24,20 @@
   "dependencies": {
     "@react-three/fiber": "9.8.2",
     "@shadergradient/react": "2.4.20",
+    "bezier-easing": "2.1.0",
     "camera-controls": "3.1.2",
+    "colord": "2.9.3",
     "phaser": "3.90.0",
     "phaser3-rex-plugins": "1.80.20",
+    "prando": "6.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "simplex-noise": "4.0.3",
+    "svg-path-properties": "2.0.0",
+    "tabbable": "6.3.0",
     "three": "0.169.0",
-    "three-stdlib": "2.36.1"
+    "three-stdlib": "2.36.1",
+    "tinyqueue": "3.0.0"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",
