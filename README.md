@@ -8,7 +8,7 @@
 
 Apri la cartella `Kinda_Joke_Bro` nel Finder e fai doppio clic su **Kinda Joke Bro.app**, accanto a questo README. Il gioco si avvia e funziona offline.
 
-Se hai appena clonato il repository su un Mac con chip Apple, scarica e decomprimi lo [ZIP per macOS](https://github.com/Bovo-King74/Kinda_Joke_Bro/releases/download/v1.0.0-macos.1/Kinda-Joke-Bro-macOS-arm64.zip), poi trascina **Kinda Joke Bro.app** accanto a questo README.
+Con un Mac Apple Silicon puoi usare **Code → Download ZIP** nel repository privato, decomprimere la cartella e aprire l’app che trovi alla radice. Funziona anche con un normale `git clone`. Al primo avvio l’app verifica ed estrae il gioco nella cache dell’utente. Prevedi circa 600 MB di spazio temporaneo libero per l’estrazione. Gli avvii successivi riutilizzano la copia estratta. La firma è locale e Gatekeeper può richiedere l’autorizzazione in **Impostazioni di Sistema → Privacy e sicurezza**. Il bundle incluso richiede un Mac con chip Apple.
 
 ### Compilare l’app dai sorgenti
 

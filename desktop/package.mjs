@@ -28,6 +28,9 @@ try {
       const bundle = join(output, appName + '.app');
       execFileSync('codesign', ['--force', '--deep', '--sign', '-', '--preserve-metadata=entitlements', bundle]);
       execFileSync('codesign', ['--verify', '--deep', '--strict', bundle]);
+      if (process.arch === 'arm64') {
+        execFileSync('python3', ['desktop/package-root.py', bundle], { stdio: 'inherit' });
+      }
       console.log(bundle);
     } else {
       console.log(output);
