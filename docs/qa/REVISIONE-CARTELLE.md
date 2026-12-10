@@ -1,5 +1,9 @@
 # Revisione delle cartelle del progetto privato
 
+## Visibilità osservata prima del rilascio
+
+Durante il controllo prima del push, GitHub ha restituito `visibility: PUBLIC` e `isPrivate: false` per `Bovo-King74/Kinda_Joke_Bro`. I media e i documenti già tracciati risultavano quindi accessibili pubblicamente. Il push del bundle è stato sospeso in quel momento. Una successiva modifica della visibilità limita gli accessi futuri, ma non ritira copie già scaricate.
+
 ## Risultati prioritari
 
 - **Dipendenze.** Sul lockfile di questa revisione, `npm audit --json` segnala quattro voci moderate e una bassa. Le quattro moderate riguardano `colord`, `i18next`, `i18next-http-backend` e la dipendenza diretta `phaser3-rex-plugins` che eredita segnalazioni transitive. La voce bassa riguarda `minimatch`. Il conteggio indica pacchetti segnalati. Il gioco usa `colord` per i colori interni e importa da Rex un componente Label. Questa verifica non dimostra che un file di salvataggio o un’azione del giocatore raggiungano le funzioni interessate. Ricontrollare gli aggiornamenti compatibili e la navigazione prima di cambiare il lockfile.
