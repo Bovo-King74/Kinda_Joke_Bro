@@ -6,7 +6,11 @@
 
 ## Giocare su Mac
 
-Se hai già installato il gioco, apri **Finder → Applicazioni → Kinda Joke Bro**. L’app contiene il gioco, i suoni e il runtime Electron e funziona offline.
+Apri la cartella `Kinda_Joke_Bro` nel Finder e fai doppio clic su **Kinda Joke Bro.app**, accanto a questo README. Il gioco si avvia e funziona offline.
+
+Se hai appena clonato il repository su un Mac con chip Apple, scarica e decomprimi lo [ZIP per macOS](https://github.com/Bovo-King74/Kinda_Joke_Bro/releases/download/v1.0.0-macos.1/Kinda-Joke-Bro-macOS-arm64.zip), poi trascina **Kinda Joke Bro.app** accanto a questo README.
+
+### Compilare l’app dai sorgenti
 
 Per creare l’app dai sorgenti su macOS, usa Node.js 24 e npm. Dalla radice del progetto esegui
 
