@@ -5,7 +5,7 @@ import { join, relative } from "node:path";
 
 const profile = await mkdtemp(join(tmpdir(),"kjb-desktop-"));
 const executablePath = process.env.KJB_DESKTOP_EXECUTABLE ??
-  `build/desktop/KJB Escape Room-darwin-${process.arch}/KJB Escape Room.app/Contents/MacOS/KJB Escape Room`;
+  `build/desktop/Kinda Joke Bro-darwin-${process.arch}/Kinda Joke Bro.app/Contents/MacOS/Kinda Joke Bro`;
 try {
   for (const resume of [false,true]) {
     const app = await electron.launch({executablePath,args:["--user-data-dir="+profile]});

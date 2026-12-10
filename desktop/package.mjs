@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const { name, version } = require('../package.json');
-const appName = 'KJB Escape Room';
+const appName = 'Kinda Joke Bro';
 const dir = await mkdtemp(join(tmpdir(), 'kjb-'));
 
 try {
